@@ -436,3 +436,9 @@ body:has(dialog[open]){overflow:hidden}
 @media (max-width:760px){
   aside#outfit.open .chev{display:none}
 }
+
+/* Телефон: пока открыт попап образа, фон не прокручивается; внутри попапа прокрутка остаётся */
+@media (max-width:760px){
+  html.pop-lock,html.pop-lock body{overflow:hidden}
+  aside#outfit.open{overscroll-behavior:contain}
+}

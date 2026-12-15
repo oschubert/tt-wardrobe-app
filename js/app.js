@@ -699,12 +699,14 @@ $('btnFilters').onclick = () => {
 function closeOutfitPop() {
   $('outfit').classList.remove('open');
   $('outfitToggle').setAttribute('aria-expanded', 'false');
+  document.documentElement.classList.remove('pop-lock');
 }
 $('outfitClose').onclick = closeOutfitPop;
 
 $('outfitToggle').onclick = () => {
   const open = $('outfit').classList.toggle('open');
   $('outfitToggle').setAttribute('aria-expanded', String(open));
+  document.documentElement.classList.toggle('pop-lock', open);
 };
 
 $('btnSaveOutfit').onclick = () => {
