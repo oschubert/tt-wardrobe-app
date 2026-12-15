@@ -359,3 +359,6 @@ body:has(dialog[open]){overflow:hidden}
 .toolbar button[aria-pressed="true"]:hover{background:#333333}
 [data-theme="dark"] .toolbar button[aria-pressed="true"]{background:#ececec;color:#111111;border-color:#ececec}
 [data-theme="dark"] .toolbar button[aria-pressed="true"]:hover{background:#ffffff}
+
+/* Нажатая кнопка без лишнего старого стиля */
+.toolbar button.on{background:var(--accent);color:var(--accent-text);border-color:var(--accent)}

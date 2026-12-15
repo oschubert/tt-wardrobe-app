@@ -555,7 +555,21 @@ async function toggleFav(it) {
   render();
 }
 
+// Подсветка кнопок «Избранное» и «Мои образы» всегда берётся из текущего состояния:
+// включена может быть только одна из них
+function syncToolbar() {
+  const favOn = !showSaved && !!filters.fav;
+  const outOn = showSaved;
+  $('btnFav').setAttribute('aria-pressed', String(favOn));
+  $('btnFav').classList.toggle('on', favOn);
+  $('btnOutfit').setAttribute('aria-pressed', String(outOn));
+  $('btnOutfit').classList.toggle('on', outOn);
+  $('favBack').hidden = !favOn;
+  $('viewTitle').hidden = !favOn;
+}
+
 function render() {
+  syncToolbar();
   document.body.classList.toggle('saved-view', showSaved);
   $('grid').hidden = showSaved;
   $('saved').hidden = !showSaved;
