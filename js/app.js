@@ -18,7 +18,7 @@ const I18N = {
     editTitle:'Редактирование', newTitle:'Новая вещь', name:'Название', category:'Категория',
     catNone:'Ничего не найдено', catOpen:'Открыть список', catSearchPh:'Начните писать, например «блуз»', chooseCat:'— выберите —', colorLabel:'Цвет', noColor:'— не указан —', tags:'Теги', tagsPh:'лето, работа',
     delete:'Удалить', cancel:'Отмена', save:'Сохранить', original:'Оригинал', cutout:'Без фона', replacePhoto:'Заменить фото', driveIn:'Войти в Google', driveOut:'Выйти из Google', driveSyncing:'Синхронизирую с Google Drive…', driveSynced:'Вещи синхронизированы с Google Drive', driveNoId:'Не задан ID клиента Google', driveNoLib:'Не загрузилась библиотека входа Google', driveNeedSignIn:'Войдите в Google заново', welcomeTitle:'Сохраните свои вещи', welcomeText:'Вещи пока хранятся только на этом телефоне. Войдите в Google, чтобы они сохранялись в вашем Диске и не пропали.', welcomeIn:'Войти в Google', welcomeLater:'Позже',
-    processing:'Обрабатываю фото…', suggested:(n,p)=>`Предложено: ${n} (${p}%). Можно поменять.`,
+    processing:'Подготовка фото…', suggested:(n,p)=>`Предложено: ${n} (${p}%). Можно поменять.`,
     manual:'Категорию выберите вручную.', saved:'Сохранено', deleted:'Вещь удалена',
     confirmDelete:'Удалить вещь?', dbError:'Не удалось открыть хранилище', openCard:n=>`Открыть: ${n}`,
     untitled:'Без названия', themeDark:'Тёмная тема', themeLight:'Светлая тема',
@@ -37,7 +37,7 @@ const I18N = {
     editTitle:'Edit item', newTitle:'New item', name:'Name', category:'Category',
     catNone:'Nothing found', catOpen:'Open list', catSearchPh:'Start typing, e.g. "blouse"', chooseCat:'— choose —', colorLabel:'Color', noColor:'— not set —', tags:'Tags', tagsPh:'summer, work',
     delete:'Delete', cancel:'Cancel', save:'Save', original:'Original', cutout:'Background removed', replacePhoto:'Replace photo', driveIn:'Sign in with Google', driveOut:'Sign out of Google', driveSyncing:'Syncing with Google Drive…', driveSynced:'Items synced with Google Drive', driveNoId:'Google client ID is missing', driveNoLib:'Google sign-in library did not load', driveNeedSignIn:'Please sign in to Google again', welcomeTitle:'Save your items', welcomeText:'Items are only stored on this phone for now. Sign in with Google so they are saved to your Drive and not lost.', welcomeIn:'Sign in with Google', welcomeLater:'Later',
-    processing:'Processing photo…', suggested:(n,p)=>`Suggested: ${n} (${p}%). You can change it.`,
+    processing:'Preparing photo…', suggested:(n,p)=>`Suggested: ${n} (${p}%). You can change it.`,
     manual:'Please choose a category.', saved:'Saved', deleted:'Item deleted',
     confirmDelete:'Delete this item?', dbError:'Could not open storage', openCard:n=>`Open: ${n}`,
     untitled:'Untitled', themeDark:'Dark theme', themeLight:'Light theme',
@@ -56,7 +56,7 @@ const I18N = {
     editTitle:'Artikel bearbeiten', newTitle:'Neuer Artikel', name:'Name', category:'Kategorie',
     catNone:'Nichts gefunden', catOpen:'Liste öffnen', catSearchPh:'Tippen Sie, z. B. „Bluse“', chooseCat:'— auswählen —', colorLabel:'Farbe', noColor:'— nicht angegeben —', tags:'Tags', tagsPh:'Sommer, Arbeit',
     delete:'Löschen', cancel:'Abbrechen', save:'Speichern', original:'Original', cutout:'Ohne Hintergrund', replacePhoto:'Foto ersetzen', driveIn:'Mit Google anmelden', driveOut:'Von Google abmelden', driveSyncing:'Synchronisiere mit Google Drive…', driveSynced:'Artikel mit Google Drive synchronisiert', driveNoId:'Google-Client-ID fehlt', driveNoLib:'Google-Anmeldebibliothek wurde nicht geladen', driveNeedSignIn:'Bitte erneut bei Google anmelden', welcomeTitle:'Artikel sichern', welcomeText:'Artikel werden vorerst nur auf diesem Telefon gespeichert. Melden Sie sich mit Google an, damit sie in Ihrem Drive gesichert werden und nicht verloren gehen.', welcomeIn:'Mit Google anmelden', welcomeLater:'Später',
-    processing:'Foto wird verarbeitet…', suggested:(n,p)=>`Vorschlag: ${n} (${p}%). Sie können es ändern.`,
+    processing:'Foto wird vorbereitet…', suggested:(n,p)=>`Vorschlag: ${n} (${p}%). Sie können es ändern.`,
     manual:'Bitte wählen Sie eine Kategorie.', saved:'Gespeichert', deleted:'Artikel gelöscht',
     confirmDelete:'Diesen Artikel löschen?', dbError:'Speicher konnte nicht geöffnet werden', openCard:n=>`Öffnen: ${n}`,
     untitled:'Ohne Titel', themeDark:'Dunkles Design', themeLight:'Helles Design',
@@ -521,10 +521,12 @@ function buildFilters() {
   buildTabs();
   buildFilterBar();
   $('btnFav').setAttribute('aria-pressed', String(filters.fav));
+  $('favBack').hidden = !filters.fav;
   $('btnFav').classList.toggle('on', filters.fav);
 }
 
 $('btnFav').onclick = () => setFilter({ fav: !filters.fav });
+$('favBack').onclick = () => setFilter({ fav: false });
 
 // ================= СПИСОК =================
 function visible() {
