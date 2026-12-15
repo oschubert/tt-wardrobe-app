@@ -294,5 +294,5 @@ body:has(dialog[open]){overflow:hidden}
   #btnFilters svg{width:20px;height:20px}
 }
 /* Тёмная тема: выбранные кнопки заметно светлее фона */
-[data-theme="dark"] button[aria-pressed="true"]{background:#3d3d3d;color:#ffffff;border-color:#7a7a7a}
+[data-theme="dark"] button[aria-pressed="true"]:not(.tab):not(.sub):not(.chip){background:#3d3d3d;color:#ffffff;border-color:#7a7a7a}
 [data-theme="dark"] .seg button[aria-pressed="true"]{background:#454545;color:#ffffff}
