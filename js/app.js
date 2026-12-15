@@ -264,13 +264,34 @@ const BG_LIB = 'https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/dis
 const TF_LIB = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.1.0';
 let bgFn = null, clf = null;
 
+// Уменьшает фото: длинная сторона до 800 px, формат WebP (с прозрачностью), иначе PNG
+const MAX_SIDE = 800;
+async function shrinkBlob(blob) {
+  try {
+    const bmp = await createImageBitmap(blob);
+    const k = Math.min(1, MAX_SIDE / Math.max(bmp.width, bmp.height));
+    const w = Math.max(1, Math.round(bmp.width * k));
+    const h = Math.max(1, Math.round(bmp.height * k));
+    const c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    c.getContext('2d').drawImage(bmp, 0, 0, w, h);
+    bmp.close?.();
+    let out = await new Promise(r => c.toBlob(r, 'image/webp', 0.85));
+    if (!out || out.type !== 'image/webp') out = await new Promise(r => c.toBlob(r, 'image/png'));
+    return out || blob;
+  } catch (e) {
+    console.warn('Не удалось уменьшить фото, сохраняю как есть', e);
+    return blob;
+  }
+}
+
 async function removeBg(file) {
   try {
     bgFn ??= (await import(BG_LIB)).removeBackground;
-    return await bgFn(file);
+    return await shrinkBlob(await bgFn(file));
   } catch (e) {
     console.warn('Удаление фона недоступно, сохраняю фото как есть', e);
-    return file;
+    return shrinkBlob(file);
   }
 }
 
@@ -918,10 +939,12 @@ async function startNew(file) {
   $('fHint').textContent = '';
   $('btnDelete').hidden = true;
   setForm(draft);
-  setBusy(true, T('processing'));
+  setBusy(true);
+  showPhotoBusy(true);
   $('dlg').showModal();
 
-  const blob = await removeBg(file);
+  let blob;
+  try { blob = await removeBg(file); } finally { showPhotoBusy(false); }
   if (current !== draft) return;
   draft.blob = blob;
   $('pvCut').src = URL.createObjectURL(blob);
@@ -991,7 +1014,8 @@ function showPhotoBusy(on) {
 async function replacePhoto(f, target) {
   toast(T('photoGot'));
   showPhotoBusy(true);
-  setBusy(true, T('processing'));
+  setBusy(true);
+  showPhotoBusy(true);
   try {
     const blob = await removeBg(f);
     if (current !== target) return;

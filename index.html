@@ -41,6 +41,15 @@
     <div class="search">
       <input id="search" type="search" data-i18n-ph="searchPh" placeholder="Поиск: название, тег, категория" data-i18n-aria="searchAria" aria-label="Поиск">
     </div>
+    <button id="btnFilters" class="mob-only icon-only" type="button" aria-expanded="false" data-i18n-aria="filters" aria-label="Фильтры" data-i18n-title="filters" title="Фильтры"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></button>
+    <button id="btnFav" type="button" aria-pressed="false">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      <span class="tb-txt" data-i18n="favorites">Избранное</span>
+    </button>
+    <button id="btnOutfit" type="button" aria-pressed="false">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4H19V8H5zM7 8V20M17 8V20M9 20H15"/></svg>
+      <span class="tb-txt" data-i18n="outfit">Собрать образ</span>
+    </button>
     <button id="btnAdd" class="primary" type="button" aria-label="Добавить вещь">
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M8 3 L3 6 L5 10 L7 9 V20 H17 V9 L19 10 L21 6 L16 3 C15.5 4.5 14 5.5 12 5.5 C10 5.5 8.5 4.5 8 3 Z"/>
@@ -49,15 +58,6 @@
         <path d="M12 5 V19 M5 12 H19"/>
       </svg>
       <span class="tb-txt" data-i18n="addItem">Добавить вещь</span>
-    </button>
-    <button id="btnFilters" class="mob-only" type="button" aria-expanded="false"><span data-i18n="filters">Фильтры</span></button>
-    <button id="btnFav" type="button" aria-pressed="false">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-      <span class="tb-txt" data-i18n="favorites">Избранное</span>
-    </button>
-    <button id="btnOutfit" type="button" aria-pressed="false">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4H19V8H5zM7 8V20M17 8V20M9 20H15"/></svg>
-      <span class="tb-txt" data-i18n="outfit">Собрать образ</span>
     </button>
   </div>
 

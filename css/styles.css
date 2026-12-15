@@ -70,7 +70,7 @@ label input,label select{margin-top:4px}
 .fbar{margin-top:18px;padding:16px 0;border-bottom:1px solid var(--line);background:none;display:grid;gap:14px}
 .frow .seg{justify-self:start}
 .frow{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:center}
-.flabel{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.flabel{font-size:12px;letter-spacing:.02em;color:var(--muted)}
 .fcolors{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .swatch{width:26px;height:26px;border-radius:50%;border:2px solid transparent;padding:0;background-clip:content-box;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(128,128,128,.45)}
 .swatch[style*="conic"],.cdot[style*="conic"]{box-shadow:none;background-clip:border-box;border:0}
@@ -173,7 +173,7 @@ footer a:hover{color:var(--text)}
 dialog{width:min(720px,94vw);border:0;border-radius:14px;padding:22px;color:var(--text);background:var(--card)}
 dialog::backdrop{background:rgba(0,0,0,.45)}
 dialog h2{margin:0 0 12px;font-size:18px}
-.preview{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.preview{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:12px}
 .preview figure{margin:0;text-align:center}
 .preview img{width:100%;height:240px;object-fit:contain;border-radius:10px;border:1px solid var(--line);background:var(--chk-b)}
 .status{display:flex;align-items:center;gap:8px;margin:14px 0 0;background:var(--hover);border:1px solid var(--line);color:var(--text);padding:8px 12px;border-radius:10px;font-size:14px}
@@ -206,7 +206,7 @@ body:has(dialog[open]){overflow:hidden}
 #form label input,#form label select{border:0;background:transparent;padding:6px 0 8px;margin:0;border-radius:0}
 #form label input:focus-visible,#form label select:focus-visible{outline:none}
 #form .field{position:relative;border:1px solid var(--line);border-radius:10px;padding:14px 12px 12px;margin:16px 0 0}
-#form .field > .flabel{position:absolute;top:-9px;left:10px;padding:0 5px;background:var(--card);font-size:12px;line-height:16px;letter-spacing:.02em;color:var(--muted)}
+#form .field > .flabel{position:absolute;top:-9px;left:10px;padding:0 5px;background:var(--card);font-size:12px;line-height:16px;letter-spacing:.02em;color:var(--muted);text-transform:none}
 #dTags{border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;padding:10px 0 0;margin-top:12px!important}
 #dTags:focus-visible{outline:none}
 .outfit-head{display:flex;align-items:center;gap:8px;width:100%;border:0;background:none;padding:0;font-size:16px;font-weight:600;justify-content:flex-start}
@@ -252,10 +252,11 @@ body:has(dialog[open]){overflow:hidden}
   .toolbar{gap:8px}
   .toolbar .search{flex:1 1 100%;min-width:0}
   .toolbar button{flex:1 1 0;justify-content:center;padding:9px 6px;min-width:0}
-  #btnAdd{order:1}
+  #btnFilters{order:1;flex:0 0 44px;width:44px;padding:0;justify-content:center}
   #btnFav{order:2}
   #btnOutfit{order:3}
-  #btnFilters{order:4}
+  #btnAdd{order:4}
+  #btnFilters svg{width:20px;height:20px}
   .tabs{margin-top:6px}
   aside#outfit{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:20;margin:0;border-radius:14px 14px 0 0;max-height:none;overflow:visible;padding:10px 12px 12px;box-shadow:0 -6px 18px rgba(0,0,0,.2)}
   aside#outfit .thumb-pic img{width:40px;height:50px}
