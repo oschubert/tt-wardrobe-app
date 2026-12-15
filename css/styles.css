@@ -421,3 +421,13 @@ body:has(dialog[open]){overflow:hidden}
   aside#outfit.open{left:0;right:0;bottom:52px;border-radius:14px 14px 0 0;box-shadow:0 -6px 18px rgba(0,0,0,.2)}
   .outfit-head .ocount{font-size:14px}
 }
+
+/* Телефон: кнопка «Образ» справа, по размеру текста; открытый образ — попап по центру с крестиком */
+@media (max-width:760px){
+  aside#outfit:not(.open){left:auto;right:12px;bottom:62px;width:auto;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);box-shadow:none;overflow:hidden}
+  aside#outfit:not(.open) .outfit-head{width:auto;gap:10px;height:42px;padding:0;font-size:15px}
+  aside#outfit:not(.open) #outfitClose{display:none!important}
+  aside#outfit.open{left:50%;right:auto;top:50%;bottom:auto;transform:translate(-50%,-50%);width:min(92vw,420px);height:auto;max-height:78vh;overflow:auto;border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 0 0 100vmax rgba(0,0,0,.5)}
+  aside#outfit.open .outfit-head{padding-right:44px}
+  aside#outfit.open #outfitClose{position:absolute;top:10px;right:10px;display:inline-flex!important}
+}

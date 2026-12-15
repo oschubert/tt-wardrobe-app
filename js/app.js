@@ -695,6 +695,13 @@ $('btnFilters').onclick = () => {
   const open = document.body.classList.toggle('fx-open');
   $('btnFilters').setAttribute('aria-expanded', String(open));
 };
+// Попап образа на телефоне закрывается крестиком или после сохранения образа
+function closeOutfitPop() {
+  $('outfit').classList.remove('open');
+  $('outfitToggle').setAttribute('aria-expanded', 'false');
+}
+$('outfitClose').onclick = closeOutfitPop;
+
 $('outfitToggle').onclick = () => {
   const open = $('outfit').classList.toggle('open');
   $('outfitToggle').setAttribute('aria-expanded', String(open));
@@ -706,6 +713,7 @@ $('btnSaveOutfit').onclick = () => {
   const slots = Object.fromEntries(SLOTS.map(s => [s, [...outfit[s]]]));
   savedOutfits.push({ id: `o${Date.now()}${savedOutfits.length}`, name, slots });
   saveOutfits();
+  closeOutfitPop();
   for (const s of SLOTS) outfit[s] = [];
   $('outfitName').value = '';
   renderOutfit();

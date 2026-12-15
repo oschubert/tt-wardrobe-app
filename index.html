@@ -6,7 +6,7 @@
 <title>WardrobeApp</title>
 <script src="https://accounts.google.com/gsi/client" async></script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23111111' d='M8 3 L3 6 L5 10 L7 9 V20 H17 V9 L19 10 L21 6 L16 3 C15.5 4.5 14 5.5 12 5.5 C10 5.5 8.5 4.5 8 3 Z'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/styles.css?v=36">
+<link rel="stylesheet" href="css/styles.css?v=37">
 <meta name="theme-color" content="#0e0e0e">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="WardrobeApp">
@@ -95,6 +95,7 @@
       <div id="empty" class="empty" hidden><p data-i18n="empty">Пока пусто. Нажмите «Добавить вещь».</p></div>
     </div>
     <aside id="outfit" class="outfit" hidden aria-label="Образ">
+      <button id="outfitClose" class="dlg-x mob-only" type="button" aria-label="Закрыть" title="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 <button id="outfitToggle" class="outfit-head" type="button" aria-expanded="false"><span data-i18n="outfitTitle">Образ</span> <span id="outfitCount" class="ocount"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
       <p id="outfitHint" class="hint" data-i18n="outfitHint">Нажмите значок футболки на карточке, чтобы добавить вещь в образ</p>
       <div class="field outfit-name"><span class="flabel" data-i18n="outfitName">Название образа</span><input id="outfitName" type="text" aria-label="Название образа"></div>
@@ -177,6 +178,6 @@
     }
   }
   </script>
-  <script type="module" src="js/app.js?v=36"></script>
+  <script type="module" src="js/app.js?v=37"></script>
 </body>
 </html>
