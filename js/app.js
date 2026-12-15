@@ -1,9 +1,3 @@
-// Диагностика ошибок (временная)
-// Временная диагностика: показывает ошибки на экране. Потом удалим.
-window.addEventListener('error', e => (window.showError ? window.showError('Ошибка: ' + (e.message || e.error)) : alert('Ошибка: ' + (e.message || e.error))));
-window.addEventListener('unhandledrejection', e => (window.showError ? window.showError('Ошибка: ' + (e.reason?.message || e.reason)) : alert('Ошибка: ' + (e.reason?.message || e.reason))));
-
-// ================= ТЕКСТЫ (3 языка) =================
 const I18N = {
   ru: {
     appName:'WardrobeApp', addItem:'Добавить вещь', all:'Все', favorites:'Избранное',
@@ -67,8 +61,6 @@ const I18N = {
 let lang = (() => { try { return localStorage.getItem('wardrobe-lang') || 'ru'; } catch { return 'ru'; } })();
 const T = k => I18N[lang][k] ?? I18N.ru[k] ?? k;
 
-// ================= СЕЗОНЫ (сохраняются как теги) =================
-// В теги записывается русское слово, чтобы фильтр работал при любом языке интерфейса.
 const SEASONS = [
   { id:'зима', name:{ru:'зима',en:'winter',de:'Winter'} },
   { id:'весна', name:{ru:'весна',en:'spring',de:'Frühling'} },
@@ -84,8 +76,6 @@ const SEASON_SVG = {
 };
 const iconNode = svg => { const t = document.createElement('template'); t.innerHTML = svg.trim(); return t.content.firstChild; };
 
-// ================= КАТЕГОРИИ =================
-// id стабилен, названия переводятся. hint — подсказка для автоопределения (английский).
 const CATEGORIES = [
   { id:'casual', name:{ru:'Повседневная',en:'Casual',de:'Alltag'}, children:[
     { id:'blazers', name:{ru:'Пиджаки',en:'Blazers',de:'Blazer'}, hint:'blazer, suit jacket' },
@@ -183,7 +173,6 @@ const leafPath = id => {
   return top.id === id ? cname(top) : `${cname(top)} / ${cname(leaf)}`;
 };
 
-// ================= ЦВЕТА =================
 const COLORS = [
   { id:'black', hex:'#141414', name:{ru:'черный',en:'black',de:'schwarz'} },
   { id:'white', hex:'#f5f5f5', name:{ru:'белый',en:'white',de:'weiß'} },
@@ -201,8 +190,6 @@ const COLORS = [
 const colorName = id => COLORS.find(c => c.id === id)?.name[lang] ?? '';
 const colorHex = id => COLORS.find(c => c.id === id)?.hex ?? 'transparent';
 
-// ================= СЛОТЫ ОБРАЗА =================
-// Вертикальная схема сверху вниз. Вещи распределяются по слотам автоматически.
 const SLOTS = ['outer', 'top', 'bottom', 'socks', 'shoes', 'acc'];
 const slotLabelKey = { outer:'slotOuter', top:'slotTop', bottom:'slotBottom', socks:'slotSocks', shoes:'slotShoes', acc:'slotAcc' };
 const SLOT_BY_LEAF = {
@@ -223,7 +210,6 @@ let outfitOn = true;
 let showSaved = false;
 const OUTFIT_KEY = 'wardrobe-outfits';
 let savedOutfits = (() => { try { return JSON.parse(localStorage.getItem(OUTFIT_KEY)) || []; } catch { return []; } })();
-// Образы хранятся на телефоне и в Drive (файл outfits.json)
 function saveOutfits() {
   try { localStorage.setItem(OUTFIT_KEY, JSON.stringify(savedOutfits)); } catch {}
   Drive.pushOutfits(savedOutfits);
@@ -231,7 +217,6 @@ function saveOutfits() {
 const X_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 const inOutfit = id => SLOTS.some(s => outfit[s].includes(id));
 
-// ================= ХРАНИЛИЩЕ (IndexedDB) =================
 const DB = (() => {
   let p = null;
   const open = () => p ??= new Promise((res, rej) => {
@@ -258,13 +243,10 @@ const DB = (() => {
   };
 })();
 
-// ================= ФОН И КАТЕГОРИЯ (в браузере, опционально) =================
-// Если библиотеки не загрузились, приложение работает: фото сохраняется как есть.
 const BG_LIB = 'https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/dist/index.mjs';
 const TF_LIB = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.1.0';
 let bgFn = null, clf = null;
 
-// Уменьшает фото: длинная сторона до 800 px, формат WebP (с прозрачностью), иначе PNG
 const MAX_SIDE = 800;
 async function shrinkBlob(blob) {
   try {
@@ -349,7 +331,6 @@ async function suggestCategory(blob) {
   } catch { return null; }
 }
 
-// ================= СОСТОЯНИЕ =================
 const $ = id => document.getElementById(id);
 const filters = { q: '', cat: null, colors: [], tags: [], fav: false, worn: 'all' };
 let items = [];
@@ -365,9 +346,7 @@ const dropUrl = id => { if (urls.has(id)) { URL.revokeObjectURL(urls.get(id)); u
 const itemById = id => items.find(x => x.id === id);
 
 const CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-// type: 'info' (чёрное), 'ok' (чёрное с зелёной галочкой), 'error' (красное)
 function toast(msg, type = 'info') {
-  // Обычные сообщения не накладываются друг на друга; красные ошибки остаются на месте
   document.querySelectorAll('.toast:not(.toast-error)').forEach(t => t.remove());
   const el = document.createElement('div');
   el.className = 'toast' + (type === 'error' ? ' toast-error' : type === 'ok' ? ' toast-ok' : '');
@@ -380,7 +359,6 @@ function toast(msg, type = 'info') {
   setTimeout(() => el.remove(), 2600);
 }
 
-// ================= ЯЗЫК И ТЕМА =================
 function applyStaticTexts() {
   document.documentElement.lang = lang;
   document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = T(el.dataset.i18n); });
@@ -420,7 +398,6 @@ $('btnTheme').onclick = () => {
   applyTheme();
 };
 
-// ================= ВКЛАДКИ КАТЕГОРИЙ =================
 function tab(label, active, onClick, cls = 'tab') {
   const b = document.createElement('button');
   b.type = 'button';
@@ -453,14 +430,12 @@ function buildTabs() {
   }
 }
 
-// ================= РАЗДЕЛ ФИЛЬТРОВ (внутри текущей категории) =================
 const matchCat = (it, cat) => !cat || it.catId === cat || groupOf(it.catId)?.id === cat;
 const scopeItems = () => items.filter(it => matchCat(it, filters.cat));
 
 function buildFilterBar() {
   const scope = scopeItems();
 
-  // Цвета: фиксированная палитра, всегда видна
   const colorsBox = $('fColors');
   colorsBox.innerHTML = '';
   for (const c of COLORS) {
@@ -475,7 +450,6 @@ function buildFilterBar() {
     colorsBox.append(b);
   }
 
-  // Теги: сезоны всегда, плюс свои теги из этой категории
   const tagsBox = $('fTags');
   tagsBox.innerHTML = '';
   const tagSet = new Set(SEASONS.map(s => s.id));
@@ -530,7 +504,6 @@ function buildFilters() {
 $('btnFav').onclick = () => setFilter({ fav: !filters.fav });
 $('favBack').onclick = () => setFilter({ fav: false });
 
-// ================= СПИСОК =================
 function visible() {
   const q = filters.q.trim().toLowerCase();
   return items
@@ -555,8 +528,6 @@ async function toggleFav(it) {
   render();
 }
 
-// Подсветка кнопок «Избранное» и «Мои образы» всегда берётся из текущего состояния:
-// включена может быть только одна из них
 function syncToolbar() {
   const favOn = !showSaved && !!filters.fav;
   const outOn = showSaved;
@@ -675,7 +646,6 @@ function render() {
   }
 }
 
-// ================= ОБРАЗ =================
 function syncOutfitPanel() {
   $('outfit').hidden = !outfitOn;
   $('layout').classList.toggle('outfit-on', outfitOn);
@@ -695,7 +665,6 @@ $('btnFilters').onclick = () => {
   const open = document.body.classList.toggle('fx-open');
   $('btnFilters').setAttribute('aria-expanded', String(open));
 };
-// Попап образа на телефоне закрывается крестиком или после сохранения образа
 function closeOutfitPop() {
   $('outfit').classList.remove('open');
   $('outfitToggle').setAttribute('aria-expanded', 'false');
@@ -873,7 +842,6 @@ function renderOutfit() {
   $('outfitCount').textContent = '· ' + SLOTS.reduce((n, s) => n + outfit[s].length, 0);
 }
 
-// ================= ФОРМА =================
 function fillSelects() {
   const sel = $('fCat');
   const keep = sel.value;
@@ -888,10 +856,8 @@ function fillSelects() {
   }
   sel.value = keep;
 
-  // Поиск по категориям: свой список с фильтром; скрытый select хранит значение
   CAT_LIST.length = 0;
   CAT_LABEL.clear();
-  // Одинаковые короткие названия (например, «Другое») в поле показываем с родительской категорией
   const shortCount = new Map();
   for (const top of CATEGORIES) for (const c of (top.children || [top])) shortCount.set(cname(c), (shortCount.get(cname(c)) || 0) + 1);
   const add = (c, parent) => {
@@ -909,8 +875,8 @@ function fillSelects() {
   buildDialogColors();
 }
 
-const CAT_LABEL = new Map();   // id -> подпись
-const CAT_LIST = [];           // [{id, label, lower}]
+const CAT_LABEL = new Map();
+const CAT_LIST = [];
 let catActive = -1;
 
 const catInput = () => $('fCatSearch');
@@ -943,7 +909,6 @@ function openCat(query = '') {
     li.dataset.id = c.id;
     li.textContent = c.label;
     li.setAttribute('aria-selected', 'false');
-    // mousedown, а не click: поле не теряет фокус до выбора
     li.addEventListener('mousedown', ev => { ev.preventDefault(); pickCat(c.id); });
     ul.append(li);
   }
@@ -988,7 +953,6 @@ catInput().addEventListener('keydown', e => {
   else if (e.key === 'Escape') { closeCat(); }
 });
 catInput().addEventListener('blur', () => {
-  // Небольшая задержка, чтобы успел сработать клик по варианту
   setTimeout(() => { closeCat(); setCatValue($('fCat').value); }, 150);
 });
 
@@ -1154,7 +1118,6 @@ $('btnDelete').onclick = async () => {
   toast(T('deleted'));
 };
 
-// Замена фото: каждый раз создаётся новое поле выбора файла, поэтому старое состояние не мешает
 function showPhotoBusy(on) {
   $('pvBusy').hidden = !on;
   document.querySelector('.pv-wrap').classList.toggle('busy', on);
@@ -1196,8 +1159,6 @@ $('btnReplace').onclick = () => {
 $('btnCancel').onclick = () => $('dlg').close();
 $('dlg').addEventListener('close', () => { current = null; });
 
-// ================= ДОБАВЛЕНИЕ, ПОИСК =================
-window.showError = msg => toast(msg, 'error');
 $('btnAdd').onclick = () => $('fileInput').click();
 $('fileInput').onchange = e => {
   const f = e.target.files[0];
@@ -1208,8 +1169,6 @@ $('fileInput').onchange = e => {
 };
 $('search').oninput = e => setFilter({ q: e.target.value });
 
-// ================= GOOGLE DRIVE (вход и хранение в Диске пользователя) =================
-// ID клиента из Google Cloud. Вставьте сюда свой, он выглядит так: 1234-abc.apps.googleusercontent.com
 const GDRIVE = {
   clientId: '625194071268-jjriu70c3ojaogm22a9r7tt62mc4bv3m.apps.googleusercontent.com',
   folder: 'WardrobeApp',
@@ -1322,7 +1281,6 @@ const Drive = (() => {
     await req(`${UPLOAD}/${fileId}?uploadType=media`, { method: 'PATCH', headers: { 'Content-Type': mime }, body });
   }
 
-  // Образы: один файл outfits.json со всем списком
   async function readOutfits() {
     const f = await findByName('outfits.json');
     if (!f) return null;
@@ -1336,7 +1294,6 @@ const Drive = (() => {
     else await createFile('outfits.json', 'application/json', body);
   }
 
-  // Запись идёт по очереди, чтобы не создать два файла outfits.json
   let outfitChain = Promise.resolve();
   function pushOutfits(list) {
     if (!signedIn()) return Promise.resolve();
@@ -1346,7 +1303,6 @@ const Drive = (() => {
     return outfitChain;
   }
 
-  // Сохраняет вещь в Диск: фото (если новое) и файл с данными
   async function push(item) {
     if (!signedIn()) return;
     try {
@@ -1372,7 +1328,6 @@ const Drive = (() => {
     } catch (e) { toast('Drive: ' + e.message, 'error'); }
   }
 
-  // Удаляет вещь с Диска
   async function remove(id) {
     if (!signedIn()) return;
     try {
@@ -1382,7 +1337,6 @@ const Drive = (() => {
     } catch (e) { toast('Drive: ' + e.message, 'error'); }
   }
 
-  // Диск считается главным: локальная копия приводится к его содержимому
   async function pull() {
     const fid = await folder();
     const files = await list(`'${fid}' in parents and trashed=false`);
@@ -1394,7 +1348,6 @@ const Drive = (() => {
     }
     const ids = new Set(remote.map(r => r.data.id));
     const locals = await DB.all();
-    // Вещи, которых ещё нет в Диске, загружаем туда, а не удаляем
     for (const it of locals) {
       if (!ids.has(it.id)) await push({ ...it });
     }
@@ -1413,7 +1366,6 @@ const Drive = (() => {
   async function syncFromDrive() {
     await pull();
     items = await DB.all();
-    // Образы: из Диска, плюс локальные, которых там ещё нет (они уходят в Диск)
     const remote = (await readOutfits()) || [];
     const ids = new Set(remote.map(o => o.id));
     savedOutfits = [...remote, ...savedOutfits.filter(o => !ids.has(o.id))];
@@ -1436,7 +1388,6 @@ $('btnDrive').onclick = () => {
 $('welcomeIn').onclick = () => { $('welcomeDlg').close(); Drive.signIn(); };
 $('welcomeLater').onclick = () => $('welcomeDlg').close();
 
-// ================= СТАРТ =================
 applyTheme();
 applyStaticTexts();
 $('welcomeDlg').showModal();
@@ -1447,7 +1398,6 @@ render();
 renderOutfit();
 DB.all()
   .then(async all => {
-    // Старая категория «Верхняя» без подкатегории переносится в «Другое»
     const LEGACY = { outer:'outer_other', shoes:'shoes_other', sleep:'sleep_other', swim:'swim_other' };
     items = all.map(it => (LEGACY[it.catId] ? { ...it, catId: LEGACY[it.catId] } : it));
     buildFilters();
@@ -1456,7 +1406,6 @@ DB.all()
   })
   .catch(err => { console.error(err); toast(T('dbError')); });
 
-// Телефон: высота футера нужна, чтобы панель «Образ» вставала ровно над ним
 function setFooterHeight() {
   const f = document.querySelector('footer');
   if (f) document.documentElement.style.setProperty('--foot-h', f.offsetHeight + 'px');

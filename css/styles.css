@@ -36,7 +36,6 @@ label input,label select{margin-top:4px}
 .muted{color:var(--muted)}
 .small{font-size:12px}
 
-/* Шапка */
 .top{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:12px max(20px,calc((100% - 1200px) / 2 + 20px));background:var(--card);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:10px}
 .brand .logo{width:28px;height:28px;flex:none;color:var(--text)}
@@ -47,7 +46,6 @@ label input,label select{margin-top:4px}
 .seg button{border:0;border-radius:0;padding:7px 10px;font-size:13px;background:var(--card)}
 .seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-text)}
 
-/* Основная часть */
 .main{flex:1;width:100%;max-width:1200px;margin:0 auto;padding:16px 20px}
 .layout{display:grid;grid-template-columns:1fr;gap:20px}
 .layout.outfit-on{grid-template-columns:1fr 280px}
@@ -55,7 +53,6 @@ label input,label select{margin-top:4px}
 .search{flex:1;min-width:180px}
 .search input{padding:9px 12px}
 
-/* Вкладки категорий */
 .tabs{display:flex;gap:22px;overflow-x:auto;border-bottom:1px solid var(--line);margin-top:16px;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tab{border:0;background:none;padding:10px 0;border-radius:0;font-size:15px;color:var(--muted);position:relative;white-space:nowrap}
@@ -68,7 +65,6 @@ label input,label select{margin-top:4px}
 .sub:hover{background:none;color:var(--text)}
 .sub.active{color:var(--text);text-decoration:underline;text-underline-offset:4px}
 
-/* Раздел фильтров внутри категории */
 .fbar{margin-top:18px;padding:16px 0;border-bottom:1px solid var(--line);background:none;display:grid;gap:14px}
 .frow .seg{justify-self:start}
 .frow{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:center}
@@ -88,7 +84,6 @@ label input,label select{margin-top:4px}
 
 .count{margin:14px 0 12px;font-size:13px;color:var(--muted)}
 
-/* Сетка */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:18px;align-content:start}
 .card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;cursor:pointer;transition:border-color .15s}
 .card:hover{border-color:var(--text)}
@@ -122,7 +117,6 @@ label input,label select{margin-top:4px}
 .fav[aria-pressed="true"] svg{fill:currentColor}
 .empty{text-align:center;padding:60px 20px;color:var(--muted);grid-column:1/-1}
 
-/* Образ */
 .outfit{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;position:sticky;top:76px;align-self:start}
 .outfit h2{font-size:16px;margin:0 0 4px}
 .outfit .hint{font-size:12px;color:var(--muted);margin:0 0 10px}
@@ -167,14 +161,12 @@ label input,label select{margin-top:4px}
 .saved-card .del{margin-top:8px}
 body.saved-view #tabs,body.saved-view #subtabs,body.saved-view #fbar,body.saved-view #count{display:none!important}
 
-/* Футер */
 footer{border-top:1px solid var(--line);background:var(--card);padding:12px 20px;font-size:13px;color:var(--muted)}
 footer .inner{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;align-items:center}
 footer nav{display:flex;gap:16px}
 footer a{color:var(--muted)}
 footer a:hover{color:var(--text)}
 
-/* Окно вещи */
 dialog{width:min(720px,94vw);border:0;border-radius:14px;padding:22px;color:var(--text);background:var(--card)}
 dialog::backdrop{background:rgba(0,0,0,.45)}
 dialog h2{margin:0 0 12px;font-size:18px}
@@ -205,7 +197,7 @@ body:has(dialog[open]){overflow:hidden}
 .drive-btn.is-on{background:var(--card);color:var(--text);border-color:var(--line)}
 .drive-btn.is-on:hover{background:var(--hover)}
 .drive-btn svg{width:16px;height:16px;flex:none}
-/* Поля окна: подпись сидит на рамке, как у Material */
+
 #form label{position:relative;display:block;border:1px solid var(--line);border-radius:10px;padding:14px 12px 2px;margin:16px 0 0;font-size:15px;transition:border-color .15s}
 #form label:focus-within{border-color:var(--text)}
 #form label > span:first-child{position:absolute;top:-9px;left:10px;padding:0 5px;background:var(--card);font-size:12px;line-height:16px;color:var(--muted)}
@@ -282,7 +274,6 @@ body:has(dialog[open]){overflow:hidden}
   .dlg-actions{margin-top:10px}
 }
 
-/* Шапка на телефоне: название и язык/тема в одну строку, вход в Google — на всю ширину ниже */
 @media (max-width:760px){
   .top{display:grid;grid-template-columns:1fr auto auto;gap:8px 8px;align-items:center;padding:10px 12px}
   .top .actions{display:contents}
@@ -293,35 +284,30 @@ body:has(dialog[open]){overflow:hidden}
   #btnDrive{grid-column:1 / -1;grid-row:2;width:100%;height:42px;justify-content:center;font-size:15px;margin:0}
 }
 
-/* Телефон: кнопки панели одной высоты, фильтр — полноценная квадратная кнопка */
 @media (max-width:760px){
   .toolbar button{height:44px}
   #btnFilters{flex:0 0 44px;width:44px;height:44px;padding:0;justify-content:center}
   #btnFilters svg{width:20px;height:20px}
 }
-/* Тёмная тема: выбранные кнопки заметно светлее фона */
+
 [data-theme="dark"] button[aria-pressed="true"]:not(.tab):not(.sub):not(.chip){background:#3d3d3d;color:#ffffff;border-color:#7a7a7a}
 [data-theme="dark"] .seg button[aria-pressed="true"]{background:#454545;color:#ffffff}
 
-/* Панель: поиск и все кнопки одной высоты и одной рамки */
 .toolbar input,
 .toolbar button{height:42px;box-sizing:border-box}
 #btnFilters{width:42px;flex:0 0 42px}
 
-/* Окно «Сохраните свои вещи»: обе кнопки с видимой рамкой */
 [data-theme="dark"] #welcomeDlg .primary{border-color:#5a5a5a}
 #welcomeIn:focus-visible,#welcomeIn:focus{outline:2px solid var(--focus);outline-offset:2px}
 
-/* Окно образа: кнопки одной высоты и одной рамки, «Очистить» красным */
 .outfit-actions button,.outfit-head{box-sizing:border-box}
 .outfit-actions button{height:42px}
-/* Тёмная тема: основная кнопка светлая, с тёмным текстом — хорошо видна */
+
 [data-theme="dark"] .primary{background:#ececec;color:#111111;border-color:#ececec}
 [data-theme="dark"] .primary:hover{background:#ffffff;opacity:1}
 [data-theme="dark"] .primary:disabled{background:#3a3a3a;color:#9a9a9a;border-color:#3a3a3a;opacity:1}
 [data-theme="dark"] button{border-color:#4a4a4a}
 
-/* Категория: поле с поиском, крестик и стрелка списка */
 .combo{position:relative;display:block;margin-top:4px}
 #form label .combo input{padding-right:64px}
 .combo-btn{position:absolute;top:50%;transform:translateY(-50%);width:30px;height:30px;padding:0;justify-content:center;border:0;background:transparent;color:var(--muted);border-radius:8px}
@@ -335,17 +321,14 @@ body:has(dialog[open]){overflow:hidden}
 .cat-list li.cat-none{color:var(--muted);cursor:default}
 .cat-list li.cat-none:hover{background:none}
 
-/* Тёмная тема: выбранный сезон и выбранный цвет хорошо видны */
 [data-theme="dark"] .chip.active{background:#ececec;color:#111111;border-color:#ececec}
 [data-theme="dark"] .chip.active:hover{background:#ffffff}
 [data-theme="dark"] .swatch[aria-pressed="true"]{border-color:var(--card);box-shadow:0 0 0 2px var(--card),0 0 0 4px #f5f5f5}
 .swatch[aria-pressed="true"]{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--text)}
 
-/* Крестик закрытия: только значок, без рамки и фона */
 .dlg-x,[data-theme="dark"] .dlg-x{background:transparent;border-color:transparent}
 .dlg-x:hover,[data-theme="dark"] .dlg-x:hover{background:var(--hover);color:var(--text)}
 
-/* Поле категории: кнопки с рамкой, длинный текст обрезается многоточием и не заходит под кнопки */
 .combo-btn{border:1px solid var(--line);background:var(--card)}
 [data-theme="dark"] .combo-btn{border-color:#5a5a5a;background:#2c2c2c}
 [data-theme="dark"] .combo-btn:hover{background:#3d3d3d}
@@ -353,55 +336,45 @@ body:has(dialog[open]){overflow:hidden}
 #catClear{right:40px}
 #catToggle{right:4px}
 
-/* Заголовок раздела и явно видное нажатое состояние кнопок «Избранное» и «Мои образы» */
 .view-title{font-size:18px;font-weight:600;margin:14px 0 6px}
 .toolbar button[aria-pressed="true"]{background:#111111;color:#ffffff;border-color:#111111}
 .toolbar button[aria-pressed="true"]:hover{background:#333333}
 [data-theme="dark"] .toolbar button[aria-pressed="true"]{background:#ececec;color:#111111;border-color:#ececec}
 [data-theme="dark"] .toolbar button[aria-pressed="true"]:hover{background:#ffffff}
 
-/* Нажатая кнопка без лишнего старого стиля */
 .toolbar button.on{background:var(--accent);color:var(--accent-text);border-color:var(--accent)}
 
-/* На телефоне после нажатия кнопка не должна оставаться в состоянии «наведено» */
 @media (hover:none){
   .toolbar button:hover{background:var(--card)}
 }
 
-/* Кнопка «Фильтры» в открытом состоянии выглядит так же, как нажатые «Избранное» и «Мои образы» */
 .toolbar button[aria-expanded="true"]{background:#111111;color:#ffffff;border-color:#111111}
 [data-theme="dark"] .toolbar button[aria-expanded="true"]{background:#ececec;color:#111111;border-color:#ececec}
 
-/* ===== Единая высота и единый вид нажатых кнопок панели ===== */
 :root{--tb-h:42px}
 @media (max-width:760px){:root{--tb-h:44px}}
 .toolbar input,.toolbar button{height:var(--tb-h);box-sizing:border-box}
 #btnFilters{width:var(--tb-h);flex:0 0 var(--tb-h);padding:0}
-/* «Фильтры», «Избранное» и «Мои образы» в нажатом состоянии выглядят одинаково */
+
 .toolbar button[aria-pressed="true"],.toolbar button[aria-expanded="true"],.toolbar button.on{background:#111111;color:#ffffff;border-color:#111111}
 [data-theme="dark"] .toolbar button[aria-pressed="true"],[data-theme="dark"] .toolbar button[aria-expanded="true"],[data-theme="dark"] .toolbar button.on{background:#ececec;color:#111111;border-color:#ececec}
 
-/* Нажатое состояние панели: самое сильное правило, чтобы ни hover, ни фон по умолчанию его не перебивали */
 #btnFilters[aria-expanded="true"],#btnFav[aria-pressed="true"],#btnOutfit[aria-pressed="true"]{background:#111111 !important;color:#ffffff !important;border-color:#111111 !important}
 [data-theme="dark"] #btnFilters[aria-expanded="true"],[data-theme="dark"] #btnFav[aria-pressed="true"],[data-theme="dark"] #btnOutfit[aria-pressed="true"]{background:#ececec !important;color:#111111 !important;border-color:#ececec !important}
 
-/* Окно образа: больше воздуха над кнопками и одинаковая высота «Очистить» и «Сохранить образ» */
 .outfit-actions{margin-top:18px;align-items:stretch}
 .outfit-actions button{height:var(--tb-h);min-height:0;box-sizing:border-box;padding-top:0;padding-bottom:0;line-height:1.2;margin:0}
 
-/* Телефон: нижняя панель «Образ» не закрывает футер */
 @media (max-width:760px){
   footer{padding-bottom:88px}
 }
 
-/* Телефон: футер внизу экрана, вкладка «Образ» стоит прямо над ним */
 @media (max-width:760px){
   footer{position:fixed;left:0;right:0;bottom:0;z-index:19;margin:0;padding:10px 16px}
   .main{padding-bottom:calc(var(--foot-h,56px) + 96px)}
   .outfit{bottom:var(--foot-h,56px)}
 }
 
-/* Телефон: футер фиксированной высоты внизу, вкладка «Образ» ровно над ним (без измерения высоты скриптом) */
 @media (max-width:760px){
   footer{height:52px;box-sizing:border-box;padding:0 16px;display:flex;align-items:center;font-size:12px}
   footer .inner{flex-wrap:nowrap;gap:12px;width:100%}
@@ -409,12 +382,10 @@ body:has(dialog[open]){overflow:hidden}
   .outfit{bottom:52px}
 }
 
-/* Телефон: вкладка «Образ» точно над футером (перебивает старое правило aside#outfit) */
 @media (max-width:760px){
   aside#outfit{bottom:52px}
 }
 
-/* Телефон: «Образ» — компактная кнопка с количеством вещей над футером; раскрывается как панель */
 @media (max-width:760px){
   aside#outfit:not(.open){left:12px;right:12px;bottom:62px;height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;box-shadow:none;background:var(--card);overflow:hidden}
   aside#outfit:not(.open) .outfit-head{height:42px;width:100%;justify-content:space-between;font-size:15px;padding:0;background:none;border:0}
@@ -422,7 +393,6 @@ body:has(dialog[open]){overflow:hidden}
   .outfit-head .ocount{font-size:14px}
 }
 
-/* Телефон: кнопка «Образ» справа, по размеру текста; открытый образ — попап по центру с крестиком */
 @media (max-width:760px){
   aside#outfit:not(.open){left:auto;right:12px;bottom:62px;width:auto;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);box-shadow:none;overflow:hidden}
   aside#outfit:not(.open) .outfit-head{width:auto;gap:10px;height:42px;padding:0;font-size:15px}
@@ -432,13 +402,14 @@ body:has(dialog[open]){overflow:hidden}
   aside#outfit.open #outfitClose{position:absolute;top:10px;right:10px;display:inline-flex!important}
 }
 
-/* Открытый образ на телефоне закрывается только крестиком: стрелку в заголовке прячем */
 @media (max-width:760px){
   aside#outfit.open .chev{display:none}
 }
 
-/* Телефон: пока открыт попап образа, фон не прокручивается; внутри попапа прокрутка остаётся */
 @media (max-width:760px){
   html.pop-lock,html.pop-lock body{overflow:hidden}
   aside#outfit.open{overscroll-behavior:contain}
 }
+
+.outfit .field.outfit-name:focus-within{border-color:var(--text)}
+.outfit .field.outfit-name:focus-within > .flabel{color:var(--text)}
