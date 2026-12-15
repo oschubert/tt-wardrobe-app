@@ -16,7 +16,7 @@ const I18N = {
     shown:(n,t)=>`Показано: ${n} из ${t}`,
     empty:'Пока пусто. Нажмите «Добавить вещь».', noFav:'В избранном пока ничего нет.', noMatch:'Ничего не найдено. Сбросьте фильтры.',
     editTitle:'Редактирование', newTitle:'Новая вещь', name:'Название', category:'Категория',
-    chooseCat:'— выберите —', colorLabel:'Цвет', noColor:'— не указан —', tags:'Теги', tagsPh:'лето, работа',
+    catSearchPh:'Начните писать, например «блуз»', chooseCat:'— выберите —', colorLabel:'Цвет', noColor:'— не указан —', tags:'Теги', tagsPh:'лето, работа',
     delete:'Удалить', cancel:'Отмена', save:'Сохранить', original:'Оригинал', cutout:'Без фона', replacePhoto:'Заменить фото', driveIn:'Войти в Google', driveOut:'Выйти из Google', driveSyncing:'Синхронизирую с Google Drive…', driveSynced:'Вещи синхронизированы с Google Drive', driveNoId:'Не задан ID клиента Google', driveNoLib:'Не загрузилась библиотека входа Google', driveNeedSignIn:'Войдите в Google заново', welcomeTitle:'Сохраните свои вещи', welcomeText:'Вещи пока хранятся только на этом телефоне. Войдите в Google, чтобы они сохранялись в вашем Диске и не пропали.', welcomeIn:'Войти в Google', welcomeLater:'Позже',
     processing:'Обрабатываю фото…', suggested:(n,p)=>`Предложено: ${n} (${p}%). Можно поменять.`,
     manual:'Категорию выберите вручную.', saved:'Сохранено', deleted:'Вещь удалена',
@@ -35,7 +35,7 @@ const I18N = {
     shown:(n,t)=>`Showing: ${n} of ${t}`,
     empty:'Nothing here yet. Tap “Add item”.', noFav:'No favorites yet.', noMatch:'Nothing found. Clear the filters.',
     editTitle:'Edit item', newTitle:'New item', name:'Name', category:'Category',
-    chooseCat:'— choose —', colorLabel:'Color', noColor:'— not set —', tags:'Tags', tagsPh:'summer, work',
+    catSearchPh:'Start typing, e.g. "blouse"', chooseCat:'— choose —', colorLabel:'Color', noColor:'— not set —', tags:'Tags', tagsPh:'summer, work',
     delete:'Delete', cancel:'Cancel', save:'Save', original:'Original', cutout:'Background removed', replacePhoto:'Replace photo', driveIn:'Sign in with Google', driveOut:'Sign out of Google', driveSyncing:'Syncing with Google Drive…', driveSynced:'Items synced with Google Drive', driveNoId:'Google client ID is missing', driveNoLib:'Google sign-in library did not load', driveNeedSignIn:'Please sign in to Google again', welcomeTitle:'Save your items', welcomeText:'Items are only stored on this phone for now. Sign in with Google so they are saved to your Drive and not lost.', welcomeIn:'Sign in with Google', welcomeLater:'Later',
     processing:'Processing photo…', suggested:(n,p)=>`Suggested: ${n} (${p}%). You can change it.`,
     manual:'Please choose a category.', saved:'Saved', deleted:'Item deleted',
@@ -54,7 +54,7 @@ const I18N = {
     shown:(n,t)=>`Angezeigt: ${n} von ${t}`,
     empty:'Noch leer. Tippen Sie auf „Artikel hinzufügen“.', noFav:'Noch keine Favoriten.', noMatch:'Nichts gefunden. Setzen Sie die Filter zurück.',
     editTitle:'Artikel bearbeiten', newTitle:'Neuer Artikel', name:'Name', category:'Kategorie',
-    chooseCat:'— auswählen —', colorLabel:'Farbe', noColor:'— nicht angegeben —', tags:'Tags', tagsPh:'Sommer, Arbeit',
+    catSearchPh:'Tippen Sie, z. B. „Bluse“', chooseCat:'— auswählen —', colorLabel:'Farbe', noColor:'— nicht angegeben —', tags:'Tags', tagsPh:'Sommer, Arbeit',
     delete:'Löschen', cancel:'Abbrechen', save:'Speichern', original:'Original', cutout:'Ohne Hintergrund', replacePhoto:'Foto ersetzen', driveIn:'Mit Google anmelden', driveOut:'Von Google abmelden', driveSyncing:'Synchronisiere mit Google Drive…', driveSynced:'Artikel mit Google Drive synchronisiert', driveNoId:'Google-Client-ID fehlt', driveNoLib:'Google-Anmeldebibliothek wurde nicht geladen', driveNeedSignIn:'Bitte erneut bei Google anmelden', welcomeTitle:'Artikel sichern', welcomeText:'Artikel werden vorerst nur auf diesem Telefon gespeichert. Melden Sie sich mit Google an, damit sie in Ihrem Drive gesichert werden und nicht verloren gehen.', welcomeIn:'Mit Google anmelden', welcomeLater:'Später',
     processing:'Foto wird verarbeitet…', suggested:(n,p)=>`Vorschlag: ${n} (${p}%). Sie können es ändern.`,
     manual:'Bitte wählen Sie eine Kategorie.', saved:'Gespeichert', deleted:'Artikel gelöscht',
@@ -857,8 +857,34 @@ function fillSelects() {
   }
   sel.value = keep;
 
+  // Поиск по категориям: видимое поле с подсказками, скрытый select хранит значение
+  const dl = $('catList');
+  dl.innerHTML = '';
+  CAT_LABEL.clear(); CAT_BY_LABEL.clear();
+  const add = (c, label) => {
+    CAT_LABEL.set(c.id, label);
+    CAT_BY_LABEL.set(label.toLowerCase(), c.id);
+    const o = document.createElement('option'); o.value = label; dl.append(o);
+  };
+  for (const top of CATEGORIES) {
+    if (top.children) for (const c of top.children) add(c, `${cname(c)} · ${cname(top)}`);
+    else add(top, cname(top));
+  }
+  setCatValue(sel.value);
+
   buildDialogColors();
 }
+
+const CAT_LABEL = new Map();     // id -> подпись
+const CAT_BY_LABEL = new Map();  // подпись в нижнем регистре -> id
+function setCatValue(id) {
+  $('fCat').value = id || '';
+  $('fCatSearch').value = CAT_LABEL.get(id) || '';
+}
+$('fCatSearch').addEventListener('input', e => {
+  $('fCat').value = CAT_BY_LABEL.get(e.target.value.trim().toLowerCase()) || '';
+});
+$('fCatSearch').addEventListener('change', () => setCatValue($('fCat').value));
 
 let dlgSeasons = [];
 function buildDialogColors() {
@@ -896,7 +922,7 @@ function buildDialogSeasons() {
 
 function setForm(v) {
   $('fName').value = v.name || '';
-  $('fCat').value = v.catId || '';
+  setCatValue(v.catId || '');
   setColor(v.color || '');
   const all = v.tags || [];
   dlgSeasons = all.filter(t => SEASONS.some(s => s.id === t));
@@ -966,6 +992,11 @@ async function startNew(file) {
 $('form').onsubmit = async e => {
   e.preventDefault();
   if (!current) return;
+  if (!$('fCat').value) {
+    $('fCatSearch').focus();
+    toast(T('chooseCat'), 'error');
+    return;
+  }
   const old = itemById(current.id);
   const blob = current.blob || old?.blob;
   if (!blob) return;
