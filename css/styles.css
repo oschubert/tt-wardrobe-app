@@ -145,7 +145,7 @@ label input,label select{margin-top:4px}
 .thumb-x{position:absolute;top:-6px;right:-6px;width:22px;height:22px;padding:0;justify-content:center;border-radius:50%;background:var(--card);border:1px solid var(--line);line-height:0}
 .thumb-x svg{width:12px;height:12px;display:block}
 .slot-empty{width:74px;height:90px;border:1px dashed var(--line);border-radius:8px;display:grid;place-items:center;font-size:12px;color:var(--muted)}
-.outfit .field.outfit-name{margin:16px 0 12px;position:relative;border:1px solid var(--line);border-radius:10px;padding:14px 12px 8px}
+.outfit .field.outfit-name{margin:22px 0 12px;position:relative;border:1px solid var(--line);border-radius:10px;padding:14px 12px 8px}
 .outfit .field.outfit-name > .flabel{position:absolute;top:-9px;left:10px;padding:0 5px;background:var(--card);font-size:12px;line-height:16px;letter-spacing:.02em;color:var(--muted)}
 .outfit .field.outfit-name input{border:0;background:transparent;padding:4px 0 6px;margin:0;border-radius:0;width:100%}
 .outfit .field.outfit-name input:focus-visible{outline:none}
@@ -267,7 +267,8 @@ body:has(dialog[open]){overflow:hidden}
   aside#outfit .thumb-pic img{width:40px;height:50px}
   aside#outfit .thumb-x{width:20px;height:20px}
   aside#outfit .board-row{padding:4px 0}
-  aside#outfit .outfit-name{margin:6px 0 6px}
+  aside#outfit .outfit .field.outfit-name,
+  aside#outfit .field.outfit-name{margin:22px 0 12px}
   .layout.outfit-on{grid-template-columns:1fr}
   dialog{width:94vw;max-height:92vh;overflow:auto;padding:16px}
   dialog h2{margin:0 0 8px}
@@ -304,8 +305,6 @@ body:has(dialog[open]){overflow:hidden}
 .toolbar input,
 .toolbar button{height:42px;box-sizing:border-box}
 #btnFilters{width:42px;flex:0 0 42px}
-[data-theme="dark"] .toolbar .primary{background:#2c2c2c;color:var(--text);border-color:#4a4a4a}
-[data-theme="dark"] .toolbar .primary:hover{background:#3d3d3d}
 
 /* Окно «Сохраните свои вещи»: обе кнопки с видимой рамкой */
 [data-theme="dark"] #welcomeDlg .primary{border-color:#5a5a5a}
@@ -314,5 +313,8 @@ body:has(dialog[open]){overflow:hidden}
 /* Окно образа: кнопки одной высоты и одной рамки, «Очистить» красным */
 .outfit-actions button,.outfit-head{box-sizing:border-box}
 .outfit-actions button{height:42px}
-[data-theme="dark"] .primary{border-color:#5a5a5a}
+/* Тёмная тема: основная кнопка светлая, с тёмным текстом — хорошо видна */
+[data-theme="dark"] .primary{background:#ececec;color:#111111;border-color:#ececec}
+[data-theme="dark"] .primary:hover{background:#ffffff;opacity:1}
+[data-theme="dark"] .primary:disabled{background:#3a3a3a;color:#9a9a9a;border-color:#3a3a3a;opacity:1}
 [data-theme="dark"] button{border-color:#4a4a4a}
