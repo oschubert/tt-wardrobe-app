@@ -400,3 +400,11 @@ body:has(dialog[open]){overflow:hidden}
   .main{padding-bottom:calc(var(--foot-h,56px) + 96px)}
   .outfit{bottom:var(--foot-h,56px)}
 }
+
+/* Телефон: футер фиксированной высоты внизу, вкладка «Образ» ровно над ним (без измерения высоты скриптом) */
+@media (max-width:760px){
+  footer{height:52px;box-sizing:border-box;padding:0 16px;display:flex;align-items:center;font-size:12px}
+  footer .inner{flex-wrap:nowrap;gap:12px;width:100%}
+  .main{padding-bottom:calc(52px + 96px)}
+  .outfit{bottom:52px}
+}
