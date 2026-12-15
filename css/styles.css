@@ -179,7 +179,7 @@ label input,label select{margin-top:4px}
 .saved-head h3{margin:0;font-size:16px;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .del-btn{padding:6px;border-color:transparent;background:none;flex:none}
 .del-btn svg{width:18px;height:18px;display:block}
-body.saved-view #tabs,body.saved-view #subtabs,body.saved-view #fbar,body.saved-view #count{display:none!important}
+body.saved-view #tabs,body.saved-view #subtabs,body.saved-view #count{display:none!important}
 
 footer{border-top:1px solid var(--line);background:var(--card);padding:12px 20px;font-size:13px;color:var(--muted)}
 footer .inner{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;align-items:center}
