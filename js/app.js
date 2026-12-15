@@ -522,6 +522,8 @@ function buildFilters() {
   buildFilterBar();
   $('btnFav').setAttribute('aria-pressed', String(filters.fav));
   $('favBack').hidden = !filters.fav;
+  $('viewTitle').hidden = !filters.fav;
+  $('viewTitle').textContent = T('favorites');
   $('btnFav').classList.toggle('on', filters.fav);
 }
 
@@ -713,12 +715,15 @@ function ask(msg) {
 function renderSaved() {
   const box = $('saved');
   box.innerHTML = '';
+  const title = document.createElement('h2');
+  title.className = 'view-title';
+  title.textContent = T('outfit');
   const back = document.createElement('button');
   back.type = 'button';
   back.className = 'link back';
   back.textContent = '← ' + T('backToItems');
   back.onclick = () => showSavedView(false);
-  box.append(back);
+  box.append(title, back);
   if (!savedOutfits.length) {
     const p = document.createElement('p');
     p.className = 'empty';

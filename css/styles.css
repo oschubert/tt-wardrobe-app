@@ -352,3 +352,10 @@ body:has(dialog[open]){overflow:hidden}
 #form label .combo input{padding-right:70px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
 #catClear{right:40px}
 #catToggle{right:4px}
+
+/* Заголовок раздела и явно видное нажатое состояние кнопок «Избранное» и «Мои образы» */
+.view-title{font-size:18px;font-weight:600;margin:14px 0 6px}
+.toolbar button[aria-pressed="true"]{background:#111111;color:#ffffff;border-color:#111111}
+.toolbar button[aria-pressed="true"]:hover{background:#333333}
+[data-theme="dark"] .toolbar button[aria-pressed="true"]{background:#ececec;color:#111111;border-color:#ececec}
+[data-theme="dark"] .toolbar button[aria-pressed="true"]:hover{background:#ffffff}
