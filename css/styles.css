@@ -388,3 +388,8 @@ body:has(dialog[open]){overflow:hidden}
 /* Окно образа: больше воздуха над кнопками и одинаковая высота «Очистить» и «Сохранить образ» */
 .outfit-actions{margin-top:18px;align-items:stretch}
 .outfit-actions button{height:var(--tb-h);min-height:0;box-sizing:border-box;padding-top:0;padding-bottom:0;line-height:1.2;margin:0}
+
+/* Телефон: нижняя панель «Образ» не закрывает футер */
+@media (max-width:760px){
+  footer{padding-bottom:88px}
+}
