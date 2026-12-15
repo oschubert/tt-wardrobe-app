@@ -380,3 +380,7 @@ body:has(dialog[open]){overflow:hidden}
 /* «Фильтры», «Избранное» и «Мои образы» в нажатом состоянии выглядят одинаково */
 .toolbar button[aria-pressed="true"],.toolbar button[aria-expanded="true"],.toolbar button.on{background:#111111;color:#ffffff;border-color:#111111}
 [data-theme="dark"] .toolbar button[aria-pressed="true"],[data-theme="dark"] .toolbar button[aria-expanded="true"],[data-theme="dark"] .toolbar button.on{background:#ececec;color:#111111;border-color:#ececec}
+
+/* Нажатое состояние панели: самое сильное правило, чтобы ни hover, ни фон по умолчанию его не перебивали */
+#btnFilters[aria-expanded="true"],#btnFav[aria-pressed="true"],#btnOutfit[aria-pressed="true"]{background:#111111 !important;color:#ffffff !important;border-color:#111111 !important}
+[data-theme="dark"] #btnFilters[aria-expanded="true"],[data-theme="dark"] #btnFav[aria-pressed="true"],[data-theme="dark"] #btnOutfit[aria-pressed="true"]{background:#ececec !important;color:#111111 !important;border-color:#ececec !important}
