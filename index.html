@@ -94,11 +94,11 @@
     </div>
     <aside id="outfit" class="outfit" hidden aria-label="Образ">
 <button id="outfitToggle" class="outfit-head" type="button" aria-expanded="false"><span data-i18n="outfitTitle">Образ</span> <span id="outfitCount" class="ocount"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="field outfit-name"><span class="flabel" data-i18n="outfitName">Название образа</span><input id="outfitName" type="text" aria-label="Название образа"></div>
       <p id="outfitHint" class="hint" data-i18n="outfitHint">Нажмите значок футболки на карточке, чтобы добавить вещь в образ</p>
       <div id="slots" class="slots"></div>
-      <input id="outfitName" class="outfit-name" data-i18n-ph="outfitName" placeholder="Название образа" aria-label="Название образа">
       <div class="outfit-actions">
-        <button id="btnClearOutfit" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="width:14px;height:14px"><path d="M6 6l12 12M18 6L6 18"/></svg><span data-i18n="clearShort">Очистить</span></button>
+        <button id="btnClearOutfit" class="danger" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="width:14px;height:14px"><path d="M6 6l12 12M18 6L6 18"/></svg><span data-i18n="clearShort">Очистить</span></button>
         <button id="btnSaveOutfit" class="primary" type="button" data-i18n="saveOutfit">Сохранить образ</button>
       </div>
     </aside>
