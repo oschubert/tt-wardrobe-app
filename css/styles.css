@@ -18,8 +18,8 @@ html,body{margin:0}
 body{min-height:100vh;display:flex;flex-direction:column;font-family:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);transition:background .2s,color .2s}
 button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--text);padding:8px 12px;border-radius:10px;transition:background .15s;display:inline-flex;align-items:center;gap:6px;font-size:14px}
 button:hover{background:var(--hover)}
-[data-theme="dark"] button:not(.primary){background:#2c2c2c;border-color:#5a5a5a}
-[data-theme="dark"] button:not(.primary):hover{background:#3d3d3d}
+[data-theme="dark"] dialog button:not(.primary):not(.chip):not(.tab){background:#2c2c2c;border-color:#5a5a5a}
+[data-theme="dark"] dialog button:not(.primary):not(.chip):not(.tab):hover{background:#3d3d3d}
 button:disabled{opacity:.5;cursor:not-allowed}
 button:focus-visible,input:focus-visible,select:focus-visible,.card:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .primary{background:var(--accent);color:var(--accent-text);border-color:var(--accent)}
