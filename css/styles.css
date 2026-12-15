@@ -431,3 +431,8 @@ body:has(dialog[open]){overflow:hidden}
   aside#outfit.open .outfit-head{padding-right:44px}
   aside#outfit.open #outfitClose{position:absolute;top:10px;right:10px;display:inline-flex!important}
 }
+
+/* Открытый образ на телефоне закрывается только крестиком: стрелку в заголовке прячем */
+@media (max-width:760px){
+  aside#outfit.open .chev{display:none}
+}
