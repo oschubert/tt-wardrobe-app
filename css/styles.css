@@ -371,3 +371,12 @@ body:has(dialog[open]){overflow:hidden}
 /* Кнопка «Фильтры» в открытом состоянии выглядит так же, как нажатые «Избранное» и «Мои образы» */
 .toolbar button[aria-expanded="true"]{background:#111111;color:#ffffff;border-color:#111111}
 [data-theme="dark"] .toolbar button[aria-expanded="true"]{background:#ececec;color:#111111;border-color:#ececec}
+
+/* ===== Единая высота и единый вид нажатых кнопок панели ===== */
+:root{--tb-h:42px}
+@media (max-width:760px){:root{--tb-h:44px}}
+.toolbar input,.toolbar button{height:var(--tb-h);box-sizing:border-box}
+#btnFilters{width:var(--tb-h);flex:0 0 var(--tb-h);padding:0}
+/* «Фильтры», «Избранное» и «Мои образы» в нажатом состоянии выглядят одинаково */
+.toolbar button[aria-pressed="true"],.toolbar button[aria-expanded="true"],.toolbar button.on{background:#111111;color:#ffffff;border-color:#111111}
+[data-theme="dark"] .toolbar button[aria-pressed="true"],[data-theme="dark"] .toolbar button[aria-expanded="true"],[data-theme="dark"] .toolbar button.on{background:#ececec;color:#111111;border-color:#ececec}
