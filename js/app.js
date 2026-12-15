@@ -16,7 +16,7 @@ const I18N = {
     shown:(n,t)=>`Показано: ${n} из ${t}`,
     empty:'Пока пусто. Нажмите «Добавить вещь».', noFav:'В избранном пока ничего нет.', noMatch:'Ничего не найдено. Сбросьте фильтры.',
     editTitle:'Редактирование', newTitle:'Новая вещь', name:'Название', category:'Категория',
-    catSearchPh:'Начните писать, например «блуз»', chooseCat:'— выберите —', colorLabel:'Цвет', noColor:'— не указан —', tags:'Теги', tagsPh:'лето, работа',
+    catNone:'Ничего не найдено', catOpen:'Открыть список', catSearchPh:'Начните писать, например «блуз»', chooseCat:'— выберите —', colorLabel:'Цвет', noColor:'— не указан —', tags:'Теги', tagsPh:'лето, работа',
     delete:'Удалить', cancel:'Отмена', save:'Сохранить', original:'Оригинал', cutout:'Без фона', replacePhoto:'Заменить фото', driveIn:'Войти в Google', driveOut:'Выйти из Google', driveSyncing:'Синхронизирую с Google Drive…', driveSynced:'Вещи синхронизированы с Google Drive', driveNoId:'Не задан ID клиента Google', driveNoLib:'Не загрузилась библиотека входа Google', driveNeedSignIn:'Войдите в Google заново', welcomeTitle:'Сохраните свои вещи', welcomeText:'Вещи пока хранятся только на этом телефоне. Войдите в Google, чтобы они сохранялись в вашем Диске и не пропали.', welcomeIn:'Войти в Google', welcomeLater:'Позже',
     processing:'Обрабатываю фото…', suggested:(n,p)=>`Предложено: ${n} (${p}%). Можно поменять.`,
     manual:'Категорию выберите вручную.', saved:'Сохранено', deleted:'Вещь удалена',
@@ -35,7 +35,7 @@ const I18N = {
     shown:(n,t)=>`Showing: ${n} of ${t}`,
     empty:'Nothing here yet. Tap “Add item”.', noFav:'No favorites yet.', noMatch:'Nothing found. Clear the filters.',
     editTitle:'Edit item', newTitle:'New item', name:'Name', category:'Category',
-    catSearchPh:'Start typing, e.g. "blouse"', chooseCat:'— choose —', colorLabel:'Color', noColor:'— not set —', tags:'Tags', tagsPh:'summer, work',
+    catNone:'Nothing found', catOpen:'Open list', catSearchPh:'Start typing, e.g. "blouse"', chooseCat:'— choose —', colorLabel:'Color', noColor:'— not set —', tags:'Tags', tagsPh:'summer, work',
     delete:'Delete', cancel:'Cancel', save:'Save', original:'Original', cutout:'Background removed', replacePhoto:'Replace photo', driveIn:'Sign in with Google', driveOut:'Sign out of Google', driveSyncing:'Syncing with Google Drive…', driveSynced:'Items synced with Google Drive', driveNoId:'Google client ID is missing', driveNoLib:'Google sign-in library did not load', driveNeedSignIn:'Please sign in to Google again', welcomeTitle:'Save your items', welcomeText:'Items are only stored on this phone for now. Sign in with Google so they are saved to your Drive and not lost.', welcomeIn:'Sign in with Google', welcomeLater:'Later',
     processing:'Processing photo…', suggested:(n,p)=>`Suggested: ${n} (${p}%). You can change it.`,
     manual:'Please choose a category.', saved:'Saved', deleted:'Item deleted',
@@ -54,7 +54,7 @@ const I18N = {
     shown:(n,t)=>`Angezeigt: ${n} von ${t}`,
     empty:'Noch leer. Tippen Sie auf „Artikel hinzufügen“.', noFav:'Noch keine Favoriten.', noMatch:'Nichts gefunden. Setzen Sie die Filter zurück.',
     editTitle:'Artikel bearbeiten', newTitle:'Neuer Artikel', name:'Name', category:'Kategorie',
-    catSearchPh:'Tippen Sie, z. B. „Bluse“', chooseCat:'— auswählen —', colorLabel:'Farbe', noColor:'— nicht angegeben —', tags:'Tags', tagsPh:'Sommer, Arbeit',
+    catNone:'Nichts gefunden', catOpen:'Liste öffnen', catSearchPh:'Tippen Sie, z. B. „Bluse“', chooseCat:'— auswählen —', colorLabel:'Farbe', noColor:'— nicht angegeben —', tags:'Tags', tagsPh:'Sommer, Arbeit',
     delete:'Löschen', cancel:'Abbrechen', save:'Speichern', original:'Original', cutout:'Ohne Hintergrund', replacePhoto:'Foto ersetzen', driveIn:'Mit Google anmelden', driveOut:'Von Google abmelden', driveSyncing:'Synchronisiere mit Google Drive…', driveSynced:'Artikel mit Google Drive synchronisiert', driveNoId:'Google-Client-ID fehlt', driveNoLib:'Google-Anmeldebibliothek wurde nicht geladen', driveNeedSignIn:'Bitte erneut bei Google anmelden', welcomeTitle:'Artikel sichern', welcomeText:'Artikel werden vorerst nur auf diesem Telefon gespeichert. Melden Sie sich mit Google an, damit sie in Ihrem Drive gesichert werden und nicht verloren gehen.', welcomeIn:'Mit Google anmelden', welcomeLater:'Später',
     processing:'Foto wird verarbeitet…', suggested:(n,p)=>`Vorschlag: ${n} (${p}%). Sie können es ändern.`,
     manual:'Bitte wählen Sie eine Kategorie.', saved:'Gespeichert', deleted:'Artikel gelöscht',
@@ -857,14 +857,12 @@ function fillSelects() {
   }
   sel.value = keep;
 
-  // Поиск по категориям: видимое поле с подсказками, скрытый select хранит значение
-  const dl = $('catList');
-  dl.innerHTML = '';
-  CAT_LABEL.clear(); CAT_BY_LABEL.clear();
+  // Поиск по категориям: свой список с фильтром; скрытый select хранит значение
+  CAT_LIST.length = 0;
+  CAT_LABEL.clear();
   const add = (c, label) => {
+    CAT_LIST.push({ id: c.id, label, lower: label.toLowerCase() });
     CAT_LABEL.set(c.id, label);
-    CAT_BY_LABEL.set(label.toLowerCase(), c.id);
-    const o = document.createElement('option'); o.value = label; dl.append(o);
   };
   for (const top of CATEGORIES) {
     if (top.children) for (const c of top.children) add(c, `${cname(c)} · ${cname(top)}`);
@@ -875,16 +873,100 @@ function fillSelects() {
   buildDialogColors();
 }
 
-const CAT_LABEL = new Map();     // id -> подпись
-const CAT_BY_LABEL = new Map();  // подпись в нижнем регистре -> id
+const CAT_LABEL = new Map();   // id -> подпись
+const CAT_LIST = [];           // [{id, label, lower}]
+let catActive = -1;
+
+const catInput = () => $('fCatSearch');
+const catUl = () => $('catList');
+
+function updateCatClear() { $('catClear').hidden = !catInput().value; }
+
 function setCatValue(id) {
   $('fCat').value = id || '';
-  $('fCatSearch').value = CAT_LABEL.get(id) || '';
+  catInput().value = CAT_LABEL.get(id) || '';
+  updateCatClear();
 }
-$('fCatSearch').addEventListener('input', e => {
-  $('fCat').value = CAT_BY_LABEL.get(e.target.value.trim().toLowerCase()) || '';
+
+function openCat(query = '') {
+  const q = query.trim().toLowerCase();
+  const ul = catUl();
+  ul.innerHTML = '';
+  catActive = -1;
+  const list = CAT_LIST.filter(c => !q || c.lower.includes(q));
+  if (!list.length) {
+    const li = document.createElement('li');
+    li.className = 'cat-none';
+    li.textContent = T('catNone');
+    ul.append(li);
+  }
+  for (const c of list) {
+    const li = document.createElement('li');
+    li.role = 'option';
+    li.id = 'cat-' + c.id;
+    li.dataset.id = c.id;
+    li.textContent = c.label;
+    li.setAttribute('aria-selected', 'false');
+    // mousedown, а не click: поле не теряет фокус до выбора
+    li.addEventListener('mousedown', ev => { ev.preventDefault(); pickCat(c.id); });
+    ul.append(li);
+  }
+  ul.hidden = false;
+  catInput().setAttribute('aria-expanded', 'true');
+}
+
+function closeCat() {
+  catUl().hidden = true;
+  catInput().setAttribute('aria-expanded', 'false');
+  catActive = -1;
+}
+
+function pickCat(id) {
+  setCatValue(id);
+  closeCat();
+}
+
+function moveCat(step) {
+  const items = [...catUl().querySelectorAll('li[data-id]')];
+  if (!items.length) return;
+  catActive = (catActive + step + items.length) % items.length;
+  items.forEach((li, i) => li.setAttribute('aria-selected', String(i === catActive)));
+  catInput().setAttribute('aria-activedescendant', items[catActive].id);
+  items[catActive].scrollIntoView({ block: 'nearest' });
+}
+
+catInput().addEventListener('input', () => {
+  $('fCat').value = '';
+  updateCatClear();
+  openCat(catInput().value);
 });
-$('fCatSearch').addEventListener('change', () => setCatValue($('fCat').value));
+catInput().addEventListener('focus', () => { if (catInput().value === '') openCat(''); });
+catInput().addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown') { e.preventDefault(); if (catUl().hidden) openCat(catInput().value); moveCat(1); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); moveCat(-1); }
+  else if (e.key === 'Enter' && !catUl().hidden && catActive >= 0) {
+    e.preventDefault();
+    const li = catUl().querySelectorAll('li[data-id]')[catActive];
+    if (li) pickCat(li.dataset.id);
+  }
+  else if (e.key === 'Escape') { closeCat(); }
+});
+catInput().addEventListener('blur', () => {
+  // Небольшая задержка, чтобы успел сработать клик по варианту
+  setTimeout(() => { closeCat(); setCatValue($('fCat').value); }, 150);
+});
+
+$('catClear').addEventListener('mousedown', e => e.preventDefault());
+$('catClear').addEventListener('click', () => {
+  setCatValue('');
+  openCat('');
+  catInput().focus();
+});
+$('catToggle').addEventListener('mousedown', e => e.preventDefault());
+$('catToggle').addEventListener('click', () => {
+  if (catUl().hidden) { catInput().focus(); openCat(''); }
+  else closeCat();
+});
 
 let dlgSeasons = [];
 function buildDialogColors() {
@@ -1039,6 +1121,7 @@ $('btnDelete').onclick = async () => {
 // Замена фото: каждый раз создаётся новое поле выбора файла, поэтому старое состояние не мешает
 function showPhotoBusy(on) {
   $('pvBusy').hidden = !on;
+  document.querySelector('.pv-wrap').classList.toggle('busy', on);
   if (on) $('pvBusyText').textContent = T('processing');
 }
 

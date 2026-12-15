@@ -124,7 +124,7 @@
     </div>
     <p id="fStatus" class="status" hidden></p>
     <label><span data-i18n="name">Название</span> <input id="fName" required></label>
-    <label><span data-i18n="category">Категория</span> <input id="fCatSearch" type="text" list="catList" required autocomplete="off" data-i18n-ph="catSearchPh" placeholder="Начните писать, например «блуз»"><datalist id="catList"></datalist></label>
+    <label><span data-i18n="category">Категория</span> <span class="combo"><input id="fCatSearch" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="catList" required autocomplete="off" data-i18n-ph="catSearchPh" placeholder="Начните писать, например «блуз»"><button id="catClear" class="combo-btn" type="button" hidden data-i18n-aria="clearShort" aria-label="Очистить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button id="catToggle" class="combo-btn" type="button" data-i18n-aria="catOpen" aria-label="Открыть список"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><ul id="catList" class="cat-list" role="listbox" hidden></ul></span></label>
     <select id="fCat" hidden aria-hidden="true"></select>
     <p id="fHint" class="small muted"></p>
     <div class="field">

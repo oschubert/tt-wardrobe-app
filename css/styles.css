@@ -192,7 +192,9 @@ dialog h2{margin:0 0 12px;font-size:18px}
 body:has(dialog[open]){overflow:hidden}
 .replace-btn{margin-top:8px;width:100%;justify-content:center}
 .pv-wrap{position:relative}
-.pv-busy{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;gap:8px;background:rgba(0,0,0,.6);color:#fff;border-radius:10px;font-size:14px}
+.pv-busy{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;display:inline-flex;align-items:center;gap:8px;background:rgba(0,0,0,.72);color:#fff;padding:8px 14px;border-radius:999px;font-size:14px;white-space:nowrap}
+.pv-wrap.busy img{opacity:.35}
+.pv-wrap.busy .pv-edit{visibility:hidden}
 .pv-edit{z-index:1;position:absolute;top:calc(50% - 21px);left:50%;transform:translateX(-50%);width:42px;height:42px;padding:0;justify-content:center;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;border-color:transparent}
 .pv-edit:hover{background:rgba(0,0,0,.8)}
 .pv-edit svg{width:18px;height:18px;display:block}
@@ -318,3 +320,17 @@ body:has(dialog[open]){overflow:hidden}
 [data-theme="dark"] .primary:hover{background:#ffffff;opacity:1}
 [data-theme="dark"] .primary:disabled{background:#3a3a3a;color:#9a9a9a;border-color:#3a3a3a;opacity:1}
 [data-theme="dark"] button{border-color:#4a4a4a}
+
+/* Категория: поле с поиском, крестик и стрелка списка */
+.combo{position:relative;display:block;margin-top:4px}
+#form label .combo input{padding-right:64px}
+.combo-btn{position:absolute;top:50%;transform:translateY(-50%);width:30px;height:30px;padding:0;justify-content:center;border:0;background:transparent;color:var(--muted);border-radius:8px}
+.combo-btn:hover{background:var(--hover);color:var(--text)}
+#catClear{right:34px}
+#catToggle{right:0}
+.combo-btn svg{width:16px;height:16px}
+.cat-list{position:absolute;left:0;right:0;top:calc(100% + 6px);max-height:260px;overflow:auto;margin:0;padding:4px;list-style:none;background:var(--card);border:1px solid var(--line);border-radius:10px;z-index:30;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.cat-list li{padding:9px 10px;border-radius:8px;cursor:pointer;font-size:14px;color:var(--text)}
+.cat-list li[aria-selected="true"],.cat-list li:hover{background:var(--hover)}
+.cat-list li.cat-none{color:var(--muted);cursor:default}
+.cat-list li.cat-none:hover{background:none}
