@@ -413,3 +413,11 @@ body:has(dialog[open]){overflow:hidden}
 @media (max-width:760px){
   aside#outfit{bottom:52px}
 }
+
+/* Телефон: «Образ» — компактная кнопка с количеством вещей над футером; раскрывается как панель */
+@media (max-width:760px){
+  aside#outfit:not(.open){left:12px;right:12px;bottom:62px;height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;box-shadow:none;background:var(--card);overflow:hidden}
+  aside#outfit:not(.open) .outfit-head{height:42px;width:100%;justify-content:space-between;font-size:15px;padding:0;background:none;border:0}
+  aside#outfit.open{left:0;right:0;bottom:52px;border-radius:14px 14px 0 0;box-shadow:0 -6px 18px rgba(0,0,0,.2)}
+  .outfit-head .ocount{font-size:14px}
+}

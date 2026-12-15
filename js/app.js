@@ -860,7 +860,7 @@ function renderOutfit() {
   $('outfitHint').hidden = any;
   $('btnSaveOutfit').disabled = !any;
   $('btnClearOutfit').disabled = !any;
-  $('outfitCount').textContent = SLOTS.reduce((n, s) => n + outfit[s].length, 0) || '';
+  $('outfitCount').textContent = '· ' + SLOTS.reduce((n, s) => n + outfit[s].length, 0);
 }
 
 // ================= ФОРМА =================
