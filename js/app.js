@@ -860,13 +860,18 @@ function fillSelects() {
   // Поиск по категориям: свой список с фильтром; скрытый select хранит значение
   CAT_LIST.length = 0;
   CAT_LABEL.clear();
-  const add = (c, label) => {
-    CAT_LIST.push({ id: c.id, label, lower: label.toLowerCase() });
-    CAT_LABEL.set(c.id, label);
+  // Одинаковые короткие названия (например, «Другое») в поле показываем с родительской категорией
+  const shortCount = new Map();
+  for (const top of CATEGORIES) for (const c of (top.children || [top])) shortCount.set(cname(c), (shortCount.get(cname(c)) || 0) + 1);
+  const add = (c, parent) => {
+    const full = parent ? `${cname(c)} · ${cname(parent)}` : cname(c);
+    const short = shortCount.get(cname(c)) > 1 && parent ? full : cname(c);
+    CAT_LIST.push({ id: c.id, label: full, lower: full.toLowerCase() });
+    CAT_LABEL.set(c.id, short);
   };
   for (const top of CATEGORIES) {
-    if (top.children) for (const c of top.children) add(c, `${cname(c)} · ${cname(top)}`);
-    else add(top, cname(top));
+    if (top.children) for (const c of top.children) add(c, top);
+    else add(top, null);
   }
   setCatValue(sel.value);
 

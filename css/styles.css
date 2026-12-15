@@ -344,3 +344,11 @@ body:has(dialog[open]){overflow:hidden}
 /* Крестик закрытия: только значок, без рамки и фона */
 .dlg-x,[data-theme="dark"] .dlg-x{background:transparent;border-color:transparent}
 .dlg-x:hover,[data-theme="dark"] .dlg-x:hover{background:var(--hover);color:var(--text)}
+
+/* Поле категории: кнопки с рамкой, длинный текст обрезается многоточием и не заходит под кнопки */
+.combo-btn{border:1px solid var(--line);background:var(--card)}
+[data-theme="dark"] .combo-btn{border-color:#5a5a5a;background:#2c2c2c}
+[data-theme="dark"] .combo-btn:hover{background:#3d3d3d}
+#form label .combo input{padding-right:70px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+#catClear{right:40px}
+#catToggle{right:4px}
