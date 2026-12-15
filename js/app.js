@@ -982,19 +982,27 @@ $('btnDelete').onclick = async () => {
   toast(T('deleted'));
 };
 
-$('btnReplace').onclick = () => $('replaceInput').click();
+$('btnReplace').onclick = () => {
+  $('replaceInput').value = '';
+  $('replaceInput').click();
+};
 $('replaceInput').onchange = async e => {
   const f = e.target.files[0];
   e.target.value = '';
   if (!f || !current) return;
   const target = current;
   setBusy(true, T('processing'));
-  const blob = await removeBg(f);
-  if (current !== target) return;
-  target.blob = blob;
-  target.imgChanged = true;
-  $('pvCut').src = URL.createObjectURL(blob);
-  setBusy(false);
+  try {
+    const blob = await removeBg(f);
+    if (current !== target) return;
+    target.blob = blob;
+    target.imgChanged = true;
+    $('pvCut').src = URL.createObjectURL(blob);
+  } catch (err) {
+    toast(T('addError') + err.message, 'error');
+  } finally {
+    setBusy(false);
+  }
 };
 
 $('btnCancel').onclick = () => $('dlg').close();
