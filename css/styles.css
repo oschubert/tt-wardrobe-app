@@ -367,3 +367,7 @@ body:has(dialog[open]){overflow:hidden}
 @media (hover:none){
   .toolbar button:hover{background:var(--card)}
 }
+
+/* Кнопка «Фильтры» в открытом состоянии выглядит так же, как нажатые «Избранное» и «Мои образы» */
+.toolbar button[aria-expanded="true"]{background:#111111;color:#ffffff;border-color:#111111}
+[data-theme="dark"] .toolbar button[aria-expanded="true"]{background:#ececec;color:#111111;border-color:#ececec}
