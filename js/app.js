@@ -1,0 +1,1261 @@
+// Диагностика ошибок (временная)
+// Временная диагностика: показывает ошибки на экране. Потом удалим.
+window.addEventListener('error', e => (window.showError ? window.showError('Ошибка: ' + (e.message || e.error)) : alert('Ошибка: ' + (e.message || e.error))));
+window.addEventListener('unhandledrejection', e => (window.showError ? window.showError('Ошибка: ' + (e.reason?.message || e.reason)) : alert('Ошибка: ' + (e.reason?.message || e.reason))));
+
+// ================= ТЕКСТЫ (3 языка) =================
+const I18N = {
+  ru: {
+    appName:'WardrobeApp', addItem:'Добавить вещь', all:'Все', favorites:'Избранное',
+    colorFilter:'Цвет', seasonsTags:'Сезон и теги', clearFilters:'Сбросить фильтры', noColorsInCat:'В этой категории пока нет цветов',
+    searchPh:'Поиск: название, тег, категория', noColorSel:'Цвет не выбран',
+    outfit:'Мои образы', outfitTitle:'Образ', clearOutfit:'Очистить образ', outfitName:'Название образа', saveOutfit:'Сохранить образ', savedEmpty:'Здесь появятся сохранённые образы.', outfitSaved:'Образ сохранён в «Мои образы»', outfitDefault:n=>`Образ ${n}`, deleteOutfit:'Удалить', confirmDeleteOutfit:'Удалить образ?', yes:'Да', no:'Нет', filters:'Фильтры', backToItems:'Назад к вещам', addToOutfitBtn:'Добавить в образ', clearAndSave:'Очистить и сохранить образ', wornMark:'Отметить: надевала', wornUnmark:'Снять отметку «надевала»', wearLabel:'Ношение', wornOnly:'Надевала', unwornOnly:'Не надевала', clearShort:'Очистить', slotShoesSocks:'Обувь и носки',
+    outfitHint:'Нажмите значок футболки на карточке, чтобы добавить вещь в образ',
+    slotOuter:'Верхняя', slotTop:'Верх', slotBottom:'Низ', slotSocks:'Носки', slotShoes:'Обувь', slotAcc:'Аксессуары', slotEmpty:'пусто',
+    addedToOutfit:'Добавлено в образ', fav:'В избранное', unfav:'Убрать из избранного', removeFromOutfit:'Убрать из образа',
+    shown:(n,t)=>`Показано: ${n} из ${t}`,
+    empty:'Пока пусто. Нажмите «Добавить вещь».', noFav:'В избранном пока ничего нет.', noMatch:'Ничего не найдено. Сбросьте фильтры.',
+    editTitle:'Редактирование', newTitle:'Новая вещь', name:'Название', category:'Категория',
+    chooseCat:'— выберите —', colorLabel:'Цвет', noColor:'— не указан —', tags:'Теги', tagsPh:'лето, работа',
+    delete:'Удалить', cancel:'Отмена', save:'Сохранить', original:'Оригинал', cutout:'Без фона', replacePhoto:'Заменить фото', driveIn:'Войти в Google', driveOut:'Выйти из Google', driveSyncing:'Синхронизирую с Google Drive…', driveSynced:'Вещи синхронизированы с Google Drive', driveNoId:'Не задан ID клиента Google', driveNoLib:'Не загрузилась библиотека входа Google', driveNeedSignIn:'Войдите в Google заново', welcomeTitle:'Сохраните свои вещи', welcomeText:'Вещи пока хранятся только на этом телефоне. Войдите в Google, чтобы они сохранялись в вашем Диске и не пропали.', welcomeIn:'Войти в Google', welcomeLater:'Позже',
+    processing:'Обрабатываю фото…', suggested:(n,p)=>`Предложено: ${n} (${p}%). Можно поменять.`,
+    manual:'Категорию выберите вручную.', saved:'Сохранено', deleted:'Вещь удалена',
+    confirmDelete:'Удалить вещь?', dbError:'Не удалось открыть хранилище', openCard:n=>`Открыть: ${n}`,
+    untitled:'Без названия', themeDark:'Тёмная тема', themeLight:'Светлая тема',
+    privacy:'Datenschutz', imprint:'Impressum', driveInDone:'Вы вошли в Google', driveOutDone:'Вы вышли из Google', photoNone:'Фото не выбрано', photoGot:'Фото получено, обрабатываю', addError:'Ошибка при добавлении: ', searchAria:'Поиск', categories:'Категории', subcategories:'Подкатегории', close:'Закрыть', tagsAria:'Теги', langLabel:'Язык',
+  },
+  en: {
+    appName:'WardrobeApp', addItem:'Add item', all:'All', favorites:'Favorites',
+    colorFilter:'Color', seasonsTags:'Season & tags', clearFilters:'Clear filters', noColorsInCat:'No colors in this category yet',
+    searchPh:'Search: name, tag, category', noColorSel:'No color selected',
+    outfit:'My outfits', outfitTitle:'Outfit', clearOutfit:'Clear outfit', outfitName:'Outfit name', saveOutfit:'Save outfit', savedEmpty:'Saved outfits will appear here.', outfitSaved:'Outfit saved to My outfits', outfitDefault:n=>`Outfit ${n}`, deleteOutfit:'Delete', confirmDeleteOutfit:'Delete this outfit?', yes:'Yes', no:'No', filters:'Filters', backToItems:'Back to items', addToOutfitBtn:'Add to outfit', clearAndSave:'Clear and save outfit', wornMark:'Mark as worn', wornUnmark:'Unmark as worn', wearLabel:'Worn', wornOnly:'Worn', unwornOnly:'Not worn', clearShort:'Clear', slotShoesSocks:'Shoes & socks',
+    outfitHint:'Tap the T-shirt icon on a card to add the item to the outfit',
+    slotOuter:'Outerwear', slotTop:'Top', slotBottom:'Bottom', slotSocks:'Socks', slotShoes:'Shoes', slotAcc:'Accessories', slotEmpty:'empty',
+    addedToOutfit:'Added to outfit', fav:'Add to favorites', unfav:'Remove from favorites', removeFromOutfit:'Remove from outfit',
+    shown:(n,t)=>`Showing: ${n} of ${t}`,
+    empty:'Nothing here yet. Tap “Add item”.', noFav:'No favorites yet.', noMatch:'Nothing found. Clear the filters.',
+    editTitle:'Edit item', newTitle:'New item', name:'Name', category:'Category',
+    chooseCat:'— choose —', colorLabel:'Color', noColor:'— not set —', tags:'Tags', tagsPh:'summer, work',
+    delete:'Delete', cancel:'Cancel', save:'Save', original:'Original', cutout:'Background removed', replacePhoto:'Replace photo', driveIn:'Sign in with Google', driveOut:'Sign out of Google', driveSyncing:'Syncing with Google Drive…', driveSynced:'Items synced with Google Drive', driveNoId:'Google client ID is missing', driveNoLib:'Google sign-in library did not load', driveNeedSignIn:'Please sign in to Google again', welcomeTitle:'Save your items', welcomeText:'Items are only stored on this phone for now. Sign in with Google so they are saved to your Drive and not lost.', welcomeIn:'Sign in with Google', welcomeLater:'Later',
+    processing:'Processing photo…', suggested:(n,p)=>`Suggested: ${n} (${p}%). You can change it.`,
+    manual:'Please choose a category.', saved:'Saved', deleted:'Item deleted',
+    confirmDelete:'Delete this item?', dbError:'Could not open storage', openCard:n=>`Open: ${n}`,
+    untitled:'Untitled', themeDark:'Dark theme', themeLight:'Light theme',
+    privacy:'Privacy policy', imprint:'Legal notice', driveInDone:'You are signed in to Google', driveOutDone:'You signed out of Google', photoNone:'No photo selected', photoGot:'Photo received, processing', addError:'Error while adding: ', searchAria:'Search', categories:'Categories', subcategories:'Subcategories', close:'Close', tagsAria:'Tags', langLabel:'Language',
+  },
+  de: {
+    appName:'WardrobeApp', addItem:'Artikel hinzufügen', all:'Alle', favorites:'Favoriten',
+    colorFilter:'Farbe', seasonsTags:'Saison & Tags', clearFilters:'Filter zurücksetzen', noColorsInCat:'In dieser Kategorie gibt es noch keine Farben',
+    searchPh:'Suche: Name, Tag, Kategorie', noColorSel:'Keine Farbe gewählt',
+    outfit:'Meine Outfits', outfitTitle:'Outfit', clearOutfit:'Outfit leeren', outfitName:'Name des Outfits', saveOutfit:'Outfit speichern', savedEmpty:'Gespeicherte Outfits erscheinen hier.', outfitSaved:'Outfit unter „Meine Outfits“ gespeichert', outfitDefault:n=>`Outfit ${n}`, deleteOutfit:'Löschen', confirmDeleteOutfit:'Dieses Outfit löschen?', yes:'Ja', no:'Nein', filters:'Filter', backToItems:'Zurück zu den Artikeln', addToOutfitBtn:'Zum Outfit hinzufügen', clearAndSave:'Leeren und Outfit speichern', wornMark:'Als getragen markieren', wornUnmark:'Markierung „getragen“ entfernen', wearLabel:'Getragen', wornOnly:'Getragen', unwornOnly:'Nicht getragen', clearShort:'Leeren', slotShoesSocks:'Schuhe & Socken',
+    outfitHint:'Tippen Sie das T-Shirt-Symbol einer Karte an, um den Artikel dem Outfit hinzuzufügen',
+    slotOuter:'Oberbekleidung', slotTop:'Oberteil', slotBottom:'Unterteil', slotSocks:'Socken', slotShoes:'Schuhe', slotAcc:'Accessoires', slotEmpty:'leer',
+    addedToOutfit:'Dem Outfit hinzugefügt', fav:'Zu Favoriten', unfav:'Aus Favoriten entfernen', removeFromOutfit:'Aus dem Outfit entfernen',
+    shown:(n,t)=>`Angezeigt: ${n} von ${t}`,
+    empty:'Noch leer. Tippen Sie auf „Artikel hinzufügen“.', noFav:'Noch keine Favoriten.', noMatch:'Nichts gefunden. Setzen Sie die Filter zurück.',
+    editTitle:'Artikel bearbeiten', newTitle:'Neuer Artikel', name:'Name', category:'Kategorie',
+    chooseCat:'— auswählen —', colorLabel:'Farbe', noColor:'— nicht angegeben —', tags:'Tags', tagsPh:'Sommer, Arbeit',
+    delete:'Löschen', cancel:'Abbrechen', save:'Speichern', original:'Original', cutout:'Ohne Hintergrund', replacePhoto:'Foto ersetzen', driveIn:'Mit Google anmelden', driveOut:'Von Google abmelden', driveSyncing:'Synchronisiere mit Google Drive…', driveSynced:'Artikel mit Google Drive synchronisiert', driveNoId:'Google-Client-ID fehlt', driveNoLib:'Google-Anmeldebibliothek wurde nicht geladen', driveNeedSignIn:'Bitte erneut bei Google anmelden', welcomeTitle:'Artikel sichern', welcomeText:'Artikel werden vorerst nur auf diesem Telefon gespeichert. Melden Sie sich mit Google an, damit sie in Ihrem Drive gesichert werden und nicht verloren gehen.', welcomeIn:'Mit Google anmelden', welcomeLater:'Später',
+    processing:'Foto wird verarbeitet…', suggested:(n,p)=>`Vorschlag: ${n} (${p}%). Sie können es ändern.`,
+    manual:'Bitte wählen Sie eine Kategorie.', saved:'Gespeichert', deleted:'Artikel gelöscht',
+    confirmDelete:'Diesen Artikel löschen?', dbError:'Speicher konnte nicht geöffnet werden', openCard:n=>`Öffnen: ${n}`,
+    untitled:'Ohne Titel', themeDark:'Dunkles Design', themeLight:'Helles Design',
+    privacy:'Datenschutz', imprint:'Impressum', driveInDone:'Sie sind bei Google angemeldet', driveOutDone:'Sie wurden von Google abgemeldet', photoNone:'Kein Foto ausgewählt', photoGot:'Foto erhalten, wird verarbeitet', addError:'Fehler beim Hinzufügen: ', searchAria:'Suche', categories:'Kategorien', subcategories:'Unterkategorien', close:'Schließen', tagsAria:'Schlagwörter', langLabel:'Sprache',
+  },
+};
+
+let lang = (() => { try { return localStorage.getItem('wardrobe-lang') || 'ru'; } catch { return 'ru'; } })();
+const T = k => I18N[lang][k] ?? I18N.ru[k] ?? k;
+
+// ================= СЕЗОНЫ (сохраняются как теги) =================
+// В теги записывается русское слово, чтобы фильтр работал при любом языке интерфейса.
+const SEASONS = [
+  { id:'зима', name:{ru:'зима',en:'winter',de:'Winter'} },
+  { id:'весна', name:{ru:'весна',en:'spring',de:'Frühling'} },
+  { id:'лето', name:{ru:'лето',en:'summer',de:'Sommer'} },
+  { id:'осень', name:{ru:'осень',en:'autumn',de:'Herbst'} },
+];
+const seasonLabel = s => SEASONS.find(x => x.id === s)?.name[lang] ?? s;
+const SEASON_SVG = {
+  'зима': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10"/></svg>',
+  'весна': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-10"/><path d="M12 12c0-4 2.5-6.5 7-6.5 0 4.5-2.5 6.5-7 6.5z"/><path d="M12 15c0-3-2-5-5.5-5 0 3 2 5 5.5 5z"/></svg>',
+  'лето': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+  'осень': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19C5 10 10 5 20 4c0 10-5 15-15 15z"/><path d="M5 19l8-8"/></svg>',
+};
+const iconNode = svg => { const t = document.createElement('template'); t.innerHTML = svg.trim(); return t.content.firstChild; };
+
+// ================= КАТЕГОРИИ =================
+// id стабилен, названия переводятся. hint — подсказка для автоопределения (английский).
+const CATEGORIES = [
+  { id:'casual', name:{ru:'Повседневная',en:'Casual',de:'Alltag'}, children:[
+    { id:'blazers', name:{ru:'Пиджаки',en:'Blazers',de:'Blazer'}, hint:'blazer, suit jacket' },
+    { id:'sweaters', name:{ru:'Свитера и кардиганы',en:'Sweaters & cardigans',de:'Pullover & Strickjacken'}, hint:'sweater, cardigan, knitwear' },
+    { id:'tshirts', name:{ru:'Футболки',en:'T-shirts',de:'T-Shirts'}, hint:'t-shirt' },
+    { id:'blouses', name:{ru:'Блузки',en:'Blouses',de:'Blusen'}, hint:'blouse' },
+    { id:'shirts', name:{ru:'Рубашки',en:'Shirts',de:'Hemden'}, hint:'button-up shirt' },
+    { id:'tops', name:{ru:'Топы и майки',en:'Tops & tanks',de:'Tops & Tanks'}, hint:'crop top, tank top' },
+    { id:'dresses', name:{ru:'Платья',en:'Dresses',de:'Kleider'}, hint:'dress' },
+    { id:'jumpsuits', name:{ru:'Комбинезоны',en:'Jumpsuits',de:'Overalls'}, hint:'jumpsuit' },
+    { id:'pants', name:{ru:'Брюки',en:'Trousers',de:'Hosen'}, hint:'trousers' },
+    { id:'skirts', name:{ru:'Юбки',en:'Skirts',de:'Röcke'}, hint:'skirt' },
+    { id:'jeans', name:{ru:'Джинсы',en:'Jeans',de:'Jeans'}, hint:'jeans' },
+    { id:'shorts', name:{ru:'Шорты',en:'Shorts',de:'Shorts'}, hint:'shorts' },
+    { id:'casual_other', name:{ru:'Другое',en:'Other',de:'Sonstiges'}, hint:'casual clothing' },
+  ]},
+  { id:'outer', name:{ru:'Верхняя',en:'Outerwear',de:'Oberbekleidung'}, children:[
+    { id:'jackets', name:{ru:'Куртки',en:'Jackets',de:'Jacken'}, hint:'jacket, bomber jacket' },
+    { id:'coats', name:{ru:'Пальто',en:'Coats',de:'Mäntel'}, hint:'coat, overcoat' },
+    { id:'trench', name:{ru:'Тренч',en:'Trench coat',de:'Trenchcoat'}, hint:'trench coat' },
+    { id:'furs', name:{ru:'Шубы',en:'Fur coats',de:'Pelzmäntel'}, hint:'fur coat' },
+    { id:'down', name:{ru:'Пуховики',en:'Down jackets',de:'Daunenjacken'}, hint:'down jacket, puffer jacket' },
+    { id:'windbreakers', name:{ru:'Ветровки',en:'Windbreakers',de:'Windjacken'}, hint:'windbreaker' },
+    { id:'raincoats', name:{ru:'Плащи',en:'Raincoats',de:'Regenmäntel'}, hint:'raincoat' },
+    { id:'vests', name:{ru:'Жилеты',en:'Vests',de:'Westen'}, hint:'vest, gilet' },
+    { id:'outer_other', name:{ru:'Другое',en:'Other',de:'Sonstiges'}, hint:'outerwear' },
+  ]},
+  { id:'shoes', name:{ru:'Обувь',en:'Shoes',de:'Schuhe'}, children:[
+    { id:'pumps', name:{ru:'Туфли',en:'Pumps',de:'Pumps'}, hint:'pumps, high heels' },
+    { id:'flats', name:{ru:'Балетки',en:'Ballet flats',de:'Ballerinas'}, hint:'ballet flats' },
+    { id:'loafers', name:{ru:'Лоферы',en:'Loafers',de:'Loafer'}, hint:'loafers' },
+    { id:'ankle_boots', name:{ru:'Ботинки',en:'Ankle boots',de:'Stiefeletten'}, hint:'ankle boots' },
+    { id:'half_boots', name:{ru:'Полусапоги',en:'Half boots',de:'Halbstiefel'}, hint:'half boots' },
+    { id:'boots', name:{ru:'Сапоги',en:'Boots',de:'Stiefel'}, hint:'knee-high boots' },
+    { id:'sneakers', name:{ru:'Кроссовки',en:'Sneakers',de:'Sneaker'}, hint:'sneakers' },
+    { id:'keds', name:{ru:'Кеды',en:'Canvas sneakers',de:'Canvas-Sneaker'}, hint:'canvas sneakers' },
+    { id:'sandals', name:{ru:'Сандалии',en:'Sandals',de:'Sandalen'}, hint:'sandals' },
+    { id:'slides', name:{ru:'Шлёпанцы и флип-флопы',en:'Flip-flops',de:'Flip-Flops'}, hint:'flip flops' },
+    { id:'mules', name:{ru:'Мюли',en:'Mules',de:'Mules'}, hint:'mules' },
+    { id:'espadrilles', name:{ru:'Эспадрильи',en:'Espadrilles',de:'Espadrilles'}, hint:'espadrilles' },
+    { id:'shoes_other', name:{ru:'Другое',en:'Other',de:'Sonstiges'}, hint:'shoes' },
+  ]},
+  { id:'sleep', name:{ru:'Сон',en:'Sleepwear',de:'Schlafkleidung'}, children:[
+    { id:'pajamas', name:{ru:'Пижамы',en:'Pajamas',de:'Schlafanzüge'}, hint:'pajamas' },
+    { id:'nightgowns', name:{ru:'Ночнушки',en:'Nightgowns',de:'Nachthemden'}, hint:'nightgown' },
+    { id:'robes', name:{ru:'Халаты',en:'Robes',de:'Bademäntel'}, hint:'bathrobe' },
+    { id:'loungewear', name:{ru:'Домашние костюмы',en:'Loungewear',de:'Loungewear'}, hint:'loungewear set' },
+    { id:'slippers', name:{ru:'Домашние тапочки',en:'Slippers',de:'Hausschuhe'}, hint:'slippers' },
+    { id:'sleep_other', name:{ru:'Другое',en:'Other',de:'Sonstiges'}, hint:'nightwear' },
+  ]},
+  { id:'sport', name:{ru:'Спорт',en:'Sport',de:'Sport'}, children:[
+    { id:'sport_top', name:{ru:'Верх',en:'Top',de:'Oberteil'}, hint:'sports top, athletic shirt, sports bra' },
+    { id:'sport_bottom', name:{ru:'Низ',en:'Bottom',de:'Unterteil'}, hint:'leggings, sport shorts, track pants' },
+    { id:'sport_shoes', name:{ru:'Обувь',en:'Shoes',de:'Schuhe'}, hint:'running shoes, sport sneakers' },
+    { id:'sport_gear', name:{ru:'Инвентарь',en:'Equipment',de:'Ausrüstung'}, hint:'yoga mat, water bottle, gym bag' },
+  ]},
+  { id:'underwear', name:{ru:'Нижнее бельё',en:'Underwear',de:'Unterwäsche'}, children:[
+    { id:'tights', name:{ru:'Колготки',en:'Tights',de:'Strumpfhosen'}, hint:'tights, pantyhose' },
+    { id:'stockings', name:{ru:'Чулки',en:'Stockings',de:'Strümpfe'}, hint:'stockings' },
+    { id:'socks', name:{ru:'Носки',en:'Socks',de:'Socken'}, hint:'socks' },
+    { id:'panties', name:{ru:'Трусы',en:'Panties',de:'Slips'}, hint:'underwear briefs' },
+    { id:'bras', name:{ru:'Лифчики',en:'Bras',de:'BHs'}, hint:'bra' },
+    { id:'sets', name:{ru:'Комплекты',en:'Sets',de:'Sets'}, hint:'lingerie set' },
+    { id:'bodysuits', name:{ru:'Боди',en:'Bodysuits',de:'Bodys'}, hint:'bodysuit' },
+    { id:'corsets', name:{ru:'Корсеты',en:'Corsets',de:'Korsetts'}, hint:'corset' },
+    { id:'underwear_other', name:{ru:'Другое',en:'Other',de:'Sonstiges'}, hint:'underwear' },
+  ]},
+  { id:'swim', name:{ru:'Купальник',en:'Swimwear',de:'Badebekleidung'}, children:[
+    { id:'swim_split', name:{ru:'Раздельный',en:'Bikini',de:'Bikini'}, hint:'bikini' },
+    { id:'swim_one', name:{ru:'Слитный',en:'One-piece',de:'Badeanzug'}, hint:'one-piece swimsuit' },
+    { id:'swim_cover', name:{ru:'Пляжная одежда',en:'Beachwear',de:'Strandmode'}, hint:'beach cover-up, sarong' },
+    { id:'swim_surf', name:{ru:'Костюм для серфинга',en:'Surf suit',de:'Surfanzug'}, hint:'wetsuit, surf suit' },
+    { id:'swim_other', name:{ru:'Другое',en:'Other',de:'Sonstiges'}, hint:'swimwear' },
+  ]},
+  { id:'accessories', name:{ru:'Аксессуары',en:'Accessories',de:'Accessoires'}, children:[
+    { id:'bags', name:{ru:'Сумки',en:'Bags',de:'Taschen'}, hint:'handbag' },
+    { id:'belts', name:{ru:'Пояса',en:'Belts',de:'Gürtel'}, hint:'belt' },
+    { id:'jewelry', name:{ru:'Украшения',en:'Jewelry',de:'Schmuck'}, hint:'necklace, earrings, ring' },
+    { id:'scarves', name:{ru:'Шарфы',en:'Scarves',de:'Schals'}, hint:'scarf' },
+    { id:'hats', name:{ru:'Головные уборы',en:'Hats',de:'Hüte'}, hint:'hat, beanie' },
+    { id:'gloves', name:{ru:'Перчатки',en:'Gloves',de:'Handschuhe'}, hint:'gloves' },
+    { id:'glasses', name:{ru:'Очки',en:'Sunglasses',de:'Brillen'}, hint:'sunglasses' },
+    { id:'watches', name:{ru:'Часы',en:'Watches',de:'Uhren'}, hint:'wristwatch' },
+    { id:'accessories_other', name:{ru:'Другое',en:'Other',de:'Sonstiges'}, hint:'accessory' },
+  ]},
+];
+const LEAVES = CATEGORIES.flatMap(t => t.children ? t.children : [t]);
+const cname = c => c.name[lang] ?? c.name.ru;
+const leafOf = id => LEAVES.find(l => l.id === id);
+const groupOf = id => CATEGORIES.find(t => t.id === id || t.children?.some(c => c.id === id));
+const leafPath = id => {
+  const top = groupOf(id);
+  const leaf = leafOf(id);
+  if (!top || !leaf) return '';
+  return top.id === id ? cname(top) : `${cname(top)} / ${cname(leaf)}`;
+};
+
+// ================= ЦВЕТА =================
+const COLORS = [
+  { id:'black', hex:'#141414', name:{ru:'черный',en:'black',de:'schwarz'} },
+  { id:'white', hex:'#f5f5f5', name:{ru:'белый',en:'white',de:'weiß'} },
+  { id:'gray', hex:'#808080', name:{ru:'серый',en:'grey',de:'grau'} },
+  { id:'beige', hex:'#d2bea0', name:{ru:'бежевый',en:'beige',de:'beige'} },
+  { id:'brown', hex:'#6e4628', name:{ru:'коричневый',en:'brown',de:'braun'} },
+  { id:'red', hex:'#c81e28', name:{ru:'красный',en:'red',de:'rot'} },
+  { id:'yellow', hex:'#f0d228', name:{ru:'желтый',en:'yellow',de:'gelb'} },
+  { id:'orange', hex:'#f08200', name:{ru:'оранжевый',en:'orange',de:'orange'} },
+  { id:'green', hex:'#288c46', name:{ru:'зеленый',en:'green',de:'grün'} },
+  { id:'blue', hex:'#1e3ca0', name:{ru:'синий',en:'blue',de:'blau'} },
+  { id:'pink', hex:'#f096b4', name:{ru:'розовый',en:'pink',de:'rosa'} },
+  { id:'multi', hex:'conic-gradient(#c81e28, #f0d228, #288c46, #1e3ca0, #783ca0, #c81e28)', name:{ru:'многоцветный',en:'multicolor',de:'mehrfarbig'} },
+];
+const colorName = id => COLORS.find(c => c.id === id)?.name[lang] ?? '';
+const colorHex = id => COLORS.find(c => c.id === id)?.hex ?? 'transparent';
+
+// ================= СЛОТЫ ОБРАЗА =================
+// Вертикальная схема сверху вниз. Вещи распределяются по слотам автоматически.
+const SLOTS = ['outer', 'top', 'bottom', 'socks', 'shoes', 'acc'];
+const slotLabelKey = { outer:'slotOuter', top:'slotTop', bottom:'slotBottom', socks:'slotSocks', shoes:'slotShoes', acc:'slotAcc' };
+const SLOT_BY_LEAF = {
+  blazers:'top', sweaters:'top', tshirts:'top', blouses:'top', shirts:'top', tops:'top', dresses:'top', jumpsuits:'top', sport_top:'top',
+  pants:'bottom', skirts:'bottom', jeans:'bottom', shorts:'bottom', sport_bottom:'bottom',
+  tights:'socks', stockings:'socks', socks:'socks',
+  sport_shoes:'shoes',
+};
+function slotOf(it) {
+  if (SLOT_BY_LEAF[it.catId]) return SLOT_BY_LEAF[it.catId];
+  const g = groupOf(it.catId)?.id;
+  if (g === 'outer') return 'outer';
+  if (g === 'shoes') return 'shoes';
+  return 'acc';
+}
+let outfit = { outer:[], top:[], bottom:[], socks:[], shoes:[], acc:[] };
+let outfitOn = true;
+let showSaved = false;
+const OUTFIT_KEY = 'wardrobe-outfits';
+let savedOutfits = (() => { try { return JSON.parse(localStorage.getItem(OUTFIT_KEY)) || []; } catch { return []; } })();
+// Образы хранятся на телефоне и в Drive (файл outfits.json)
+function saveOutfits() {
+  try { localStorage.setItem(OUTFIT_KEY, JSON.stringify(savedOutfits)); } catch {}
+  Drive.pushOutfits(savedOutfits);
+}
+const X_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+const inOutfit = id => SLOTS.some(s => outfit[s].includes(id));
+
+// ================= ХРАНИЛИЩЕ (IndexedDB) =================
+const DB = (() => {
+  let p = null;
+  const open = () => p ??= new Promise((res, rej) => {
+    const r = indexedDB.open('wardrobe', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('items', { keyPath:'id' });
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => rej(r.error);
+  });
+  const run = async (mode, fn) => {
+    const db = await open();
+    return new Promise((res, rej) => {
+      const tx = db.transaction('items', mode);
+      const req = fn(tx.objectStore('items'));
+      tx.oncomplete = () => res(req?.result);
+      tx.onerror = tx.onabort = () => rej(tx.error);
+    });
+  };
+  return {
+    all: () => run('readonly', s => s.getAll()),
+    putLocal: item => run('readwrite', s => s.put(item)),
+    put: async item => { await run('readwrite', s => s.put(item)); Drive.push(item); },
+    delLocal: id => run('readwrite', s => s.delete(id)),
+    del: async id => { await run('readwrite', s => s.delete(id)); Drive.remove(id); },
+  };
+})();
+
+// ================= ФОН И КАТЕГОРИЯ (в браузере, опционально) =================
+// Если библиотеки не загрузились, приложение работает: фото сохраняется как есть.
+const BG_LIB = 'https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/dist/index.mjs';
+const TF_LIB = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.1.0';
+let bgFn = null, clf = null;
+
+async function removeBg(file) {
+  try {
+    bgFn ??= (await import(BG_LIB)).removeBackground;
+    return await bgFn(file);
+  } catch (e) {
+    console.warn('Удаление фона недоступно, сохраняю фото как есть', e);
+    return file;
+  }
+}
+
+function loadImg(src) {
+  return new Promise((res, rej) => {
+    const img = new Image();
+    img.onload = () => res(img);
+    img.onerror = rej;
+    img.src = src;
+  });
+}
+
+async function dominantColor(blob) {
+  try {
+    const url = URL.createObjectURL(blob);
+    const img = await loadImg(url);
+    URL.revokeObjectURL(url);
+    const c = document.createElement('canvas');
+    c.width = c.height = 48;
+    const ctx = c.getContext('2d', { willReadFrequently: true });
+    ctx.drawImage(img, 0, 0, 48, 48);
+    const px = ctx.getImageData(0, 0, 48, 48).data;
+    let r = 0, g = 0, b = 0, n = 0;
+    for (let i = 0; i < px.length; i += 4) {
+      if (px[i + 3] > 200) { r += px[i]; g += px[i + 1]; b += px[i + 2]; n++; }
+    }
+    if (!n) return '';
+    const rgb = [r / n, g / n, b / n];
+    let best = '', bestD = Infinity;
+    for (const col of COLORS.filter(c => c.id !== 'multi')) {
+      const v = [1, 3, 5].map(i => parseInt(col.hex.slice(i, i + 2), 16));
+      const d = (rgb[0] - v[0]) ** 2 + (rgb[1] - v[1]) ** 2 + (rgb[2] - v[2]) ** 2;
+      if (d < bestD) { bestD = d; best = col.id; }
+    }
+    return best;
+  } catch { return ''; }
+}
+
+async function suggestCategory(blob) {
+  try {
+    clf ??= (async () => {
+      const { pipeline, env } = await import(TF_LIB);
+      env.allowLocalModels = false;
+      return pipeline('zero-shot-image-classification', 'Xenova/clip-vit-base-patch32');
+    })();
+    const model = await clf;
+    const url = URL.createObjectURL(blob);
+    try {
+      const labels = LEAVES.map(l => `a photo of ${l.hint}`);
+      const out = await model(url, labels);
+      const best = [...out].sort((a, b) => b.score - a.score)[0];
+      const leaf = LEAVES.find(l => `a photo of ${l.hint}` === best.label);
+      return { id: leaf?.id, score: best.score };
+    } finally { URL.revokeObjectURL(url); }
+  } catch { return null; }
+}
+
+// ================= СОСТОЯНИЕ =================
+const $ = id => document.getElementById(id);
+const filters = { q: '', cat: null, colors: [], tags: [], fav: false, worn: 'all' };
+let items = [];
+let current = null;
+let titleKey = 'newTitle';
+const urls = new Map();
+
+const urlFor = it => {
+  if (!urls.has(it.id)) urls.set(it.id, URL.createObjectURL(it.blob));
+  return urls.get(it.id);
+};
+const dropUrl = id => { if (urls.has(id)) { URL.revokeObjectURL(urls.get(id)); urls.delete(id); } };
+const itemById = id => items.find(x => x.id === id);
+
+const CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+// type: 'info' (чёрное), 'ok' (чёрное с зелёной галочкой), 'error' (красное)
+function toast(msg, type = 'info') {
+  // Обычные сообщения не накладываются друг на друга; красные ошибки остаются на месте
+  document.querySelectorAll('.toast:not(.toast-error)').forEach(t => t.remove());
+  const el = document.createElement('div');
+  el.className = 'toast' + (type === 'error' ? ' toast-error' : type === 'ok' ? ' toast-ok' : '');
+  el.setAttribute('role', 'status');
+  if (type === 'ok') el.insertAdjacentHTML('beforeend', CHECK_SVG);
+  const span = document.createElement('span');
+  span.textContent = msg;
+  el.append(span);
+  document.body.append(el);
+  setTimeout(() => el.remove(), 2600);
+}
+
+// ================= ЯЗЫК И ТЕМА =================
+function applyStaticTexts() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = T(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = T(el.dataset.i18nPh); });
+  document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+  $('dlgTitle').textContent = T(titleKey);
+  document.title = T('appName');
+  $('btnCancel').setAttribute('aria-label', T('cancel'));
+  document.querySelectorAll('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', T(el.dataset.i18nAria)));
+  document.querySelectorAll('[data-i18n-title]').forEach(el => { el.title = T(el.dataset.i18nTitle); });
+}
+
+function setLang(l) {
+  lang = l;
+  try { localStorage.setItem('wardrobe-lang', l); } catch {}
+  applyStaticTexts();
+  fillSelects();
+  buildFilters();
+  renderOutfit();
+  render();
+}
+document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => setLang(b.dataset.lang));
+
+let dark = true;
+try { const saved = localStorage.getItem('wardrobe-theme'); if (saved) dark = saved === 'dark'; } catch {}
+function applyTheme() {
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  $('iconMoon').hidden = dark;
+  $('iconSun').hidden = !dark;
+  const label = T(dark ? 'themeLight' : 'themeDark');
+  $('btnTheme').setAttribute('aria-label', label);
+  $('btnTheme').title = label;
+}
+$('btnTheme').onclick = () => {
+  dark = !dark;
+  try { localStorage.setItem('wardrobe-theme', dark ? 'dark' : 'light'); } catch {}
+  applyTheme();
+};
+
+// ================= ВКЛАДКИ КАТЕГОРИЙ =================
+function tab(label, active, onClick, cls = 'tab') {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = `${cls} ${active ? 'active' : ''}`.trim();
+  b.textContent = label;
+  b.setAttribute('aria-pressed', String(active));
+  b.onclick = onClick;
+  return b;
+}
+
+function buildTabs() {
+  const tabs = $('tabs');
+  tabs.innerHTML = '';
+  tabs.append(tab(T('all'), !filters.cat && !filters.fav, () => setFilter({ cat: null, fav: false })));
+  const current = groupOf(filters.cat);
+  for (const top of CATEGORIES) {
+    tabs.append(tab(cname(top), current?.id === top.id, () => setFilter({ cat: top.id, fav: false })));
+  }
+
+  const sub = $('subtabs');
+  sub.innerHTML = '';
+  if (current?.children) {
+    sub.hidden = false;
+    sub.append(tab(T('all'), filters.cat === current.id, () => setFilter({ cat: current.id }), 'sub'));
+    for (const c of current.children) {
+      sub.append(tab(cname(c), filters.cat === c.id, () => setFilter({ cat: c.id }), 'sub'));
+    }
+  } else {
+    sub.hidden = true;
+  }
+}
+
+// ================= РАЗДЕЛ ФИЛЬТРОВ (внутри текущей категории) =================
+const matchCat = (it, cat) => !cat || it.catId === cat || groupOf(it.catId)?.id === cat;
+const scopeItems = () => items.filter(it => matchCat(it, filters.cat));
+
+function buildFilterBar() {
+  const scope = scopeItems();
+
+  // Цвета: фиксированная палитра, всегда видна
+  const colorsBox = $('fColors');
+  colorsBox.innerHTML = '';
+  for (const c of COLORS) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'swatch';
+    b.style.background = c.hex;
+    b.title = c.name[lang];
+    b.setAttribute('aria-label', c.name[lang]);
+    b.setAttribute('aria-pressed', String(filters.colors.includes(c.id)));
+    b.onclick = () => setFilter({ colors: filters.colors.includes(c.id) ? filters.colors.filter(x => x !== c.id) : [...filters.colors, c.id] });
+    colorsBox.append(b);
+  }
+
+  // Теги: сезоны всегда, плюс свои теги из этой категории
+  const tagsBox = $('fTags');
+  tagsBox.innerHTML = '';
+  const tagSet = new Set(SEASONS.map(s => s.id));
+  for (const it of scope) for (const t of it.tags) tagSet.add(t);
+  for (const t of tagSet) {
+    const active = filters.tags.includes(t);
+    const label = SEASONS.some(s => s.id === t) ? seasonLabel(t) : t;
+    const chip = tab(label, active, () => {
+      const tags = active ? filters.tags.filter(x => x !== t) : [...filters.tags, t];
+      setFilter({ tags });
+    }, 'chip');
+    if (SEASON_SVG[t]) chip.prepend(iconNode(SEASON_SVG[t]));
+    tagsBox.append(chip);
+  }
+
+  const wornBox = $('fWorn');
+  wornBox.innerHTML = '';
+  for (const m of ['all', 'worn', 'unworn']) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = m === 'all' ? T('all') : T(m === 'worn' ? 'wornOnly' : 'unwornOnly');
+    b.setAttribute('aria-pressed', String(filters.worn === m));
+    b.onclick = () => setFilter({ worn: m });
+    wornBox.append(b);
+  }
+
+  const hasFilters = filters.colors.length > 0 || filters.tags.length > 0 || filters.worn !== 'all';
+  $('btnClearFilters').hidden = !hasFilters;
+}
+
+$('btnClearFilters').onclick = () => setFilter({ colors: [], tags: [], worn: 'all' });
+
+function setFilter(patch) {
+  Object.assign(filters, patch);
+  showSaved = false;
+  outfitOn = true;
+  syncOutfitPanel();
+  buildFilters();
+  render();
+}
+
+function buildFilters() {
+  buildTabs();
+  buildFilterBar();
+  $('btnFav').setAttribute('aria-pressed', String(filters.fav));
+  $('btnFav').classList.toggle('on', filters.fav);
+}
+
+$('btnFav').onclick = () => setFilter({ fav: !filters.fav });
+
+// ================= СПИСОК =================
+function visible() {
+  const q = filters.q.trim().toLowerCase();
+  return items
+    .filter(it => matchCat(it, filters.cat)
+      && (!filters.colors.length || filters.colors.includes(it.color))
+      && (!filters.tags.length || filters.tags.some(t => it.tags.includes(t)))
+      && (!filters.fav || it.fav)
+      && (filters.worn === 'all' || (filters.worn === 'worn') === !!it.worn)
+      && (!q || [it.name, leafPath(it.catId), colorName(it.color), ...it.tags].join(' ').toLowerCase().includes(q)))
+    .sort((a, b) => b.createdAt - a.createdAt);
+}
+
+async function toggleWorn(it) {
+  it.worn = !it.worn;
+  await DB.put(it);
+  render();
+}
+
+async function toggleFav(it) {
+  it.fav = !it.fav;
+  await DB.put(it);
+  render();
+}
+
+function render() {
+  document.body.classList.toggle('saved-view', showSaved);
+  $('grid').hidden = showSaved;
+  $('saved').hidden = !showSaved;
+  if (showSaved) {
+    $('empty').hidden = true;
+    renderSaved();
+    return;
+  }
+  const grid = $('grid');
+  const list = visible();
+  grid.innerHTML = '';
+
+  const emptyBox = $('empty');
+  emptyBox.hidden = list.length > 0;
+  if (list.length === 0) {
+    emptyBox.querySelector('p').textContent = items.length === 0
+      ? T('empty')
+      : (filters.fav ? T('noFav') : T('noMatch'));
+  }
+  $('count').textContent = T('shown')(list.length, items.length);
+
+  for (const it of list) {
+    const name = it.name || T('untitled');
+    const card = document.createElement('article');
+    card.className = 'card' + (inOutfit(it.id) ? ' in-outfit' : '');
+    card.tabIndex = 0;
+    card.setAttribute('role', 'button');
+    card.setAttribute('aria-label', T('openCard')(name));
+
+    const pic = document.createElement('div');
+    pic.className = 'pic';
+    const img = document.createElement('img');
+    img.alt = name;
+    img.loading = 'lazy';
+    img.src = urlFor(it);
+    pic.append(img);
+
+    const fav = document.createElement('button');
+    fav.type = 'button';
+    fav.className = 'fav';
+    fav.setAttribute('aria-pressed', String(!!it.fav));
+    fav.setAttribute('aria-label', T(it.fav ? 'unfav' : 'fav'));
+    fav.title = T(it.fav ? 'unfav' : 'fav');
+    fav.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
+    fav.onclick = e => { e.stopPropagation(); toggleFav(it); };
+
+    const wornBtn = document.createElement('button');
+    wornBtn.type = 'button';
+    wornBtn.className = 'worn';
+    wornBtn.setAttribute('aria-pressed', String(!!it.worn));
+    wornBtn.setAttribute('aria-label', T(it.worn ? 'wornUnmark' : 'wornMark'));
+    wornBtn.title = T(it.worn ? 'wornUnmark' : 'wornMark');
+    wornBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+    wornBtn.onclick = e => { e.stopPropagation(); toggleWorn(it); };
+
+    const inBoard = inOutfit(it.id);
+    const lookBtn = document.createElement('button');
+    lookBtn.type = 'button';
+    lookBtn.className = 'look';
+    lookBtn.setAttribute('aria-pressed', String(inBoard));
+    lookBtn.setAttribute('aria-label', T(inBoard ? 'removeFromOutfit' : 'addToOutfitBtn'));
+    lookBtn.title = T(inBoard ? 'removeFromOutfit' : 'addToOutfitBtn');
+    lookBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3 L3 6 L5 10 L7 9 V20 H17 V9 L19 10 L21 6 L16 3 C15.5 4.5 14 5.5 12 5.5 C10 5.5 8.5 4.5 8 3 Z"/></svg>';
+    lookBtn.onclick = e => { e.stopPropagation(); toggleOutfitItem(it); };
+
+    const info = document.createElement('div');
+    info.className = 'info';
+    const title = document.createElement('strong');
+    title.textContent = name;
+    const meta = document.createElement('span');
+    meta.className = 'small muted';
+    meta.textContent = leafPath(it.catId);
+    info.append(title, meta);
+    const row = document.createElement('div');
+    row.className = 'tags';
+    if (it.color) {
+      const dot = document.createElement('span');
+      dot.className = 'cdot';
+      dot.style.background = colorHex(it.color);
+      dot.title = colorName(it.color);
+      dot.setAttribute('aria-label', colorName(it.color));
+      row.append(dot);
+    }
+    const ordered = [...it.tags.filter(t => SEASONS.some(x => x.id === t)), ...it.tags.filter(t => !SEASONS.some(x => x.id === t))];
+    for (const tg of ordered) {
+      const s = document.createElement('span');
+      s.className = 'tag';
+      if (SEASONS.some(x => x.id === tg)) { s.title = seasonLabel(tg); s.setAttribute('aria-label', seasonLabel(tg)); s.append(iconNode(SEASON_SVG[tg])); }
+      else s.textContent = tg;
+      row.append(s);
+    }
+    if (row.childElementCount) info.append(row);
+
+    const actions = document.createElement('div');
+    actions.className = 'card-actions';
+    actions.append(fav, lookBtn, wornBtn);
+    card.append(actions, pic, info);
+    card.onclick = () => openEditor(it);
+    card.onkeydown = e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.click(); }
+    };
+    grid.append(card);
+  }
+}
+
+// ================= ОБРАЗ =================
+function syncOutfitPanel() {
+  $('outfit').hidden = !outfitOn;
+  $('layout').classList.toggle('outfit-on', outfitOn);
+}
+function showSavedView(on) {
+  showSaved = on;
+  if (on) filters.fav = false;
+  outfitOn = !on;
+  $('btnOutfit').setAttribute('aria-pressed', String(on));
+  $('btnOutfit').classList.toggle('on', on);
+  syncOutfitPanel();
+  buildFilters();
+  render();
+}
+$('btnOutfit').onclick = () => showSavedView(!showSaved);
+$('btnFilters').onclick = () => {
+  const open = document.body.classList.toggle('fx-open');
+  $('btnFilters').setAttribute('aria-expanded', String(open));
+};
+$('outfitToggle').onclick = () => {
+  const open = $('outfit').classList.toggle('open');
+  $('outfitToggle').setAttribute('aria-expanded', String(open));
+};
+
+$('btnSaveOutfit').onclick = () => {
+  if (!SLOTS.some(s => outfit[s].length)) return;
+  const name = $('outfitName').value.trim() || T('outfitDefault')(savedOutfits.length + 1);
+  const slots = Object.fromEntries(SLOTS.map(s => [s, [...outfit[s]]]));
+  savedOutfits.push({ id: `o${Date.now()}${savedOutfits.length}`, name, slots });
+  saveOutfits();
+  for (const s of SLOTS) outfit[s] = [];
+  $('outfitName').value = '';
+  renderOutfit();
+  render();
+  toast(T('outfitSaved'), 'ok');
+};
+
+function ask(msg) {
+  return new Promise(res => {
+    const d = $('confirmDlg');
+    $('confirmText').textContent = msg;
+    let answered = false;
+    const done = v => { if (answered) return; answered = true; d.close(); res(v); };
+    $('btnConfirmYes').onclick = () => done(true);
+    $('btnConfirmNo').onclick = () => done(false);
+    d.onclose = () => done(false);
+    d.showModal();
+  });
+}
+
+function renderSaved() {
+  const box = $('saved');
+  box.innerHTML = '';
+  const back = document.createElement('button');
+  back.type = 'button';
+  back.className = 'link back';
+  back.textContent = '← ' + T('backToItems');
+  back.onclick = () => showSavedView(false);
+  box.append(back);
+  if (!savedOutfits.length) {
+    const p = document.createElement('p');
+    p.className = 'empty';
+    p.textContent = T('savedEmpty');
+    box.append(p);
+    return;
+  }
+  for (const o of savedOutfits) {
+    const card = document.createElement('article');
+    card.className = 'saved-card';
+    const head = document.createElement('div');
+    head.className = 'saved-head';
+    const h = document.createElement('h3');
+    h.textContent = o.name;
+    const del = document.createElement('button');
+    del.type = 'button';
+    del.className = 'danger del-btn';
+    del.title = T('deleteOutfit');
+    del.setAttribute('aria-label', T('deleteOutfit'));
+    del.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>';
+    del.onclick = async () => {
+      if (!(await ask(T('confirmDeleteOutfit')))) return;
+      savedOutfits = savedOutfits.filter(x => x !== o);
+      saveOutfits();
+      renderSaved();
+    };
+    head.append(h, del);
+    card.append(head);
+    const row = document.createElement('div');
+    row.className = 'thumbs';
+    for (const s of SLOTS) for (const id of o.slots[s]) {
+      const it = itemById(id);
+      if (!it) continue;
+      const pic = document.createElement('div');
+      pic.className = 'thumb-pic';
+      const img = document.createElement('img');
+      img.alt = it.name;
+      img.src = urlFor(it);
+      pic.append(img);
+      row.append(pic);
+    }
+    if (row.childElementCount) card.append(row);
+    box.append(card);
+  }
+}
+$('btnClearOutfit').onclick = () => {
+  for (const s of SLOTS) outfit[s] = [];
+  renderOutfit();
+  render();
+};
+
+function toggleOutfitItem(it) {
+  const s = slotOf(it);
+  if (outfit[s].includes(it.id)) {
+    outfit[s] = outfit[s].filter(x => x !== it.id);
+  } else {
+    outfit[s] = [...outfit[s], it.id];
+    toast(T('addedToOutfit'));
+  }
+  renderOutfit();
+  render();
+}
+
+const BOARD_GROUPS = [
+  { label: 'slotOuter', slots: ['outer'] },
+  { label: 'slotAcc', slots: ['acc'] },
+  { label: 'slotTop', slots: ['top'] },
+  { label: 'slotBottom', slots: ['bottom'] },
+  { label: 'slotShoesSocks', slots: ['shoes', 'socks'] },
+];
+
+function renderOutfit() {
+  for (const s of SLOTS) outfit[s] = outfit[s].filter(id => itemById(id));
+
+  const box = $('slots');
+  box.innerHTML = '';
+  for (const g of BOARD_GROUPS) {
+    const row = document.createElement('div');
+    row.className = 'board-row';
+    const lbl = document.createElement('span');
+    lbl.className = 'lbl';
+    lbl.textContent = T(g.label);
+    const thumbs = document.createElement('div');
+    thumbs.className = 'thumbs';
+    const ids = g.slots.flatMap(s => outfit[s].map(id => ({ s, id })));
+    if (!ids.length) {
+      const ph = document.createElement('span');
+      ph.className = 'slot-empty bar';
+      ph.textContent = T('slotEmpty');
+      thumbs.append(ph);
+    }
+    for (const { s, id } of ids) {
+      const it = itemById(id);
+      const wrap = document.createElement('div');
+      wrap.className = 'thumb-wrap';
+      const pic = document.createElement('div');
+      pic.className = 'thumb-pic';
+      const img = document.createElement('img');
+      img.alt = it.name;
+      img.src = urlFor(it);
+      pic.append(img);
+      const x = document.createElement('button');
+      x.type = 'button';
+      x.className = 'thumb-x';
+      x.title = T('removeFromOutfit');
+      x.setAttribute('aria-label', `${it.name}. ${T('removeFromOutfit')}`);
+      x.innerHTML = X_SVG;
+      x.onclick = () => {
+        outfit[s] = outfit[s].filter(v => v !== id);
+        renderOutfit();
+        render();
+      };
+      wrap.append(pic, x);
+      thumbs.append(wrap);
+    }
+    row.append(lbl, thumbs);
+    box.append(row);
+  }
+  const any = SLOTS.some(s => outfit[s].length);
+  $('outfitHint').hidden = any;
+  $('btnSaveOutfit').disabled = !any;
+  $('btnClearOutfit').disabled = !any;
+  $('outfitCount').textContent = SLOTS.reduce((n, s) => n + outfit[s].length, 0) || '';
+}
+
+// ================= ФОРМА =================
+function fillSelects() {
+  const sel = $('fCat');
+  const keep = sel.value;
+  sel.innerHTML = `<option value="">${T('chooseCat')}</option>`;
+  for (const top of CATEGORIES) {
+    if (top.children) {
+      const g = document.createElement('optgroup');
+      g.label = cname(top);
+      for (const c of top.children) g.append(new Option(cname(c), c.id));
+      sel.append(g);
+    } else sel.append(new Option(cname(top), top.id));
+  }
+  sel.value = keep;
+
+  buildDialogColors();
+}
+
+let dlgSeasons = [];
+function buildDialogColors() {
+  const box = $('fColorPick');
+  box.innerHTML = '';
+  for (const c of COLORS) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'swatch';
+    b.dataset.id = c.id;
+    b.style.background = c.hex;
+    b.title = c.name[lang];
+    b.setAttribute('aria-label', c.name[lang]);
+    b.onclick = () => setColor($('fColor').value === c.id ? '' : c.id);
+    box.append(b);
+  }
+  setColor($('fColor').value);
+}
+function setColor(id) {
+  $('fColor').value = id || '';
+  document.querySelectorAll('#fColorPick .swatch').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.id === id)));
+}
+function buildDialogSeasons() {
+  const box = $('fSeasons');
+  box.innerHTML = '';
+  for (const s of SEASONS) {
+    const chip = tab(seasonLabel(s.id), dlgSeasons.includes(s.id), () => {
+      dlgSeasons = dlgSeasons.includes(s.id) ? dlgSeasons.filter(x => x !== s.id) : [...dlgSeasons, s.id];
+      buildDialogSeasons();
+    }, 'chip');
+    chip.prepend(iconNode(SEASON_SVG[s.id]));
+    box.append(chip);
+  }
+}
+
+function setForm(v) {
+  $('fName').value = v.name || '';
+  $('fCat').value = v.catId || '';
+  setColor(v.color || '');
+  const all = v.tags || [];
+  dlgSeasons = all.filter(t => SEASONS.some(s => s.id === t));
+  $('dTags').value = all.filter(t => !SEASONS.some(s => s.id === t)).join(', ');
+  buildDialogSeasons();
+}
+
+function setBusy(busy, msg = '') {
+  const st = $('fStatus');
+  st.replaceChildren();
+  if (msg) {
+    const sp = document.createElement('span');
+    sp.className = 'spin';
+    sp.setAttribute('aria-hidden', 'true');
+    st.append(sp, ' ', msg);
+  }
+  st.hidden = !msg;
+  $('btnSave').disabled = busy;
+  $('form').querySelectorAll('input, select').forEach(el => el.disabled = busy);
+}
+
+function openEditor(it) {
+  current = { ...it };
+  titleKey = 'editTitle';
+  $('dlgTitle').textContent = T(titleKey);
+  $('pvCut').src = urlFor(it);
+  $('fHint').textContent = '';
+  $('btnDelete').hidden = false;
+  setForm(current);
+  setBusy(false);
+  $('dlg').showModal();
+}
+
+async function startNew(file) {
+  const draft = { id: null, name: '', catId: '', color: '', tags: [], fav: false };
+  current = draft;
+  titleKey = 'newTitle';
+  $('dlgTitle').textContent = T(titleKey);
+  $('pvCut').removeAttribute('src');
+  $('fHint').textContent = '';
+  $('btnDelete').hidden = true;
+  setForm(draft);
+  setBusy(true, T('processing'));
+  $('dlg').showModal();
+
+  const blob = await removeBg(file);
+  if (current !== draft) return;
+  draft.blob = blob;
+  $('pvCut').src = URL.createObjectURL(blob);
+
+  draft.color = await dominantColor(blob);
+  const s = await suggestCategory(blob);
+  if (current !== draft) return;
+  if (s?.id) {
+    draft.catId = s.id;
+    draft.name = cname(leafOf(s.id));
+    $('fHint').textContent = T('suggested')(leafPath(s.id), Math.round(s.score * 100));
+  } else {
+    $('fHint').textContent = T('manual');
+  }
+  setForm(draft);
+  setBusy(false);
+}
+
+$('form').onsubmit = async e => {
+  e.preventDefault();
+  if (!current) return;
+  const old = itemById(current.id);
+  const blob = current.blob || old?.blob;
+  if (!blob) return;
+  const item = {
+    id: current.id || (crypto.randomUUID?.() ?? String(Date.now())),
+    name: $('fName').value.trim(),
+    catId: $('fCat').value,
+    color: $('fColor').value,
+    tags: [...dlgSeasons, ...$('dTags').value.split(',').map(t => t.trim()).filter(Boolean)],
+    blob,
+    createdAt: current.createdAt || Date.now(),
+    fav: old ? !!old.fav : !!current.fav,
+    imgName: current.imgChanged ? undefined : old?.imgName,
+  };
+  await DB.put(item);
+  const i = items.findIndex(x => x.id === item.id);
+  dropUrl(item.id);
+  if (i >= 0) items[i] = item; else items.push(item);
+  current = null;
+  $('dlg').close();
+  buildFilters();
+  renderOutfit();
+  render();
+  toast(T('saved'), 'ok');
+};
+
+$('btnDelete').onclick = async () => {
+  if (!current?.id || !(await ask(T('confirmDelete')))) return;
+  await DB.del(current.id);
+  items = items.filter(x => x.id !== current.id);
+  dropUrl(current.id);
+  current = null;
+  $('dlg').close();
+  buildFilters();
+  renderOutfit();
+  render();
+  toast(T('deleted'));
+};
+
+$('btnReplace').onclick = () => $('replaceInput').click();
+$('replaceInput').onchange = async e => {
+  const f = e.target.files[0];
+  e.target.value = '';
+  if (!f || !current) return;
+  const target = current;
+  setBusy(true, T('processing'));
+  const blob = await removeBg(f);
+  if (current !== target) return;
+  target.blob = blob;
+  target.imgChanged = true;
+  $('pvCut').src = URL.createObjectURL(blob);
+  setBusy(false);
+};
+
+$('btnCancel').onclick = () => $('dlg').close();
+$('dlg').addEventListener('close', () => { current = null; });
+
+// ================= ДОБАВЛЕНИЕ, ПОИСК =================
+window.showError = msg => toast(msg, 'error');
+$('btnAdd').onclick = () => $('fileInput').click();
+$('fileInput').onchange = e => {
+  const f = e.target.files[0];
+  e.target.value = '';
+  if (!f) { toast(T('photoNone')); return; }
+  toast(T('photoGot'));
+  startNew(f).catch(err => toast(T('addError') + err.message, 'error'));
+};
+$('search').oninput = e => setFilter({ q: e.target.value });
+
+// ================= GOOGLE DRIVE (вход и хранение в Диске пользователя) =================
+// ID клиента из Google Cloud. Вставьте сюда свой, он выглядит так: 1234-abc.apps.googleusercontent.com
+const GDRIVE = {
+  clientId: '625194071268-jjriu70c3ojaogm22a9r7tt62mc4bv3m.apps.googleusercontent.com',
+  folder: 'WardrobeApp',
+  scope: 'https://www.googleapis.com/auth/drive.file',
+};
+
+const Drive = (() => {
+  const API = 'https://www.googleapis.com/drive/v3/files';
+  const UPLOAD = 'https://www.googleapis.com/upload/drive/v3/files';
+  let token = null;
+  let tokenClient = null;
+  let folderId = null;
+
+  const configured = () => !!GDRIVE.clientId && !GDRIVE.clientId.startsWith('PASTE_');
+  const signedIn = () => !!token;
+
+  function setButton() {
+    const b = $('btnDrive');
+    if (!b) return;
+    b.classList.toggle('is-on', signedIn());
+    const sp = b.querySelector('span');
+    sp.dataset.i18n = signedIn() ? 'driveOut' : 'driveIn';
+    sp.textContent = T(sp.dataset.i18n);
+  }
+
+  function ensureClient() {
+    if (tokenClient) return true;
+    if (!configured()) { toast(T('driveNoId'), 'error'); return false; }
+    if (!window.google?.accounts?.oauth2) { toast(T('driveNoLib'), 'error'); return false; }
+    tokenClient = google.accounts.oauth2.initTokenClient({
+      client_id: GDRIVE.clientId,
+      scope: GDRIVE.scope,
+      callback: async resp => {
+        if (resp.error) { toast('Google: ' + resp.error, 'error'); return; }
+        token = resp.access_token;
+        setButton();
+        toast(T('driveInDone'), 'ok');
+        try { await syncFromDrive(); }
+        catch (e) { toast('Drive: ' + e.message, 'error'); }
+      },
+    });
+    return true;
+  }
+
+  function signIn() { if (ensureClient()) tokenClient.requestAccessToken(); }
+
+  function signOut() {
+    token = null;
+    folderId = null;
+    setButton();
+  }
+
+  async function req(url, opts = {}) {
+    if (!token) throw new Error(T('driveNeedSignIn'));
+    const res = await fetch(url, { ...opts, headers: { Authorization: 'Bearer ' + token, ...(opts.headers || {}) } });
+    if (res.status === 401) { signOut(); throw new Error(T('driveNeedSignIn')); }
+    if (!res.ok) throw new Error('Drive ' + res.status + ': ' + (await res.text()).slice(0, 200));
+    return res;
+  }
+
+  async function list(query) {
+    let out = [], pt = '';
+    do {
+      const url = `${API}?q=${encodeURIComponent(query)}&fields=${encodeURIComponent('nextPageToken,files(id,name)')}&pageSize=1000`
+        + (pt ? `&pageToken=${encodeURIComponent(pt)}` : '');
+      const r = await (await req(url)).json();
+      out = out.concat(r.files || []);
+      pt = r.nextPageToken || '';
+    } while (pt);
+    return out;
+  }
+
+  async function folder() {
+    if (folderId) return folderId;
+    const found = await list(`name='${GDRIVE.folder}' and mimeType='application/vnd.google-apps.folder' and trashed=false`);
+    if (found.length) return (folderId = found[0].id);
+    const r = await req(`${API}?fields=id`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: GDRIVE.folder, mimeType: 'application/vnd.google-apps.folder' }),
+    });
+    return (folderId = (await r.json()).id);
+  }
+
+  async function findByName(name) {
+    const fid = await folder();
+    const r = await list(`name='${name}' and '${fid}' in parents and trashed=false`);
+    return r[0];
+  }
+
+  async function createFile(name, mime, body) {
+    const fid = await folder();
+    const boundary = 'wd' + Date.now().toString(36) + Math.random().toString(36).slice(2);
+    const payload = new Blob([
+      `--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n`,
+      JSON.stringify({ name, parents: [fid] }),
+      `\r\n--${boundary}\r\nContent-Type: ${mime}\r\n\r\n`,
+      body,
+      `\r\n--${boundary}--`,
+    ]);
+    const r = await req(`${UPLOAD}?uploadType=multipart&fields=id`, {
+      method: 'POST',
+      headers: { 'Content-Type': `multipart/related; boundary=${boundary}` },
+      body: payload,
+    });
+    return (await r.json()).id;
+  }
+
+  async function updateFile(fileId, mime, body) {
+    await req(`${UPLOAD}/${fileId}?uploadType=media`, { method: 'PATCH', headers: { 'Content-Type': mime }, body });
+  }
+
+  // Образы: один файл outfits.json со всем списком
+  async function readOutfits() {
+    const f = await findByName('outfits.json');
+    if (!f) return null;
+    return await (await req(`${API}/${f.id}?alt=media`)).json();
+  }
+
+  async function writeOutfits(list) {
+    const body = JSON.stringify(list);
+    const existing = await findByName('outfits.json');
+    if (existing) await updateFile(existing.id, 'application/json', body);
+    else await createFile('outfits.json', 'application/json', body);
+  }
+
+  // Запись идёт по очереди, чтобы не создать два файла outfits.json
+  let outfitChain = Promise.resolve();
+  function pushOutfits(list) {
+    if (!signedIn()) return Promise.resolve();
+    outfitChain = outfitChain
+      .then(() => writeOutfits(list))
+      .catch(e => toast('Drive: ' + e.message, 'error'));
+    return outfitChain;
+  }
+
+  // Сохраняет вещь в Диск: фото (если новое) и файл с данными
+  async function push(item) {
+    if (!signedIn()) return;
+    try {
+      const fid = await folder();
+      let imgName = item.imgName;
+      if (!imgName) {
+        imgName = `img-${item.id}-${Date.now()}`;
+        const old = await list(`name contains 'img-${item.id}-' and '${fid}' in parents and trashed=false`);
+        await createFile(imgName, item.blob.type || 'image/jpeg', item.blob);
+        for (const f of old) await req(`${API}/${f.id}`, { method: 'DELETE' });
+      }
+      const meta = { ...item, imgName };
+      delete meta.blob;
+      const body = JSON.stringify(meta);
+      const existing = await findByName(`${item.id}.json`);
+      if (existing) await updateFile(existing.id, 'application/json', body);
+      else await createFile(`${item.id}.json`, 'application/json', body);
+      if (imgName !== item.imgName) {
+        await DB.putLocal({ ...item, imgName });
+        const i = items.findIndex(x => x.id === item.id);
+        if (i >= 0) items[i] = { ...items[i], imgName };
+      }
+    } catch (e) { toast('Drive: ' + e.message, 'error'); }
+  }
+
+  // Удаляет вещь с Диска
+  async function remove(id) {
+    if (!signedIn()) return;
+    try {
+      const fid = await folder();
+      const files = await list(`(name='${id}.json' or name contains 'img-${id}-') and '${fid}' in parents and trashed=false`);
+      for (const f of files) await req(`${API}/${f.id}`, { method: 'DELETE' });
+    } catch (e) { toast('Drive: ' + e.message, 'error'); }
+  }
+
+  // Диск считается главным: локальная копия приводится к его содержимому
+  async function pull() {
+    const fid = await folder();
+    const files = await list(`'${fid}' in parents and trashed=false`);
+    const remote = [];
+    for (const m of files.filter(f => f.name.endsWith('.json') && f.name !== 'outfits.json')) {
+      const data = await (await req(`${API}/${m.id}?alt=media`)).json();
+      const imgFile = files.find(f => f.name === data.imgName);
+      if (imgFile) remote.push({ data, imgFile });
+    }
+    const ids = new Set(remote.map(r => r.data.id));
+    const locals = await DB.all();
+    // Вещи, которых ещё нет в Диске, загружаем туда, а не удаляем
+    for (const it of locals) {
+      if (!ids.has(it.id)) await push({ ...it });
+    }
+    for (const { data, imgFile } of remote) {
+      const local = locals.find(x => x.id === data.id);
+      if (local && local.imgName === data.imgName) {
+        await DB.putLocal({ ...local, ...data, blob: local.blob });
+      } else {
+        const blob = await (await req(`${API}/${imgFile.id}?alt=media`)).blob();
+        await DB.putLocal({ ...data, blob });
+        dropUrl(data.id);
+      }
+    }
+  }
+
+  async function syncFromDrive() {
+    await pull();
+    items = await DB.all();
+    // Образы: из Диска, плюс локальные, которых там ещё нет (они уходят в Диск)
+    const remote = (await readOutfits()) || [];
+    const ids = new Set(remote.map(o => o.id));
+    savedOutfits = [...remote, ...savedOutfits.filter(o => !ids.has(o.id))];
+    saveOutfits();
+    buildFilters();
+    renderOutfit();
+    render();
+    if (showSaved) renderSaved();
+  }
+
+  setButton();
+  return { signIn, signOut, signedIn, push, remove, pushOutfits, pullOutfits: readOutfits };
+})();
+
+$('btnDrive').onclick = () => {
+  if (!Drive.signedIn()) return Drive.signIn();
+  Drive.signOut();
+  toast(T('driveOutDone'), 'ok');
+};
+$('welcomeIn').onclick = () => { $('welcomeDlg').close(); Drive.signIn(); };
+$('welcomeLater').onclick = () => $('welcomeDlg').close();
+
+// ================= СТАРТ =================
+applyTheme();
+applyStaticTexts();
+$('welcomeDlg').showModal();
+fillSelects();
+syncOutfitPanel();
+buildFilters();
+render();
+renderOutfit();
+DB.all()
+  .then(async all => {
+    // Старая категория «Верхняя» без подкатегории переносится в «Другое»
+    const LEGACY = { outer:'outer_other', shoes:'shoes_other', sleep:'sleep_other', swim:'swim_other' };
+    items = all.map(it => (LEGACY[it.catId] ? { ...it, catId: LEGACY[it.catId] } : it));
+    buildFilters();
+    renderOutfit();
+    render();
+  })
+  .catch(err => { console.error(err); toast(T('dbError')); });
