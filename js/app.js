@@ -1445,3 +1445,11 @@ DB.all()
     render();
   })
   .catch(err => { console.error(err); toast(T('dbError')); });
+
+// Телефон: высота футера нужна, чтобы панель «Образ» вставала ровно над ним
+function setFooterHeight() {
+  const f = document.querySelector('footer');
+  if (f) document.documentElement.style.setProperty('--foot-h', f.offsetHeight + 'px');
+}
+setFooterHeight();
+window.addEventListener('resize', setFooterHeight);
