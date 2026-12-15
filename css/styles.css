@@ -362,3 +362,8 @@ body:has(dialog[open]){overflow:hidden}
 
 /* Нажатая кнопка без лишнего старого стиля */
 .toolbar button.on{background:var(--accent);color:var(--accent-text);border-color:var(--accent)}
+
+/* На телефоне после нажатия кнопка не должна оставаться в состоянии «наведено» */
+@media (hover:none){
+  .toolbar button:hover{background:var(--card)}
+}
