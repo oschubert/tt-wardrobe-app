@@ -115,12 +115,11 @@
 </footer>
 
 <dialog id="dlg">
-  <input id="replaceInput" type="file" accept="image/*" class="offscreen">
   <form id="form">
     <button id="btnCancel" class="dlg-x" type="button" data-i18n-aria="close" aria-label="Закрыть" data-i18n-title="close" title="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <h2 id="dlgTitle">Новая вещь</h2>
     <div class="preview">
-      <figure class="pv-wrap"><img id="pvCut" alt=""><button id="btnReplace" class="pv-edit" type="button" data-i18n-title="replacePhoto" title="Заменить фото" data-i18n-aria="replacePhoto" aria-label="Заменить фото"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button><figcaption class="small muted" data-i18n="cutout">Без фона</figcaption></figure>
+      <figure class="pv-wrap"><img id="pvCut" alt=""><div id="pvBusy" class="pv-busy" role="status" hidden><span class="spin" aria-hidden="true"></span><span id="pvBusyText"></span></div><button id="btnReplace" class="pv-edit" type="button" data-i18n-title="replacePhoto" title="Заменить фото" data-i18n-aria="replacePhoto" aria-label="Заменить фото"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button><figcaption class="small muted" data-i18n="cutout">Без фона</figcaption></figure>
     </div>
     <p id="fStatus" class="status" hidden></p>
     <label><span data-i18n="name">Название</span> <input id="fName" required></label>

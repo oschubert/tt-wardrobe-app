@@ -982,15 +982,15 @@ $('btnDelete').onclick = async () => {
   toast(T('deleted'));
 };
 
-$('btnReplace').onclick = () => {
-  $('replaceInput').value = '';
-  $('replaceInput').click();
-};
-$('replaceInput').onchange = async e => {
-  const f = e.target.files[0];
-  e.target.value = '';
-  if (!f || !current) return;
-  const target = current;
+// Замена фото: каждый раз создаётся новое поле выбора файла, поэтому старое состояние не мешает
+function showPhotoBusy(on) {
+  $('pvBusy').hidden = !on;
+  if (on) $('pvBusyText').textContent = T('processing');
+}
+
+async function replacePhoto(f, target) {
+  toast(T('photoGot'));
+  showPhotoBusy(true);
   setBusy(true, T('processing'));
   try {
     const blob = await removeBg(f);
@@ -1001,8 +1001,22 @@ $('replaceInput').onchange = async e => {
   } catch (err) {
     toast(T('addError') + err.message, 'error');
   } finally {
+    showPhotoBusy(false);
     setBusy(false);
   }
+}
+
+$('btnReplace').onclick = () => {
+  const target = current;
+  if (!target) return;
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = 'image/*';
+  input.onchange = () => {
+    const f = input.files && input.files[0];
+    if (f) replacePhoto(f, target);
+  };
+  input.click();
 };
 
 $('btnCancel').onclick = () => $('dlg').close();
