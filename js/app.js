@@ -1453,3 +1453,4 @@ function setFooterHeight() {
 }
 setFooterHeight();
 window.addEventListener('resize', setFooterHeight);
+window.addEventListener('load', setFooterHeight);
