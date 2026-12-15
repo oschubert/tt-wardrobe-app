@@ -1405,11 +1405,3 @@ DB.all()
     render();
   })
   .catch(err => { console.error(err); toast(T('dbError')); });
-
-function setFooterHeight() {
-  const f = document.querySelector('footer');
-  if (f) document.documentElement.style.setProperty('--foot-h', f.offsetHeight + 'px');
-}
-setFooterHeight();
-window.addEventListener('resize', setFooterHeight);
-window.addEventListener('load', setFooterHeight);
