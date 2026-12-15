@@ -6,7 +6,7 @@
 <title>WardrobeApp</title>
 <script src="https://accounts.google.com/gsi/client" async></script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23111111' d='M8 3 L3 6 L5 10 L7 9 V20 H17 V9 L19 10 L21 6 L16 3 C15.5 4.5 14 5.5 12 5.5 C10 5.5 8.5 4.5 8 3 Z'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/styles.css?v=42">
+<link rel="stylesheet" href="css/styles.css?v=43">
 <meta name="theme-color" content="#0e0e0e">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="WardrobeApp">
@@ -55,7 +55,7 @@
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M8 3 L3 6 L5 10 L7 9 V20 H17 V9 L19 10 L21 6 L16 3 C15.5 4.5 14 5.5 12 5.5 C10 5.5 8.5 4.5 8 3 Z"/>
       </svg>
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" style="width:14px;height:14px">
+      <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
         <path d="M12 5 V19 M5 12 H19"/>
       </svg>
       <span class="tb-txt" data-i18n="addItem">Добавить вещь</span>
@@ -100,7 +100,7 @@
       <div class="field outfit-name"><span class="flabel" data-i18n="outfitName">Название образа</span><input id="outfitName" type="text" aria-label="Название образа"></div>
       <div id="slots" class="slots"></div>
       <div class="outfit-actions">
-        <button id="btnClearOutfit" class="danger" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="width:14px;height:14px"><path d="M6 6l12 12M18 6L6 18"/></svg><span data-i18n="clearShort">Очистить</span></button>
+        <button id="btnClearOutfit" class="danger" type="button"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span data-i18n="clearShort">Очистить</span></button>
         <button id="btnSaveOutfit" class="primary" type="button" data-i18n="saveOutfit">Сохранить образ</button>
       </div>
     </aside>
@@ -137,7 +137,7 @@
     <div class="field">
       <span class="flabel" data-i18n="seasonsTags">Сезон и теги</span>
       <div id="fSeasons" class="chips" role="group"></div>
-      <input id="dTags" data-i18n-ph="tagsPh" placeholder="свои теги: работа, офис" data-i18n-aria="tagsAria" aria-label="Теги" style="margin-top:8px">
+      <input id="dTags" data-i18n-ph="tagsPh" placeholder="свои теги: работа, офис" data-i18n-aria="tagsAria" aria-label="Теги">
     </div>
     <div class="dlg-actions">
       <button id="btnDelete" class="danger" type="button" hidden><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg><span data-i18n="delete">Удалить</span></button>
@@ -162,7 +162,7 @@
   <div class="dlg-actions">
     <button id="welcomeLater" type="button" data-i18n="welcomeLater">Позже</button>
     <span class="spacer"></span>
-    <button id="welcomeIn" class="primary" type="button" autofocus><svg viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;flex:none"><path fill="currentColor" d="M21.35 11.1H12v2.98h5.35c-.23 1.4-1.6 4.1-5.35 4.1-3.22 0-5.85-2.67-5.85-5.95S8.78 6.28 12 6.28c1.83 0 3.06.78 3.76 1.45l2.56-2.47C16.7 3.73 14.6 2.8 12 2.8 6.92 2.8 2.8 6.92 2.8 12S6.92 21.2 12 21.2c5.27 0 8.77-3.7 8.77-8.92 0-.6-.07-1.06-.15-1.18z"/></svg><span data-i18n="welcomeIn">Войти в Google</span></button>
+    <button id="welcomeIn" class="primary" type="button" autofocus><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.35 11.1H12v2.98h5.35c-.23 1.4-1.6 4.1-5.35 4.1-3.22 0-5.85-2.67-5.85-5.95S8.78 6.28 12 6.28c1.83 0 3.06.78 3.76 1.45l2.56-2.47C16.7 3.73 14.6 2.8 12 2.8 6.92 2.8 2.8 6.92 2.8 12S6.92 21.2 12 21.2c5.27 0 8.77-3.7 8.77-8.92 0-.6-.07-1.06-.15-1.18z"/></svg><span data-i18n="welcomeIn">Войти в Google</span></button>
   </div>
 </dialog>
 
@@ -177,6 +177,6 @@
     }
   }
   </script>
-  <script type="module" src="js/app.js?v=42"></script>
+  <script type="module" src="js/app.js?v=43"></script>
 </body>
 </html>

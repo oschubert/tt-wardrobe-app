@@ -194,7 +194,6 @@ const colorName = id => COLORS.find(c => c.id === id)?.name[lang] ?? '';
 const colorHex = id => COLORS.find(c => c.id === id)?.hex ?? 'transparent';
 
 const SLOTS = ['outer', 'top', 'bottom', 'socks', 'shoes', 'acc'];
-const slotLabelKey = { outer:'slotOuter', top:'slotTop', bottom:'slotBottom', socks:'slotSocks', shoes:'slotShoes', acc:'slotAcc' };
 const SLOT_BY_LEAF = {
   blazers:'top', sweaters:'top', tshirts:'top', blouses:'top', shirts:'top', tops:'top', dresses:'top', jumpsuits:'top', sport_top:'top',
   pants:'bottom', skirts:'bottom', jeans:'bottom', shorts:'bottom', sport_bottom:'bottom',
@@ -383,7 +382,6 @@ function setLang(l) {
   renderOutfit();
   render();
 }
-document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => setLang(b.dataset.lang));
 
 let dark = true;
 try { const saved = localStorage.getItem('wardrobe-theme'); if (saved) dark = saved === 'dark'; } catch {}
@@ -395,11 +393,6 @@ function applyTheme() {
   $('btnTheme').setAttribute('aria-label', label);
   $('btnTheme').title = label;
 }
-$('btnTheme').onclick = () => {
-  dark = !dark;
-  try { localStorage.setItem('wardrobe-theme', dark ? 'dark' : 'light'); } catch {}
-  applyTheme();
-};
 
 function tab(label, active, onClick, cls = 'tab') {
   const b = document.createElement('button');
@@ -483,8 +476,6 @@ function buildFilterBar() {
   $('btnClearFilters').hidden = !hasFilters;
 }
 
-$('btnClearFilters').onclick = () => setFilter({ colors: [], tags: [], worn: 'all' });
-
 function setFilter(patch) {
   Object.assign(filters, patch);
   showSaved = false;
@@ -497,13 +488,7 @@ function setFilter(patch) {
 function buildFilters() {
   buildTabs();
   buildFilterBar();
-  $('btnFav').setAttribute('aria-pressed', String(filters.fav));
-  $('viewTitle').hidden = !filters.fav;
-  $('viewTitle').textContent = T('favorites');
-  $('btnFav').classList.toggle('on', filters.fav);
 }
-
-$('btnFav').onclick = () => setFilter({ fav: !filters.fav });
 
 function visible() {
   const q = filters.q.trim().toLowerCase();
@@ -535,10 +520,9 @@ function syncToolbar() {
   const favOn = !showSaved && !!filters.fav;
   const outOn = showSaved;
   $('btnFav').setAttribute('aria-pressed', String(favOn));
-  $('btnFav').classList.toggle('on', favOn);
   $('btnOutfit').setAttribute('aria-pressed', String(outOn));
-  $('btnOutfit').classList.toggle('on', outOn);
   $('viewTitle').hidden = !favOn;
+  $('viewTitle').textContent = T('favorites');
 }
 
 function render() {
@@ -656,43 +640,16 @@ function showSavedView(on) {
   showSaved = on;
   if (on) filters.fav = false;
   outfitOn = !on;
-  $('btnOutfit').setAttribute('aria-pressed', String(on));
-  $('btnOutfit').classList.toggle('on', on);
   syncOutfitPanel();
   buildFilters();
   render();
 }
-$('btnOutfit').onclick = () => showSavedView(!showSaved);
-$('btnFilters').onclick = () => {
-  const open = document.body.classList.toggle('fx-open');
-  $('btnFilters').setAttribute('aria-expanded', String(open));
-};
+
 function closeOutfitPop() {
   $('outfit').classList.remove('open');
   $('outfitToggle').setAttribute('aria-expanded', 'false');
   document.documentElement.classList.remove('pop-lock');
 }
-$('outfitClose').onclick = closeOutfitPop;
-
-$('outfitToggle').onclick = () => {
-  const open = $('outfit').classList.toggle('open');
-  $('outfitToggle').setAttribute('aria-expanded', String(open));
-  document.documentElement.classList.toggle('pop-lock', open);
-};
-
-$('btnSaveOutfit').onclick = () => {
-  if (!SLOTS.some(s => outfit[s].length)) return;
-  const name = $('outfitName').value.trim() || T('outfitDefault')(savedOutfits.length + 1);
-  const slots = Object.fromEntries(SLOTS.map(s => [s, [...outfit[s]]]));
-  savedOutfits.push({ id: `o${Date.now()}${savedOutfits.length}`, name, slots });
-  saveOutfits();
-  closeOutfitPop();
-  for (const s of SLOTS) outfit[s] = [];
-  $('outfitName').value = '';
-  renderOutfit();
-  render();
-  toast(T('outfitSaved'), 'ok');
-};
 
 function ask(msg) {
   return new Promise(res => {
@@ -759,11 +716,6 @@ function renderSaved() {
     box.append(card);
   }
 }
-$('btnClearOutfit').onclick = () => {
-  for (const s of SLOTS) outfit[s] = [];
-  renderOutfit();
-  render();
-};
 
 function toggleOutfitItem(it) {
   const s = slotOf(it);
@@ -933,38 +885,6 @@ function moveCat(step) {
   items[catActive].scrollIntoView({ block: 'nearest' });
 }
 
-catInput().addEventListener('input', () => {
-  $('fCat').value = '';
-  updateCatClear();
-  openCat(catInput().value);
-});
-catInput().addEventListener('focus', () => { if (catInput().value === '') openCat(''); });
-catInput().addEventListener('keydown', e => {
-  if (e.key === 'ArrowDown') { e.preventDefault(); if (catUl().hidden) openCat(catInput().value); moveCat(1); }
-  else if (e.key === 'ArrowUp') { e.preventDefault(); moveCat(-1); }
-  else if (e.key === 'Enter' && !catUl().hidden && catActive >= 0) {
-    e.preventDefault();
-    const li = catUl().querySelectorAll('li[data-id]')[catActive];
-    if (li) pickCat(li.dataset.id);
-  }
-  else if (e.key === 'Escape') { closeCat(); }
-});
-catInput().addEventListener('blur', () => {
-  setTimeout(() => { closeCat(); setCatValue($('fCat').value); }, 150);
-});
-
-$('catClear').addEventListener('mousedown', e => e.preventDefault());
-$('catClear').addEventListener('click', () => {
-  setCatValue('');
-  openCat('');
-  catInput().focus();
-});
-$('catToggle').addEventListener('mousedown', e => e.preventDefault());
-$('catToggle').addEventListener('click', () => {
-  if (catUl().hidden) { catInput().focus(); openCat(''); }
-  else closeCat();
-});
-
 let dlgSeasons = [];
 function buildDialogColors() {
   const box = $('fColorPick');
@@ -1068,53 +988,6 @@ async function startNew(file) {
   setBusy(false);
 }
 
-$('form').onsubmit = async e => {
-  e.preventDefault();
-  if (!current) return;
-  if (!$('fCat').value) {
-    $('fCatSearch').focus();
-    toast(T('chooseCat'), 'error');
-    return;
-  }
-  const old = itemById(current.id);
-  const blob = current.blob || old?.blob;
-  if (!blob) return;
-  const item = {
-    id: current.id || (crypto.randomUUID?.() ?? String(Date.now())),
-    name: $('fName').value.trim(),
-    catId: $('fCat').value,
-    color: $('fColor').value,
-    tags: [...dlgSeasons, ...$('dTags').value.split(',').map(t => t.trim()).filter(Boolean)],
-    blob,
-    createdAt: current.createdAt || Date.now(),
-    fav: old ? !!old.fav : !!current.fav,
-    imgName: current.imgChanged ? undefined : old?.imgName,
-  };
-  await DB.put(item);
-  const i = items.findIndex(x => x.id === item.id);
-  dropUrl(item.id);
-  if (i >= 0) items[i] = item; else items.push(item);
-  current = null;
-  $('dlg').close();
-  buildFilters();
-  renderOutfit();
-  render();
-  toast(T('saved'), 'ok');
-};
-
-$('btnDelete').onclick = async () => {
-  if (!current?.id || !(await ask(T('confirmDelete')))) return;
-  await DB.del(current.id);
-  items = items.filter(x => x.id !== current.id);
-  dropUrl(current.id);
-  current = null;
-  $('dlg').close();
-  buildFilters();
-  renderOutfit();
-  render();
-  toast(T('deleted'));
-};
-
 function showPhotoBusy(on) {
   $('pvBusy').hidden = !on;
   document.querySelector('.pv-wrap').classList.toggle('busy', on);
@@ -1139,32 +1012,6 @@ async function replacePhoto(f, target) {
     setBusy(false);
   }
 }
-
-$('btnReplace').onclick = () => {
-  const target = current;
-  if (!target) return;
-  const input = document.createElement('input');
-  input.type = 'file';
-  input.accept = 'image/*';
-  input.onchange = () => {
-    const f = input.files && input.files[0];
-    if (f) replacePhoto(f, target);
-  };
-  input.click();
-};
-
-$('btnCancel').onclick = () => $('dlg').close();
-$('dlg').addEventListener('close', () => { current = null; });
-
-$('btnAdd').onclick = () => $('fileInput').click();
-$('fileInput').onchange = e => {
-  const f = e.target.files[0];
-  e.target.value = '';
-  if (!f) { toast(T('photoNone')); return; }
-  toast(T('photoGot'));
-  startNew(f).catch(err => toast(T('addError') + err.message, 'error'));
-};
-$('search').oninput = e => setFilter({ q: e.target.value });
 
 const GDRIVE = {
   clientId: '625194071268-jjriu70c3ojaogm22a9r7tt62mc4bv3m.apps.googleusercontent.com',
@@ -1377,6 +1224,141 @@ const Drive = (() => {
   return { signIn, signOut, signedIn, push, remove, pushOutfits, pullOutfits: readOutfits };
 })();
 
+document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => setLang(b.dataset.lang));
+$('btnTheme').onclick = () => {
+  dark = !dark;
+  try { localStorage.setItem('wardrobe-theme', dark ? 'dark' : 'light'); } catch {}
+  applyTheme();
+};
+$('btnClearFilters').onclick = () => setFilter({ colors: [], tags: [], worn: 'all' });
+$('btnFav').onclick = () => setFilter({ fav: !filters.fav });
+$('btnOutfit').onclick = () => showSavedView(!showSaved);
+$('btnFilters').onclick = () => {
+  const open = document.body.classList.toggle('fx-open');
+  $('btnFilters').setAttribute('aria-expanded', String(open));
+};
+$('outfitClose').onclick = closeOutfitPop;
+$('outfitToggle').onclick = () => {
+  const open = $('outfit').classList.toggle('open');
+  $('outfitToggle').setAttribute('aria-expanded', String(open));
+  document.documentElement.classList.toggle('pop-lock', open);
+};
+$('btnSaveOutfit').onclick = () => {
+  if (!SLOTS.some(s => outfit[s].length)) return;
+  const name = $('outfitName').value.trim() || T('outfitDefault')(savedOutfits.length + 1);
+  const slots = Object.fromEntries(SLOTS.map(s => [s, [...outfit[s]]]));
+  savedOutfits.push({ id: `o${Date.now()}${savedOutfits.length}`, name, slots });
+  saveOutfits();
+  closeOutfitPop();
+  for (const s of SLOTS) outfit[s] = [];
+  $('outfitName').value = '';
+  renderOutfit();
+  render();
+  toast(T('outfitSaved'), 'ok');
+};
+$('btnClearOutfit').onclick = () => {
+  for (const s of SLOTS) outfit[s] = [];
+  renderOutfit();
+  render();
+};
+catInput().addEventListener('input', () => {
+  $('fCat').value = '';
+  updateCatClear();
+  openCat(catInput().value);
+});
+catInput().addEventListener('focus', () => { if (catInput().value === '') openCat(''); });
+catInput().addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown') { e.preventDefault(); if (catUl().hidden) openCat(catInput().value); moveCat(1); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); moveCat(-1); }
+  else if (e.key === 'Enter' && !catUl().hidden && catActive >= 0) {
+    e.preventDefault();
+    const li = catUl().querySelectorAll('li[data-id]')[catActive];
+    if (li) pickCat(li.dataset.id);
+  }
+  else if (e.key === 'Escape') { closeCat(); }
+});
+catInput().addEventListener('blur', () => {
+  setTimeout(() => { closeCat(); setCatValue($('fCat').value); }, 150);
+});
+$('catClear').addEventListener('mousedown', e => e.preventDefault());
+$('catClear').addEventListener('click', () => {
+  setCatValue('');
+  openCat('');
+  catInput().focus();
+});
+$('catToggle').addEventListener('mousedown', e => e.preventDefault());
+$('catToggle').addEventListener('click', () => {
+  if (catUl().hidden) { catInput().focus(); openCat(''); }
+  else closeCat();
+});
+$('form').onsubmit = async e => {
+  e.preventDefault();
+  if (!current) return;
+  if (!$('fCat').value) {
+    $('fCatSearch').focus();
+    toast(T('chooseCat'), 'error');
+    return;
+  }
+  const old = itemById(current.id);
+  const blob = current.blob || old?.blob;
+  if (!blob) return;
+  const item = {
+    id: current.id || (crypto.randomUUID?.() ?? String(Date.now())),
+    name: $('fName').value.trim(),
+    catId: $('fCat').value,
+    color: $('fColor').value,
+    tags: [...dlgSeasons, ...$('dTags').value.split(',').map(t => t.trim()).filter(Boolean)],
+    blob,
+    createdAt: current.createdAt || Date.now(),
+    fav: old ? !!old.fav : !!current.fav,
+    imgName: current.imgChanged ? undefined : old?.imgName,
+  };
+  await DB.put(item);
+  const i = items.findIndex(x => x.id === item.id);
+  dropUrl(item.id);
+  if (i >= 0) items[i] = item; else items.push(item);
+  current = null;
+  $('dlg').close();
+  buildFilters();
+  renderOutfit();
+  render();
+  toast(T('saved'), 'ok');
+};
+$('btnDelete').onclick = async () => {
+  if (!current?.id || !(await ask(T('confirmDelete')))) return;
+  await DB.del(current.id);
+  items = items.filter(x => x.id !== current.id);
+  dropUrl(current.id);
+  current = null;
+  $('dlg').close();
+  buildFilters();
+  renderOutfit();
+  render();
+  toast(T('deleted'));
+};
+$('btnReplace').onclick = () => {
+  const target = current;
+  if (!target) return;
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = 'image/*';
+  input.onchange = () => {
+    const f = input.files && input.files[0];
+    if (f) replacePhoto(f, target);
+  };
+  input.click();
+};
+$('btnCancel').onclick = () => $('dlg').close();
+$('dlg').addEventListener('close', () => { current = null; });
+$('btnAdd').onclick = () => $('fileInput').click();
+$('fileInput').onchange = e => {
+  const f = e.target.files[0];
+  e.target.value = '';
+  if (!f) { toast(T('photoNone')); return; }
+  toast(T('photoGot'));
+  startNew(f).catch(err => toast(T('addError') + err.message, 'error'));
+};
+$('search').oninput = e => setFilter({ q: e.target.value });
 $('btnDrive').onclick = () => {
   if (!Drive.signedIn()) return Drive.signIn();
   Drive.signOut();
