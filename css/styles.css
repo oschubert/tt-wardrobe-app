@@ -408,3 +408,8 @@ body:has(dialog[open]){overflow:hidden}
   .main{padding-bottom:calc(52px + 96px)}
   .outfit{bottom:52px}
 }
+
+/* Телефон: вкладка «Образ» точно над футером (перебивает старое правило aside#outfit) */
+@media (max-width:760px){
+  aside#outfit{bottom:52px}
+}
