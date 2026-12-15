@@ -1,9 +1,10 @@
 const I18N = {
   ru: {
+    favAdded:'Добавлено в избранное', favRemoved:'Убрано из избранного', wornAdded:'Отмечено: надевала', wornRemoved:'Отметка «надевала» снята', 
     appName:'WardrobeApp', addItem:'Добавить вещь', all:'Все', favorites:'Избранное',
     colorFilter:'Цвет', seasonsTags:'Сезон и теги', clearFilters:'Сбросить фильтры', noColorsInCat:'В этой категории пока нет цветов',
     searchPh:'Поиск: название, тег, категория', noColorSel:'Цвет не выбран',
-    outfit:'Мои образы', outfitTitle:'Образ', clearOutfit:'Очистить образ', outfitName:'Название образа', saveOutfit:'Сохранить образ', savedEmpty:'Здесь появятся сохранённые образы.', outfitSaved:'Образ сохранён в «Мои образы»', outfitDefault:n=>`Образ ${n}`, deleteOutfit:'Удалить', confirmDeleteOutfit:'Удалить образ?', yes:'Да', no:'Нет', filters:'Фильтры', backToItems:'Назад к вещам', addToOutfitBtn:'Добавить в образ', clearAndSave:'Очистить и сохранить образ', wornMark:'Отметить: надевала', wornUnmark:'Снять отметку «надевала»', wearLabel:'Ношение', wornOnly:'Надевала', unwornOnly:'Не надевала', clearShort:'Очистить', slotShoesSocks:'Обувь и носки',
+    outfit:'Мои образы', outfitTitle:'Образ', clearOutfit:'Очистить образ', outfitName:'Название образа', saveOutfit:'Сохранить образ', savedEmpty:'Здесь появятся сохранённые образы.', outfitSaved:'Образ сохранён в «Мои образы»', outfitDefault:n=>`Образ ${n}`, deleteOutfit:'Удалить', confirmDeleteOutfit:'Удалить образ?', yes:'Да', no:'Нет', filters:'Фильтры', addToOutfitBtn:'Добавить в образ', clearAndSave:'Очистить и сохранить образ', wornMark:'Отметить: надевала', wornUnmark:'Снять отметку «надевала»', wearLabel:'Ношение', wornOnly:'Надевала', unwornOnly:'Не надевала', clearShort:'Очистить', slotShoesSocks:'Обувь и носки',
     outfitHint:'Нажмите значок футболки на карточке, чтобы добавить вещь в образ',
     slotOuter:'Верхняя', slotTop:'Верх', slotBottom:'Низ', slotSocks:'Носки', slotShoes:'Обувь', slotAcc:'Аксессуары', slotEmpty:'пусто',
     addedToOutfit:'Добавлено в образ', fav:'В избранное', unfav:'Убрать из избранного', removeFromOutfit:'Убрать из образа',
@@ -19,10 +20,11 @@ const I18N = {
     privacy:'Datenschutz', imprint:'Impressum', driveInDone:'Вы вошли в Google', driveOutDone:'Вы вышли из Google', photoNone:'Фото не выбрано', photoGot:'Фото получено, обрабатываю', addError:'Ошибка при добавлении: ', searchAria:'Поиск', categories:'Категории', subcategories:'Подкатегории', close:'Закрыть', tagsAria:'Теги', langLabel:'Язык',
   },
   en: {
+    favAdded:'Added to favorites', favRemoved:'Removed from favorites', wornAdded:'Marked as worn', wornRemoved:'Worn mark removed', 
     appName:'WardrobeApp', addItem:'Add item', all:'All', favorites:'Favorites',
     colorFilter:'Color', seasonsTags:'Season & tags', clearFilters:'Clear filters', noColorsInCat:'No colors in this category yet',
     searchPh:'Search: name, tag, category', noColorSel:'No color selected',
-    outfit:'My outfits', outfitTitle:'Outfit', clearOutfit:'Clear outfit', outfitName:'Outfit name', saveOutfit:'Save outfit', savedEmpty:'Saved outfits will appear here.', outfitSaved:'Outfit saved to My outfits', outfitDefault:n=>`Outfit ${n}`, deleteOutfit:'Delete', confirmDeleteOutfit:'Delete this outfit?', yes:'Yes', no:'No', filters:'Filters', backToItems:'Back to items', addToOutfitBtn:'Add to outfit', clearAndSave:'Clear and save outfit', wornMark:'Mark as worn', wornUnmark:'Unmark as worn', wearLabel:'Worn', wornOnly:'Worn', unwornOnly:'Not worn', clearShort:'Clear', slotShoesSocks:'Shoes & socks',
+    outfit:'My outfits', outfitTitle:'Outfit', clearOutfit:'Clear outfit', outfitName:'Outfit name', saveOutfit:'Save outfit', savedEmpty:'Saved outfits will appear here.', outfitSaved:'Outfit saved to My outfits', outfitDefault:n=>`Outfit ${n}`, deleteOutfit:'Delete', confirmDeleteOutfit:'Delete this outfit?', yes:'Yes', no:'No', filters:'Filters', addToOutfitBtn:'Add to outfit', clearAndSave:'Clear and save outfit', wornMark:'Mark as worn', wornUnmark:'Unmark as worn', wearLabel:'Worn', wornOnly:'Worn', unwornOnly:'Not worn', clearShort:'Clear', slotShoesSocks:'Shoes & socks',
     outfitHint:'Tap the T-shirt icon on a card to add the item to the outfit',
     slotOuter:'Outerwear', slotTop:'Top', slotBottom:'Bottom', slotSocks:'Socks', slotShoes:'Shoes', slotAcc:'Accessories', slotEmpty:'empty',
     addedToOutfit:'Added to outfit', fav:'Add to favorites', unfav:'Remove from favorites', removeFromOutfit:'Remove from outfit',
@@ -38,10 +40,11 @@ const I18N = {
     privacy:'Privacy policy', imprint:'Legal notice', driveInDone:'You are signed in to Google', driveOutDone:'You signed out of Google', photoNone:'No photo selected', photoGot:'Photo received, processing', addError:'Error while adding: ', searchAria:'Search', categories:'Categories', subcategories:'Subcategories', close:'Close', tagsAria:'Tags', langLabel:'Language',
   },
   de: {
+    favAdded:'Zu Favoriten hinzugefügt', favRemoved:'Aus Favoriten entfernt', wornAdded:'Als getragen markiert', wornRemoved:'Markierung „getragen“ entfernt', 
     appName:'WardrobeApp', addItem:'Artikel hinzufügen', all:'Alle', favorites:'Favoriten',
     colorFilter:'Farbe', seasonsTags:'Saison & Tags', clearFilters:'Filter zurücksetzen', noColorsInCat:'In dieser Kategorie gibt es noch keine Farben',
     searchPh:'Suche: Name, Tag, Kategorie', noColorSel:'Keine Farbe gewählt',
-    outfit:'Meine Outfits', outfitTitle:'Outfit', clearOutfit:'Outfit leeren', outfitName:'Name des Outfits', saveOutfit:'Outfit speichern', savedEmpty:'Gespeicherte Outfits erscheinen hier.', outfitSaved:'Outfit unter „Meine Outfits“ gespeichert', outfitDefault:n=>`Outfit ${n}`, deleteOutfit:'Löschen', confirmDeleteOutfit:'Dieses Outfit löschen?', yes:'Ja', no:'Nein', filters:'Filter', backToItems:'Zurück zu den Artikeln', addToOutfitBtn:'Zum Outfit hinzufügen', clearAndSave:'Leeren und Outfit speichern', wornMark:'Als getragen markieren', wornUnmark:'Markierung „getragen“ entfernen', wearLabel:'Getragen', wornOnly:'Getragen', unwornOnly:'Nicht getragen', clearShort:'Leeren', slotShoesSocks:'Schuhe & Socken',
+    outfit:'Meine Outfits', outfitTitle:'Outfit', clearOutfit:'Outfit leeren', outfitName:'Name des Outfits', saveOutfit:'Outfit speichern', savedEmpty:'Gespeicherte Outfits erscheinen hier.', outfitSaved:'Outfit unter „Meine Outfits“ gespeichert', outfitDefault:n=>`Outfit ${n}`, deleteOutfit:'Löschen', confirmDeleteOutfit:'Dieses Outfit löschen?', yes:'Ja', no:'Nein', filters:'Filter', addToOutfitBtn:'Zum Outfit hinzufügen', clearAndSave:'Leeren und Outfit speichern', wornMark:'Als getragen markieren', wornUnmark:'Markierung „getragen“ entfernen', wearLabel:'Getragen', wornOnly:'Getragen', unwornOnly:'Nicht getragen', clearShort:'Leeren', slotShoesSocks:'Schuhe & Socken',
     outfitHint:'Tippen Sie das T-Shirt-Symbol einer Karte an, um den Artikel dem Outfit hinzuzufügen',
     slotOuter:'Oberbekleidung', slotTop:'Oberteil', slotBottom:'Unterteil', slotSocks:'Socken', slotShoes:'Schuhe', slotAcc:'Accessoires', slotEmpty:'leer',
     addedToOutfit:'Dem Outfit hinzugefügt', fav:'Zu Favoriten', unfav:'Aus Favoriten entfernen', removeFromOutfit:'Aus dem Outfit entfernen',
@@ -346,12 +349,12 @@ const dropUrl = id => { if (urls.has(id)) { URL.revokeObjectURL(urls.get(id)); u
 const itemById = id => items.find(x => x.id === id);
 
 const CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-function toast(msg, type = 'info') {
+function toast(msg, type = 'ok') {
   document.querySelectorAll('.toast:not(.toast-error)').forEach(t => t.remove());
   const el = document.createElement('div');
-  el.className = 'toast' + (type === 'error' ? ' toast-error' : type === 'ok' ? ' toast-ok' : '');
+  el.className = 'toast' + (type === 'error' ? ' toast-error' : ' toast-ok');
   el.setAttribute('role', 'status');
-  if (type === 'ok') el.insertAdjacentHTML('beforeend', CHECK_SVG);
+  if (type !== 'error') el.insertAdjacentHTML('beforeend', CHECK_SVG);
   const span = document.createElement('span');
   span.textContent = msg;
   el.append(span);
@@ -495,14 +498,12 @@ function buildFilters() {
   buildTabs();
   buildFilterBar();
   $('btnFav').setAttribute('aria-pressed', String(filters.fav));
-  $('favBack').hidden = !filters.fav;
   $('viewTitle').hidden = !filters.fav;
   $('viewTitle').textContent = T('favorites');
   $('btnFav').classList.toggle('on', filters.fav);
 }
 
 $('btnFav').onclick = () => setFilter({ fav: !filters.fav });
-$('favBack').onclick = () => setFilter({ fav: false });
 
 function visible() {
   const q = filters.q.trim().toLowerCase();
@@ -520,12 +521,14 @@ async function toggleWorn(it) {
   it.worn = !it.worn;
   await DB.put(it);
   render();
+  toast(T(it.worn ? 'wornAdded' : 'wornRemoved'));
 }
 
 async function toggleFav(it) {
   it.fav = !it.fav;
   await DB.put(it);
   render();
+  toast(T(it.fav ? 'favAdded' : 'favRemoved'));
 }
 
 function syncToolbar() {
@@ -535,7 +538,6 @@ function syncToolbar() {
   $('btnFav').classList.toggle('on', favOn);
   $('btnOutfit').setAttribute('aria-pressed', String(outOn));
   $('btnOutfit').classList.toggle('on', outOn);
-  $('favBack').hidden = !favOn;
   $('viewTitle').hidden = !favOn;
 }
 
@@ -711,12 +713,7 @@ function renderSaved() {
   const title = document.createElement('h2');
   title.className = 'view-title';
   title.textContent = T('outfit');
-  const back = document.createElement('button');
-  back.type = 'button';
-  back.className = 'link back';
-  back.textContent = '← ' + T('backToItems');
-  back.onclick = () => showSavedView(false);
-  box.append(title, back);
+  box.append(title);
   if (!savedOutfits.length) {
     const p = document.createElement('p');
     p.className = 'empty';

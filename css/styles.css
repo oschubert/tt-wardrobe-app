@@ -13,6 +13,7 @@
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
+.mob-only{display:none!important}
 html,body{margin:0}
 body{min-height:100vh;display:flex;flex-direction:column;font-family:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);transition:background .2s,color .2s}
 .offscreen{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden;left:0;top:0}
@@ -179,8 +180,6 @@ label input,label select{margin-top:4px}
 .saved-head h3{margin:0;font-size:16px;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .del-btn{padding:6px;border-color:transparent;background:none;flex:none}
 .del-btn svg{width:18px;height:18px;display:block}
-.back{margin:0 0 4px;padding:0;justify-self:start;width:auto;background:none;border:0;color:var(--muted)}
-.back:hover{background:none;color:var(--text)}
 body.saved-view #tabs,body.saved-view #subtabs,body.saved-view #fbar,body.saved-view #count{display:none!important}
 
 footer{border-top:1px solid var(--line);background:var(--card);padding:12px 20px;font-size:13px;color:var(--muted)}
@@ -314,6 +313,7 @@ body:has(dialog[open]){overflow:hidden}
   aside#outfit .board-row{padding:4px 0}
 
   footer{position:fixed;left:0;right:0;bottom:0;z-index:19;margin:0;height:52px;box-sizing:border-box;padding:0 16px;display:flex;align-items:center;font-size:12px}
+  .toast{bottom:116px}
   footer .inner{flex-wrap:nowrap;gap:12px;width:100%}
 
   html.pop-lock,html.pop-lock body{overflow:hidden}
