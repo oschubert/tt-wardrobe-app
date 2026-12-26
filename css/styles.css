@@ -252,7 +252,7 @@ body:has(dialog[open]){overflow:hidden}
 .toast-ok svg{width:18px;height:18px;flex:none;color:#4caf50}
 
 @media (hover:none){
-  .toolbar button:hover:not([aria-pressed="true"]):not([aria-expanded="true"]){background:var(--card)}
+  .toolbar button:hover:not(.primary):not([aria-pressed="true"]):not([aria-expanded="true"]){background:var(--card)}
 }
 
 @media (prefers-reduced-motion:reduce){
@@ -487,4 +487,15 @@ aside#outfit.pop .outfit-actions{display:grid}
 
 @media (max-width:760px){
   .card-actions{padding:8px 8px 8px}
+}
+
+/* ---------- v54: saved view header stacks, touch hover keeps primary look ---------- */
+
+.saved-bar{flex-direction:column;align-items:stretch;gap:8px}
+.saved-bar .view-title{margin:0}
+.saved-tools{justify-content:flex-start}
+
+@media (max-width:760px){
+  .saved-bar{gap:6px}
+  .saved-tools{width:100%}
 }
