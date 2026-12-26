@@ -4,8 +4,8 @@ const I18N = {
     favAdded:'Добавлено в избранное', favRemoved:'Убрано из избранного', wornAdded:'Отмечено: надевала', wornRemoved:'Отметка «надевала» снята', 
     appName:'WardrobeApp', addItem:'Добавить вещь', all:'Все', favorites:'Избранное',
     colorFilter:'Цвет', seasonsTags:'Сезон и теги', clearFilters:'Сбросить фильтры', noColorsInCat:'В этой категории пока нет цветов',
-    searchPh:'Поиск: название, тег, категория', noColorSel:'Цвет не выбран',
-    outfit:'Мои образы', outfitTitle:'Образ', clearOutfit:'Очистить образ', outfitName:'Название образа', saveOutfit:'Сохранить образ', savedEmpty:'Здесь появятся сохранённые образы.', noOutfitsFilter:'Нет образов с такими вещами', outfitSaved:'Образ сохранён в «Мои образы»', outfitDefault:n=>`Образ ${n}`, deleteOutfit:'Удалить', confirmDeleteOutfit:'Удалить образ?', yes:'Да', no:'Нет', addOutfit:'Добавить образ', newOutfit:'Новый образ', editOutfit:'Редактировать образ', editOutfitBtn:'Редактировать', saveChanges:'Сохранить изменения', outfitUpdated:'Образ обновлён', discardChanges:'Закрыть без сохранения?', addItemsShort:'добавить', pickTitle:'Добавить вещи', pickSearchPh:'Поиск по названию, категории, тегу', pickEmpty:'Ничего не найдено', pickNone:'В гардеробе пока нет вещей', pickDone:'Готово', inOutfitCount:n=>`В образе: ${n}`, pickScope:'Раздел образа', filters:'Фильтры', addToOutfitBtn:'Добавить в образ', clearAndSave:'Очистить и сохранить образ', wornMark:'Отметить: надевала', wornUnmark:'Снять отметку «надевала»', wearLabel:'Ношение', wornOnly:'Надевала', unwornOnly:'Не надевала', clearShort:'Очистить', slotShoesSocks:'Обувь и носки',
+    searchPh:'Поиск: название, тег, категория', searchOutfitsPh:'Поиск по названию образа', noColorSel:'Цвет не выбран',
+    outfit:'Мои образы', outfitTitle:'Образ', clearOutfit:'Очистить образ', outfitName:'Название образа', saveOutfit:'Сохранить образ', savedEmpty:'Здесь появятся сохранённые образы.', noOutfitsFilter:'Нет образов с такими вещами', outfitSaved:'Образ сохранён в «Мои образы»', outfitDefault:n=>`Образ ${n}`, deleteOutfit:'Удалить', confirmDeleteOutfit:'Удалить образ?', yes:'Да', no:'Нет', addOutfit:'Добавить образ', newOutfit:'Новый образ', editOutfit:'Редактировать образ', editOutfitBtn:'Редактировать', saveChanges:'Сохранить изменения', outfitUpdated:'Образ обновлён', discardChanges:'Закрыть без сохранения?', addItemsShort:'добавить', pickTitle:'Добавить вещи', pickSearchPh:'Поиск по названию, категории, тегу', pickEmpty:'Ничего не найдено', pickNone:'В гардеробе пока нет вещей', pickDone:'Готово', inOutfitCount:n=>`В образе: ${n}`, pickScope:'Раздел образа', seasons:'Сезон', selectOutfits:'Выбрать образы', selectAll:'Выбрать все', deselectAll:'Снять выбор', deleteSelected:n=>`Удалить (${n})`, confirmDeleteOutfits:n=>`Удалить образов: ${n}?`, outfitsDeleted:n=>`Удалено образов: ${n}`, filters:'Фильтры', addToOutfitBtn:'Добавить в образ', clearAndSave:'Очистить и сохранить образ', wornMark:'Отметить: надевала', wornUnmark:'Снять отметку «надевала»', wearLabel:'Ношение', wornOnly:'Надевала', unwornOnly:'Не надевала', clearShort:'Очистить', slotShoesSocks:'Обувь и носки',
     outfitHint:'Нажмите в образе «добавить» или футболку на карточке, чтобы добавить вещь в образ',
     slotOuter:'Верхняя', slotTop:'Верх', slotBottom:'Низ', slotSocks:'Носки', slotShoes:'Обувь', slotAcc:'Аксессуары', slotEmpty:'пусто',
     addedToOutfit:'Добавлено в образ', fav:'В избранное', unfav:'Убрать из избранного', removeFromOutfit:'Убрать из образа',
@@ -25,8 +25,8 @@ const I18N = {
     favAdded:'Added to favorites', favRemoved:'Removed from favorites', wornAdded:'Marked as worn', wornRemoved:'Worn mark removed', 
     appName:'WardrobeApp', addItem:'Add item', all:'All', favorites:'Favorites',
     colorFilter:'Color', seasonsTags:'Season & tags', clearFilters:'Clear filters', noColorsInCat:'No colors in this category yet',
-    searchPh:'Search: name, tag, category', noColorSel:'No color selected',
-    outfit:'My outfits', outfitTitle:'Outfit', clearOutfit:'Clear outfit', outfitName:'Outfit name', saveOutfit:'Save outfit', savedEmpty:'Saved outfits will appear here.', noOutfitsFilter:'No outfits with matching items', outfitSaved:'Outfit saved to My outfits', outfitDefault:n=>`Outfit ${n}`, deleteOutfit:'Delete', confirmDeleteOutfit:'Delete this outfit?', yes:'Yes', no:'No', addOutfit:'Add outfit', newOutfit:'New outfit', editOutfit:'Edit outfit', editOutfitBtn:'Edit', saveChanges:'Save changes', outfitUpdated:'Outfit updated', discardChanges:'Close without saving?', addItemsShort:'add', pickTitle:'Add items', pickSearchPh:'Search by name, category, tag', pickEmpty:'Nothing found', pickNone:'Add items to your wardrobe first', pickDone:'Done', inOutfitCount:n=>`In outfit: ${n}`, pickScope:'Outfit section', filters:'Filters', addToOutfitBtn:'Add to outfit', clearAndSave:'Clear and save outfit', wornMark:'Mark as worn', wornUnmark:'Unmark as worn', wearLabel:'Worn', wornOnly:'Worn', unwornOnly:'Not worn', clearShort:'Clear', slotShoesSocks:'Shoes & socks',
+    searchPh:'Search: name, tag, category', searchOutfitsPh:'Search by outfit name', noColorSel:'No color selected',
+    outfit:'My outfits', outfitTitle:'Outfit', clearOutfit:'Clear outfit', outfitName:'Outfit name', saveOutfit:'Save outfit', savedEmpty:'Saved outfits will appear here.', noOutfitsFilter:'No outfits with matching items', outfitSaved:'Outfit saved to My outfits', outfitDefault:n=>`Outfit ${n}`, deleteOutfit:'Delete', confirmDeleteOutfit:'Delete this outfit?', yes:'Yes', no:'No', addOutfit:'Add outfit', newOutfit:'New outfit', editOutfit:'Edit outfit', editOutfitBtn:'Edit', saveChanges:'Save changes', outfitUpdated:'Outfit updated', discardChanges:'Close without saving?', addItemsShort:'add', pickTitle:'Add items', pickSearchPh:'Search by name, category, tag', pickEmpty:'Nothing found', pickNone:'Add items to your wardrobe first', pickDone:'Done', inOutfitCount:n=>`In outfit: ${n}`, pickScope:'Outfit section', seasons:'Season', selectOutfits:'Select outfits', selectAll:'Select all', deselectAll:'Deselect all', deleteSelected:n=>`Delete (${n})`, confirmDeleteOutfits:n=>`Delete ${n} outfits?`, outfitsDeleted:n=>`Outfits deleted: ${n}`, filters:'Filters', addToOutfitBtn:'Add to outfit', clearAndSave:'Clear and save outfit', wornMark:'Mark as worn', wornUnmark:'Unmark as worn', wearLabel:'Worn', wornOnly:'Worn', unwornOnly:'Not worn', clearShort:'Clear', slotShoesSocks:'Shoes & socks',
     outfitHint:'Tap “add” in the outfit or the T-shirt icon on a card to add an item',
     slotOuter:'Outerwear', slotTop:'Top', slotBottom:'Bottom', slotSocks:'Socks', slotShoes:'Shoes', slotAcc:'Accessories', slotEmpty:'empty',
     addedToOutfit:'Added to outfit', fav:'Add to favorites', unfav:'Remove from favorites', removeFromOutfit:'Remove from outfit',
@@ -46,8 +46,8 @@ const I18N = {
     favAdded:'Zu Favoriten hinzugefügt', favRemoved:'Aus Favoriten entfernt', wornAdded:'Als getragen markiert', wornRemoved:'Markierung „getragen“ entfernt', 
     appName:'WardrobeApp', addItem:'Artikel hinzufügen', all:'Alle', favorites:'Favoriten',
     colorFilter:'Farbe', seasonsTags:'Saison & Tags', clearFilters:'Filter zurücksetzen', noColorsInCat:'In dieser Kategorie gibt es noch keine Farben',
-    searchPh:'Suche: Name, Tag, Kategorie', noColorSel:'Keine Farbe gewählt',
-    outfit:'Meine Outfits', outfitTitle:'Outfit', clearOutfit:'Outfit leeren', outfitName:'Name des Outfits', saveOutfit:'Outfit speichern', savedEmpty:'Gespeicherte Outfits erscheinen hier.', noOutfitsFilter:'Keine Outfits mit passenden Teilen', outfitSaved:'Outfit unter „Meine Outfits“ gespeichert', outfitDefault:n=>`Outfit ${n}`, deleteOutfit:'Löschen', confirmDeleteOutfit:'Dieses Outfit löschen?', yes:'Ja', no:'Nein', addOutfit:'Outfit hinzufügen', newOutfit:'Neues Outfit', editOutfit:'Outfit bearbeiten', editOutfitBtn:'Bearbeiten', saveChanges:'Änderungen speichern', outfitUpdated:'Outfit aktualisiert', discardChanges:'Ohne Speichern schließen?', addItemsShort:'hinzufügen', pickTitle:'Teile hinzufügen', pickSearchPh:'Suche nach Name, Kategorie, Tag', pickEmpty:'Nichts gefunden', pickNone:'Zuerst Teile zum Schrank hinzufügen', pickDone:'Fertig', inOutfitCount:n=>`Im Outfit: ${n}`, pickScope:'Outfit-Bereich', filters:'Filter', addToOutfitBtn:'Zum Outfit hinzufügen', clearAndSave:'Leeren und Outfit speichern', wornMark:'Als getragen markieren', wornUnmark:'Markierung „getragen“ entfernen', wearLabel:'Getragen', wornOnly:'Getragen', unwornOnly:'Nicht getragen', clearShort:'Leeren', slotShoesSocks:'Schuhe & Socken',
+    searchPh:'Suche: Name, Tag, Kategorie', searchOutfitsPh:'Suche nach Outfit-Namen', noColorSel:'Keine Farbe gewählt',
+    outfit:'Meine Outfits', outfitTitle:'Outfit', clearOutfit:'Outfit leeren', outfitName:'Name des Outfits', saveOutfit:'Outfit speichern', savedEmpty:'Gespeicherte Outfits erscheinen hier.', noOutfitsFilter:'Keine Outfits mit passenden Teilen', outfitSaved:'Outfit unter „Meine Outfits“ gespeichert', outfitDefault:n=>`Outfit ${n}`, deleteOutfit:'Löschen', confirmDeleteOutfit:'Dieses Outfit löschen?', yes:'Ja', no:'Nein', addOutfit:'Outfit hinzufügen', newOutfit:'Neues Outfit', editOutfit:'Outfit bearbeiten', editOutfitBtn:'Bearbeiten', saveChanges:'Änderungen speichern', outfitUpdated:'Outfit aktualisiert', discardChanges:'Ohne Speichern schließen?', addItemsShort:'hinzufügen', pickTitle:'Teile hinzufügen', pickSearchPh:'Suche nach Name, Kategorie, Tag', pickEmpty:'Nichts gefunden', pickNone:'Zuerst Teile zum Schrank hinzufügen', pickDone:'Fertig', inOutfitCount:n=>`Im Outfit: ${n}`, pickScope:'Outfit-Bereich', seasons:'Saison', selectOutfits:'Outfits auswählen', selectAll:'Alle auswählen', deselectAll:'Auswahl aufheben', deleteSelected:n=>`Löschen (${n})`, confirmDeleteOutfits:n=>`${n} Outfits löschen?`, outfitsDeleted:n=>`Outfits gelöscht: ${n}`, filters:'Filter', addToOutfitBtn:'Zum Outfit hinzufügen', clearAndSave:'Leeren und Outfit speichern', wornMark:'Als getragen markieren', wornUnmark:'Markierung „getragen“ entfernen', wearLabel:'Getragen', wornOnly:'Getragen', unwornOnly:'Nicht getragen', clearShort:'Leeren', slotShoesSocks:'Schuhe & Socken',
     outfitHint:'Tippen Sie im Outfit auf “hinzufügen” oder auf das T-Shirt-Symbol einer Karte',
     slotOuter:'Oberbekleidung', slotTop:'Oberteil', slotBottom:'Unterteil', slotSocks:'Socken', slotShoes:'Schuhe', slotAcc:'Accessoires', slotEmpty:'leer',
     addedToOutfit:'Dem Outfit hinzugefügt', fav:'Zu Favoriten', unfav:'Aus Favoriten entfernen', removeFromOutfit:'Aus dem Outfit entfernen',
@@ -217,6 +217,10 @@ let editingId = null;   // id of the saved outfit being edited (null = new)
 let editorPop = false;  // editor shown as a modal popup over the saved list
 let pickGroup = 'all';  // active section filter in the item picker
 let pickQ = '';
+let outfitWorn = false;      // worn flag of the outfit being edited
+let outfitSeasons = [];      // season tags of the outfit being edited
+let outfitSelect = false;    // multi-select mode in "My outfits"
+const selOutfits = new Set();
 const OUTFIT_KEY = 'wardrobe-outfits';
 let savedOutfits = (() => { try { return JSON.parse(localStorage.getItem(OUTFIT_KEY)) || []; } catch { return []; } })();
 function saveOutfits() {
@@ -499,7 +503,8 @@ function buildFilterBar() {
   const tagsBox = $('fTags');
   tagsBox.innerHTML = '';
   const tagSet = new Set(SEASONS.map(s => s.id));
-  for (const it of scope) for (const t of it.tags) tagSet.add(t);
+  if (showSaved) for (const o of savedOutfits) for (const t of (o.tags || [])) tagSet.add(t);
+  else for (const it of scope) for (const t of it.tags) tagSet.add(t);
   for (const t of tagSet) {
     const active = filters.tags.includes(t);
     const label = SEASONS.some(s => s.id === t) ? seasonLabel(t) : t;
@@ -558,11 +563,16 @@ function isFiltered() {
 }
 
 function outfitMatches(o) {
-  if (!isFiltered()) return true;
-  return SLOTS.some(s => (o.slots[s] || []).some(id => {
+  const q = filters.q.trim().toLowerCase();
+  const nameOk = !q || (o.name || '').toLowerCase().includes(q);
+  const itemOk = !!q && !nameOk && SLOTS.some(s => (o.slots[s] || []).some(id => {
     const it = itemById(id);
     return it && passes(it, { cat: false, fav: false });
   }));
+  const colorOk = !filters.colors.length || SLOTS.some(s => (o.slots[s] || []).some(id => filters.colors.includes(itemById(id)?.color)));
+  const tagOk = !filters.tags.length || filters.tags.some(t => (o.tags || []).includes(t));
+  const wornOk = filters.worn === 'all' || (filters.worn === 'worn') === !!o.worn;
+  return (nameOk || itemOk) && colorOk && tagOk && wornOk;
 }
 
 function visible() {
@@ -596,6 +606,7 @@ function syncToolbar() {
 
 function render() {
   syncToolbar();
+  $('search').placeholder = T(showSaved ? 'searchOutfitsPh' : 'searchPh');
   document.body.classList.toggle('saved-view', showSaved);
   document.body.classList.toggle('fav-view', !showSaved && filters.fav);
   $('grid').hidden = showSaved;
@@ -709,6 +720,7 @@ function syncOutfitPanel() {
 }
 function showSavedView(on) {
   showSaved = on;
+  if (!on) { outfitSelect = false; selOutfits.clear(); }
   if (on) filters.fav = false;
   outfitOn = !on;
   syncOutfitPanel();
@@ -735,6 +747,50 @@ function ask(msg) {
   });
 }
 
+function toggleSelOutfit(id) {
+  if (selOutfits.has(id)) selOutfits.delete(id); else selOutfits.add(id);
+  renderSaved();
+}
+
+function renderSelBar(shown) {
+  const list = shown || savedOutfits.filter(outfitMatches);
+  $('outfitSelBar').hidden = !outfitSelect;
+  $('btnNewOutfit').hidden = outfitSelect;
+  $('btnSelectOutfits').setAttribute('aria-pressed', String(outfitSelect));
+  const all = list.length > 0 && list.every(o => selOutfits.has(o.id));
+  const allBtn = $('btnSelAll');
+  allBtn.dataset.i18n = all ? 'deselectAll' : 'selectAll';
+  allBtn.textContent = T(all ? 'deselectAll' : 'selectAll');
+  allBtn.disabled = !list.length;
+  const del = $('btnSelDelete');
+  del.disabled = selOutfits.size === 0;
+  del.textContent = T('deleteSelected')(selOutfits.size);
+  del.setAttribute('aria-label', T('deleteSelected')(selOutfits.size));
+}
+
+function outfitMetaNode(o) {
+  const meta = document.createElement('div');
+  meta.className = 'saved-meta';
+  if (o.worn) {
+    const w = document.createElement('span');
+    w.className = 'tag worn-tag';
+    w.title = T('wornOnly');
+    w.setAttribute('aria-label', T('wornOnly'));
+    w.append(iconNode(CHECK_SVG));
+    meta.append(w);
+  }
+  for (const t of (o.tags || [])) {
+    if (!SEASON_SVG[t]) continue;
+    const sp = document.createElement('span');
+    sp.className = 'tag';
+    sp.title = seasonLabel(t);
+    sp.setAttribute('aria-label', seasonLabel(t));
+    sp.append(iconNode(SEASON_SVG[t]));
+    meta.append(sp);
+  }
+  return meta;
+}
+
 function renderSaved() {
   const box = $('savedList');
   box.innerHTML = '';
@@ -744,42 +800,64 @@ function renderSaved() {
     p.className = 'empty';
     p.textContent = savedOutfits.length ? T('noOutfitsFilter') : T('savedEmpty');
     box.append(p);
+    renderSelBar(shown);
     return;
   }
   for (const o of shown) {
+    const picked = selOutfits.has(o.id);
     const card = document.createElement('article');
-    card.className = 'saved-card';
+    card.className = 'saved-card' + (outfitSelect ? ' selectable' : '') + (outfitSelect && picked ? ' selected' : '');
     const head = document.createElement('div');
     head.className = 'saved-head';
+    if (outfitSelect) {
+      const chk = document.createElement('span');
+      chk.className = 'sel-check';
+      chk.setAttribute('aria-hidden', 'true');
+      chk.innerHTML = CHECK_SVG;
+      head.append(chk);
+      card.setAttribute('role', 'checkbox');
+      card.setAttribute('aria-checked', String(picked));
+      card.tabIndex = 0;
+      card.onclick = () => toggleSelOutfit(o.id);
+      card.onkeydown = e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleSelOutfit(o.id); }
+      };
+    }
     const h = document.createElement('h3');
     h.textContent = o.name;
-    const acts = document.createElement('div');
-    acts.className = 'saved-actions';
-    const edit = document.createElement('button');
-    edit.type = 'button';
-    edit.className = 'saved-edit';
-    edit.title = T('editOutfitBtn');
-    edit.setAttribute('aria-label', `${o.name}. ${T('editOutfitBtn')}`);
-    edit.innerHTML = PENCIL_SVG;
-    edit.onclick = () => startEditOutfit(o);
-    const del = document.createElement('button');
-    del.type = 'button';
-    del.className = 'danger del-btn';
-    del.title = T('deleteOutfit');
-    del.setAttribute('aria-label', T('deleteOutfit'));
-    del.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>';
-    del.onclick = async () => {
-      if (!(await ask(T('confirmDeleteOutfit')))) return;
-      savedOutfits = savedOutfits.filter(x => x !== o);
-      saveOutfits();
-      if (editingId === o.id) { editingId = null; for (const s of SLOTS) outfit[s] = []; }
-      closeEditorPop(true);
-      render();
-      toast(T('outfitDeleted'), 'ok');
-    };
-    acts.append(edit, del);
-    head.append(h, acts);
+    head.append(h);
+    if (!outfitSelect) {
+      const acts = document.createElement('div');
+      acts.className = 'saved-actions';
+      const edit = document.createElement('button');
+      edit.type = 'button';
+      edit.className = 'saved-edit';
+      edit.title = T('editOutfitBtn');
+      edit.setAttribute('aria-label', `${o.name}. ${T('editOutfitBtn')}`);
+      edit.innerHTML = PENCIL_SVG;
+      edit.onclick = () => startEditOutfit(o);
+      const del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'danger del-btn';
+      del.title = T('deleteOutfit');
+      del.setAttribute('aria-label', T('deleteOutfit'));
+      del.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>';
+      del.onclick = async () => {
+        if (!(await ask(T('confirmDeleteOutfit')))) return;
+        savedOutfits = savedOutfits.filter(x => x !== o);
+        saveOutfits();
+        if (editingId === o.id) { editingId = null; for (const sc of SLOTS) outfit[sc] = []; }
+        closeEditorPop(true);
+        buildFilters();
+        render();
+        toast(T('outfitDeleted'), 'ok');
+      };
+      acts.append(edit, del);
+      head.append(acts);
+    }
     card.append(head);
+    const meta = outfitMetaNode(o);
+    if (meta.childElementCount) card.append(meta);
     const row = document.createElement('div');
     row.className = 'thumbs';
     for (const s of SLOTS) for (const id of (o.slots[s] || [])) {
@@ -796,6 +874,7 @@ function renderSaved() {
     if (row.childElementCount) card.append(row);
     box.append(card);
   }
+  renderSelBar(shown);
 }
 
 function toggleOutfitItem(it, quiet) {
@@ -818,6 +897,25 @@ const BOARD_GROUPS = [
   { id: 'outer', label: 'slotOuter', slots: ['outer'] },
   { id: 'acc', label: 'slotAcc', slots: ['acc'] },
 ];
+
+function renderOutfitMeta() {
+  const wornBox = $('outfitWorn');
+  wornBox.innerHTML = '';
+  const w = tab(T('wornOnly'), outfitWorn, () => { outfitWorn = !outfitWorn; renderOutfitMeta(); }, 'chip');
+  w.prepend(iconNode(CHECK_SVG));
+  wornBox.append(w);
+  const box = $('outfitSeasons');
+  box.innerHTML = '';
+  for (const s of SEASONS) {
+    const on = outfitSeasons.includes(s.id);
+    const b = tab(seasonLabel(s.id), on, () => {
+      outfitSeasons = on ? outfitSeasons.filter(x => x !== s.id) : [...outfitSeasons, s.id];
+      renderOutfitMeta();
+    }, 'chip');
+    b.prepend(iconNode(SEASON_SVG[s.id]));
+    box.append(b);
+  }
+}
 
 function renderOutfit() {
   for (const s of SLOTS) outfit[s] = outfit[s].filter(id => itemById(id));
@@ -873,6 +971,7 @@ function renderOutfit() {
   $('btnSaveOutfit').disabled = !any;
   $('btnClearOutfit').disabled = !any;
   $('outfitCount').textContent = '· ' + SLOTS.reduce((n, s) => n + outfit[s].length, 0);
+  renderOutfitMeta();
   syncEditorChrome();
 }
 
@@ -962,6 +1061,8 @@ function editorChanged() {
   const o = editingId ? savedOutfits.find(x => x.id === editingId) : null;
   if (!o) return true;
   if (($('outfitName').value.trim() || '') !== (o.name || '')) return true;
+  if (!!o.worn !== outfitWorn) return true;
+  if ([...(o.tags || [])].sort().join('|') !== [...outfitSeasons].sort().join('|')) return true;
   return SLOTS.some(s => [...outfit[s]].sort().join('|') !== [...(o.slots[s] || [])].sort().join('|'));
 }
 
@@ -977,7 +1078,7 @@ function openEditorPop() {
 
 function closeEditorPop(force) {
   if (!editorPop) return Promise.resolve(true);
-  const dirty = editingId ? editorChanged() : SLOTS.some(s => outfit[s].length);
+  const dirty = editingId ? editorChanged() : (SLOTS.some(s => outfit[s].length) || outfitWorn || outfitSeasons.length > 0);
   const go = () => {
     editorPop = false;
     $('outfit').classList.remove('pop', 'open');
@@ -985,9 +1086,12 @@ function closeEditorPop(force) {
     document.documentElement.classList.remove('pop-lock');
     $('scrim').hidden = true;
     editingId = null;
+    outfitWorn = false;
+    outfitSeasons = [];
     for (const s of SLOTS) outfit[s] = [];
     $('outfitName').value = '';
     syncOutfitPanel();
+    buildFilters();
     renderOutfit();
     render();
     return true;
@@ -998,6 +1102,8 @@ function closeEditorPop(force) {
 
 function startEditOutfit(o) {
   editingId = o ? o.id : null;
+  outfitWorn = o ? !!o.worn : false;
+  outfitSeasons = o ? [...(o.tags || [])] : [];
   for (const s of SLOTS) outfit[s] = o ? [...(o.slots[s] || [])] : [];
   $('outfitName').value = o ? o.name : '';
   renderOutfit();
@@ -1009,14 +1115,19 @@ function saveEditor() {
   const o = editingId ? savedOutfits.find(x => x.id === editingId) : null;
   const slots = Object.fromEntries(SLOTS.map(s => [s, [...outfit[s]]]));
   const name = $('outfitName').value.trim() || o?.name || T('outfitDefault')(savedOutfits.length + 1);
-  if (o) { o.name = name; o.slots = slots; }
-  else savedOutfits.push({ id: `o${Date.now()}${savedOutfits.length}`, name, slots });
+  const data = { name, slots, worn: outfitWorn, tags: [...outfitSeasons], updatedAt: Date.now() };
+  if (o) Object.assign(o, data);
+  else savedOutfits.push({ id: `o${Date.now()}${savedOutfits.length}`, ...data });
   saveOutfits();
   toast(T(o ? 'outfitUpdated' : 'outfitSaved'), 'ok');
   if (editorPop) { closeEditorPop(true); return; }
   editingId = null;
+  outfitWorn = false;
+  outfitSeasons = [];
   for (const s of SLOTS) outfit[s] = [];
   $('outfitName').value = '';
+  closeOutfitPop();
+  buildFilters();
   renderOutfit();
   render();
 }
@@ -1575,6 +1686,30 @@ $('btnFilters').onclick = () => {
 };
 $('outfitClose').onclick = () => { if (editorPop) closeEditorPop(); else closeOutfitPop(); };
 $('btnNewOutfit').onclick = () => startEditOutfit(null);
+$('btnSelectOutfits').onclick = () => {
+  outfitSelect = !outfitSelect;
+  selOutfits.clear();
+  renderSaved();
+};
+$('btnSelAll').onclick = () => {
+  const list = savedOutfits.filter(outfitMatches);
+  const all = list.length > 0 && list.every(o => selOutfits.has(o.id));
+  selOutfits.clear();
+  if (!all) for (const o of list) selOutfits.add(o.id);
+  renderSaved();
+};
+$('btnSelDelete').onclick = async () => {
+  const n = selOutfits.size;
+  if (!n) return;
+  if (!(await ask(T('confirmDeleteOutfits')(n)))) return;
+  savedOutfits = savedOutfits.filter(o => !selOutfits.has(o.id));
+  selOutfits.clear();
+  outfitSelect = false;
+  saveOutfits();
+  buildFilters();
+  render();
+  toast(T('outfitsDeleted')(n), 'ok');
+};
 $('scrim').onclick = () => closeEditorPop();
 $('pickDone').onclick = () => $('pickDlg').close();
 $('pickCloseX').onclick = () => $('pickDlg').close();
