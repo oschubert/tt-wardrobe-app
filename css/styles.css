@@ -435,3 +435,31 @@ aside#outfit.pop .outfit-actions{display:grid}
   .selbar #btnSelDelete{flex:0 0 auto;justify-content:center}
   .sel-all{flex:0 1 auto}
 }
+
+/* ---------- v51: round icon buttons, select button size, card spacing ---------- */
+
+.saved-tools > button{height:var(--tb-h);min-height:var(--tb-h);box-sizing:border-box}
+#btnSelectOutfits{width:var(--tb-h);padding:0;justify-content:center;flex:none}
+#btnSelectOutfits svg{width:20px;height:20px}
+
+.saved-meta{margin:4px 0 10px}
+
+.card-actions{gap:8px;padding:10px 10px 0}
+.card-actions .fav,.card-actions .look,.card-actions .worn{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--muted)}
+.card-actions .fav svg,.card-actions .look svg,.card-actions .worn svg{width:18px;height:18px}
+.card-actions .fav[aria-pressed="true"]{color:#e96a9a}
+.card-actions .look[aria-pressed="true"]{color:#3b7dd8}
+.card-actions .worn[aria-pressed="true"]{color:#2fb36b}
+
+.saved-actions{gap:6px}
+.saved-worn,.saved-edit,.saved-actions .del-btn{width:32px;height:32px;padding:0;justify-content:center;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--muted);flex:none}
+.saved-worn svg,.saved-edit svg,.saved-actions .del-btn svg{width:18px;height:18px}
+.saved-actions .del-btn{color:var(--danger)}
+.saved-worn[aria-pressed="true"]{color:#2fb36b}
+.saved-worn[aria-pressed="true"] svg{stroke-width:2.6}
+
+@media (max-width:760px){
+  .card-actions{padding:8px 8px 0;gap:6px}
+  .card-actions .fav,.card-actions .look,.card-actions .worn{width:34px;height:34px}
+  .saved-worn,.saved-edit,.saved-actions .del-btn{width:34px;height:34px}
+}
