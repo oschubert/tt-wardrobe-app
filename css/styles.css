@@ -110,9 +110,9 @@ label input,label select{margin-top:4px}
 .info{padding:10px;display:grid;gap:2px}
 .info strong{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .info > .small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tags{display:flex;gap:4px;flex-wrap:wrap;align-items:center;margin-top:4px;min-height:22px}
-.tags .cdot{margin:0 2px 0 0;width:22px;height:22px;flex:none}
-.tags .tag{height:22px;box-sizing:border-box}
+.tags{display:flex;gap:4px;flex-wrap:wrap;align-items:center;margin-top:4px;min-height:24px}
+.tags .cdot{margin:0 2px 0 0;width:24px;height:24px;flex:none}
+.tags .tag{height:24px;box-sizing:border-box}
 .tb-count{font-size:12px;opacity:.7;font-variant-numeric:tabular-nums}
 .tagbadges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
 .tag-badge{display:inline-flex;align-items:center;gap:2px;height:26px;padding:0 4px 0 10px;border:1px solid var(--line);border-radius:999px;font-size:13px;white-space:nowrap}

@@ -272,10 +272,50 @@ async function shrinkBlob(blob) {
   }
 }
 
+async function trimBlob(blob) {
+  try {
+    const small = await shrinkBlob(blob);
+    const bmp = await createImageBitmap(small);
+    const W = bmp.width, H = bmp.height;
+    const src = document.createElement('canvas');
+    src.width = W; src.height = H;
+    const sctx = src.getContext('2d', { willReadFrequently: true });
+    sctx.drawImage(bmp, 0, 0);
+    bmp.close?.();
+    const d = sctx.getImageData(0, 0, W, H).data;
+    let minX = W, minY = H, maxX = -1, maxY = -1;
+    for (let y = 0; y < H; y++) {
+      for (let x = 0; x < W; x++) {
+        if (d[(y * W + x) * 4 + 3] > 10) {
+          if (x < minX) minX = x;
+          if (x > maxX) maxX = x;
+          if (y < minY) minY = y;
+          if (y > maxY) maxY = y;
+        }
+      }
+    }
+    if (maxX < 0) return small;
+    const pad = Math.round(Math.max(maxX - minX, maxY - minY) * 0.03);
+    const x0 = Math.max(0, minX - pad), y0 = Math.max(0, minY - pad);
+    const x1 = Math.min(W - 1, maxX + pad), y1 = Math.min(H - 1, maxY + pad);
+    const w = x1 - x0 + 1, h = y1 - y0 + 1;
+    if (w >= W * 0.98 && h >= H * 0.98) return small;
+    const c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    c.getContext('2d').drawImage(src, x0, y0, w, h, 0, 0, w, h);
+    let out = await new Promise(r => c.toBlob(r, 'image/webp', 0.85));
+    if (!out || out.type !== 'image/webp') out = await new Promise(r => c.toBlob(r, 'image/png'));
+    return out || small;
+  } catch (e) {
+    console.warn('Не удалось обрезать фон, сохраняю как есть', e);
+    return shrinkBlob(blob);
+  }
+}
+
 async function removeBg(file) {
   try {
     bgFn ??= (await import(BG_LIB)).removeBackground;
-    return await shrinkBlob(await bgFn(file));
+    return await trimBlob(await bgFn(file));
   } catch (e) {
     console.warn('Удаление фона недоступно, сохраняю фото как есть', e);
     return shrinkBlob(file);
