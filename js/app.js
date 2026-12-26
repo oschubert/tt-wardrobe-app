@@ -565,14 +565,10 @@ function isFiltered() {
 function outfitMatches(o) {
   const q = filters.q.trim().toLowerCase();
   const nameOk = !q || (o.name || '').toLowerCase().includes(q);
-  const itemOk = !!q && !nameOk && SLOTS.some(s => (o.slots[s] || []).some(id => {
-    const it = itemById(id);
-    return it && passes(it, { cat: false, fav: false });
-  }));
   const colorOk = !filters.colors.length || SLOTS.some(s => (o.slots[s] || []).some(id => filters.colors.includes(itemById(id)?.color)));
   const tagOk = !filters.tags.length || filters.tags.some(t => (o.tags || []).includes(t));
   const wornOk = filters.worn === 'all' || (filters.worn === 'worn') === !!o.worn;
-  return (nameOk || itemOk) && colorOk && tagOk && wornOk;
+  return nameOk && colorOk && tagOk && wornOk;
 }
 
 function visible() {
