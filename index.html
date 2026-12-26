@@ -6,7 +6,7 @@
 <title>WardrobeApp</title>
 <script src="https://accounts.google.com/gsi/client" async></script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23111111' d='M8 3 L3 6 L5 10 L7 9 V20 H17 V9 L19 10 L21 6 L16 3 C15.5 4.5 14 5.5 12 5.5 C10 5.5 8.5 4.5 8 3 Z'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/styles.css?v=47">
+<link rel="stylesheet" href="css/styles.css?v=48">
 <meta name="theme-color" content="#0e0e0e">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="WardrobeApp">
@@ -91,13 +91,22 @@
 
   <div id="layout" class="layout">
     <div>
-      <div id="saved" class="saved" hidden></div>
+      <div id="saved" class="saved" hidden>
+        <div class="saved-bar">
+          <h2 class="view-title" data-i18n="outfit">Мои образы</h2>
+          <button id="btnNewOutfit" class="primary" type="button">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5V19M5 12H19"/></svg>
+            <span data-i18n="addOutfit">Добавить образ</span>
+          </button>
+        </div>
+        <div id="savedList" class="saved-list"></div>
+      </div>
       <div id="grid" class="grid"></div>
       <div id="empty" class="empty" hidden><p data-i18n="empty">Пока пусто. Нажмите «Добавить вещь».</p></div>
     </div>
     <aside id="outfit" class="outfit" hidden aria-label="Образ">
       <button id="outfitClose" class="dlg-x mob-only" type="button" aria-label="Закрыть" title="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-<button id="outfitToggle" class="outfit-head" type="button" aria-expanded="false"><span data-i18n="outfitTitle">Образ</span> <span id="outfitCount" class="ocount"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+<div class="outfit-head-wrap"><button id="outfitToggle" class="outfit-head" type="button" aria-expanded="false"><span id="outfitTitle">Образ</span> <span id="outfitCount" class="ocount"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
       <p id="outfitHint" class="hint" data-i18n="outfitHint">Нажмите значок футболки на карточке, чтобы добавить вещь в образ</p>
       <div class="field outfit-name"><span class="flabel" data-i18n="outfitName">Название образа</span><input id="outfitName" type="text" aria-label="Название образа"></div>
       <div id="slots" class="slots"></div>
@@ -118,6 +127,8 @@
     </nav>
   </div>
 </footer>
+
+<div id="scrim" class="scrim" hidden></div>
 
 <dialog id="dlg">
   <form id="form">
@@ -153,6 +164,22 @@
   </form>
 </dialog>
 
+<dialog id="pickDlg" class="pick">
+  <button id="pickCloseX" class="dlg-x" type="button" data-i18n-aria="close" aria-label="Закрыть" data-i18n-title="close" title="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <h2 id="pickTitle" data-i18n="pickTitle">Добавить вещи</h2>
+  <div class="pick-tools">
+    <div class="search"><input id="pickSearch" type="search" data-i18n-ph="pickSearchPh" placeholder="Поиск по названию, категории, тегу" data-i18n-aria="searchAria" aria-label="Поиск"></div>
+    <div id="pickGroups" class="chips" role="group" data-i18n-aria="pickScope" aria-label="Раздел образа"></div>
+  </div>
+  <div id="pickGrid" class="pick-grid"></div>
+  <p id="pickEmpty" class="pick-empty" hidden></p>
+  <div class="dlg-actions">
+    <span id="pickCount" class="small muted"></span>
+    <span class="spacer"></span>
+    <button id="pickDone" class="primary" type="button" data-i18n="pickDone">Готово</button>
+  </div>
+</dialog>
+
 <dialog id="confirmDlg" class="confirm">
   <p id="confirmText" class="confirm-text"></p>
   <div class="dlg-actions">
@@ -183,6 +210,6 @@
     }
   }
   </script>
-  <script type="module" src="js/app.js?v=47"></script>
+  <script type="module" src="js/app.js?v=48"></script>
 </body>
 </html>
