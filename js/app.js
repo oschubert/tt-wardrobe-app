@@ -1,5 +1,6 @@
 const I18N = {
   ru: {
+    removedFromOutfit:'Убрано из образа', outfitDeleted:'Образ удалён', removeTag:'Удалить тег', 
     favAdded:'Добавлено в избранное', favRemoved:'Убрано из избранного', wornAdded:'Отмечено: надевала', wornRemoved:'Отметка «надевала» снята', 
     appName:'WardrobeApp', addItem:'Добавить вещь', all:'Все', favorites:'Избранное',
     colorFilter:'Цвет', seasonsTags:'Сезон и теги', clearFilters:'Сбросить фильтры', noColorsInCat:'В этой категории пока нет цветов',
@@ -11,7 +12,7 @@ const I18N = {
     shown:(n,t)=>`Показано: ${n} из ${t}`,
     empty:'Пока пусто. Нажмите «Добавить вещь».', noFav:'В избранном пока ничего нет.', noMatch:'Ничего не найдено. Сбросьте фильтры.',
     editTitle:'Редактирование', newTitle:'Новая вещь', name:'Название', category:'Категория',
-    catNone:'Ничего не найдено', catOpen:'Открыть список', catSearchPh:'Начните писать, например «блуз»', chooseCat:'— выберите —', colorLabel:'Цвет', noColor:'— не указан —', tags:'Теги', tagsPh:'лето, работа',
+    catNone:'Ничего не найдено', catOpen:'Открыть список', catSearchPh:'Начните писать, например «блуз»', chooseCat:'— выберите —', colorLabel:'Цвет', noColor:'— не указан —', tags:'Теги', tagsPh:'Тег и Enter, например работа',
     delete:'Удалить', cancel:'Отмена', save:'Сохранить', original:'Оригинал', cutout:'Без фона', replacePhoto:'Заменить фото', driveIn:'Войти в Google', driveOut:'Выйти из Google', driveSyncing:'Синхронизирую с Google Drive…', driveSynced:'Вещи синхронизированы с Google Drive', driveNoId:'Не задан ID клиента Google', driveNoLib:'Не загрузилась библиотека входа Google', driveNeedSignIn:'Войдите в Google заново', welcomeTitle:'Сохраните свои вещи', welcomeText:'Вещи пока хранятся только на этом телефоне. Войдите в Google, чтобы они сохранялись в вашем Диске и не пропали.', welcomeIn:'Войти в Google', welcomeLater:'Позже',
     processing:'Подготовка фото…', suggested:(n,p)=>`Предложено: ${n} (${p}%). Можно поменять.`,
     manual:'Категорию выберите вручную.', saved:'Сохранено', deleted:'Вещь удалена',
@@ -20,6 +21,7 @@ const I18N = {
     privacy:'Datenschutz', imprint:'Impressum', driveInDone:'Вы вошли в Google', driveOutDone:'Вы вышли из Google', photoNone:'Фото не выбрано', photoGot:'Фото получено, обрабатываю', addError:'Ошибка при добавлении: ', searchAria:'Поиск', categories:'Категории', subcategories:'Подкатегории', close:'Закрыть', tagsAria:'Теги', langLabel:'Язык',
   },
   en: {
+    removedFromOutfit:'Removed from outfit', outfitDeleted:'Outfit deleted', removeTag:'Remove tag', 
     favAdded:'Added to favorites', favRemoved:'Removed from favorites', wornAdded:'Marked as worn', wornRemoved:'Worn mark removed', 
     appName:'WardrobeApp', addItem:'Add item', all:'All', favorites:'Favorites',
     colorFilter:'Color', seasonsTags:'Season & tags', clearFilters:'Clear filters', noColorsInCat:'No colors in this category yet',
@@ -31,7 +33,7 @@ const I18N = {
     shown:(n,t)=>`Showing: ${n} of ${t}`,
     empty:'Nothing here yet. Tap “Add item”.', noFav:'No favorites yet.', noMatch:'Nothing found. Clear the filters.',
     editTitle:'Edit item', newTitle:'New item', name:'Name', category:'Category',
-    catNone:'Nothing found', catOpen:'Open list', catSearchPh:'Start typing, e.g. "blouse"', chooseCat:'— choose —', colorLabel:'Color', noColor:'— not set —', tags:'Tags', tagsPh:'summer, work',
+    catNone:'Nothing found', catOpen:'Open list', catSearchPh:'Start typing, e.g. "blouse"', chooseCat:'— choose —', colorLabel:'Color', noColor:'— not set —', tags:'Tags', tagsPh:'Type a tag and press Enter',
     delete:'Delete', cancel:'Cancel', save:'Save', original:'Original', cutout:'Background removed', replacePhoto:'Replace photo', driveIn:'Sign in with Google', driveOut:'Sign out of Google', driveSyncing:'Syncing with Google Drive…', driveSynced:'Items synced with Google Drive', driveNoId:'Google client ID is missing', driveNoLib:'Google sign-in library did not load', driveNeedSignIn:'Please sign in to Google again', welcomeTitle:'Save your items', welcomeText:'Items are only stored on this phone for now. Sign in with Google so they are saved to your Drive and not lost.', welcomeIn:'Sign in with Google', welcomeLater:'Later',
     processing:'Preparing photo…', suggested:(n,p)=>`Suggested: ${n} (${p}%). You can change it.`,
     manual:'Please choose a category.', saved:'Saved', deleted:'Item deleted',
@@ -40,6 +42,7 @@ const I18N = {
     privacy:'Privacy policy', imprint:'Legal notice', driveInDone:'You are signed in to Google', driveOutDone:'You signed out of Google', photoNone:'No photo selected', photoGot:'Photo received, processing', addError:'Error while adding: ', searchAria:'Search', categories:'Categories', subcategories:'Subcategories', close:'Close', tagsAria:'Tags', langLabel:'Language',
   },
   de: {
+    removedFromOutfit:'Aus dem Outfit entfernt', outfitDeleted:'Outfit gelöscht', removeTag:'Tag entfernen', 
     favAdded:'Zu Favoriten hinzugefügt', favRemoved:'Aus Favoriten entfernt', wornAdded:'Als getragen markiert', wornRemoved:'Markierung „getragen“ entfernt', 
     appName:'WardrobeApp', addItem:'Artikel hinzufügen', all:'Alle', favorites:'Favoriten',
     colorFilter:'Farbe', seasonsTags:'Saison & Tags', clearFilters:'Filter zurücksetzen', noColorsInCat:'In dieser Kategorie gibt es noch keine Farben',
@@ -51,7 +54,7 @@ const I18N = {
     shown:(n,t)=>`Angezeigt: ${n} von ${t}`,
     empty:'Noch leer. Tippen Sie auf „Artikel hinzufügen“.', noFav:'Noch keine Favoriten.', noMatch:'Nichts gefunden. Setzen Sie die Filter zurück.',
     editTitle:'Artikel bearbeiten', newTitle:'Neuer Artikel', name:'Name', category:'Kategorie',
-    catNone:'Nichts gefunden', catOpen:'Liste öffnen', catSearchPh:'Tippen Sie, z. B. „Bluse“', chooseCat:'— auswählen —', colorLabel:'Farbe', noColor:'— nicht angegeben —', tags:'Tags', tagsPh:'Sommer, Arbeit',
+    catNone:'Nichts gefunden', catOpen:'Liste öffnen', catSearchPh:'Tippen Sie, z. B. „Bluse“', chooseCat:'— auswählen —', colorLabel:'Farbe', noColor:'— nicht angegeben —', tags:'Tags', tagsPh:'Tag eingeben und Enter drücken',
     delete:'Löschen', cancel:'Abbrechen', save:'Speichern', original:'Original', cutout:'Ohne Hintergrund', replacePhoto:'Foto ersetzen', driveIn:'Mit Google anmelden', driveOut:'Von Google abmelden', driveSyncing:'Synchronisiere mit Google Drive…', driveSynced:'Artikel mit Google Drive synchronisiert', driveNoId:'Google-Client-ID fehlt', driveNoLib:'Google-Anmeldebibliothek wurde nicht geladen', driveNeedSignIn:'Bitte erneut bei Google anmelden', welcomeTitle:'Artikel sichern', welcomeText:'Artikel werden vorerst nur auf diesem Telefon gespeichert. Melden Sie sich mit Google an, damit sie in Ihrem Drive gesichert werden und nicht verloren gehen.', welcomeIn:'Mit Google anmelden', welcomeLater:'Später',
     processing:'Foto wird vorbereitet…', suggested:(n,p)=>`Vorschlag: ${n} (${p}%). Sie können es ändern.`,
     manual:'Bitte wählen Sie eine Kategorie.', saved:'Gespeichert', deleted:'Artikel gelöscht',
@@ -334,7 +337,7 @@ async function suggestCategory(blob) {
 }
 
 const $ = id => document.getElementById(id);
-const filters = { q: '', cat: null, colors: [], tags: [], fav: false, worn: 'all' };
+const filters = { q: '', cat: null, subs: [], colors: [], tags: [], fav: false, worn: 'all' };
 let items = [];
 let current = null;
 let titleKey = 'newTitle';
@@ -407,19 +410,20 @@ function tab(label, active, onClick, cls = 'tab') {
 function buildTabs() {
   const tabs = $('tabs');
   tabs.innerHTML = '';
-  tabs.append(tab(T('all'), !filters.cat && !filters.fav, () => setFilter({ cat: null, fav: false })));
+  tabs.append(tab(T('all'), !filters.cat && !filters.fav, () => setFilter({ cat: null, subs: [], fav: false })));
   const current = groupOf(filters.cat);
   for (const top of CATEGORIES) {
-    tabs.append(tab(cname(top), current?.id === top.id, () => setFilter({ cat: top.id, fav: false })));
+    tabs.append(tab(cname(top), current?.id === top.id, () => setFilter({ cat: top.id, subs: [], fav: false })));
   }
 
   const sub = $('subtabs');
   sub.innerHTML = '';
   if (current?.children) {
     sub.hidden = false;
-    sub.append(tab(T('all'), filters.cat === current.id, () => setFilter({ cat: current.id }), 'sub'));
+    sub.append(tab(T('all'), !filters.subs.length, () => setFilter({ subs: [] }), 'chip'));
     for (const c of current.children) {
-      sub.append(tab(cname(c), filters.cat === c.id, () => setFilter({ cat: c.id }), 'sub'));
+      const on = filters.subs.includes(c.id);
+      sub.append(tab(cname(c), on, () => setFilter({ subs: on ? filters.subs.filter(x => x !== c.id) : [...filters.subs, c.id] }), 'chip'));
     }
   } else {
     sub.hidden = true;
@@ -495,6 +499,7 @@ function buildFilters() {
 function passes(it, { cat = true, fav = true } = {}) {
   const q = filters.q.trim().toLowerCase();
   return (!cat || matchCat(it, filters.cat))
+    && (!cat || !filters.subs.length || filters.subs.includes(it.catId))
     && (!filters.colors.length || filters.colors.includes(it.color))
     && (!filters.tags.length || filters.tags.some(t => it.tags.includes(t)))
     && (!fav || !filters.fav || it.fav)
@@ -537,6 +542,8 @@ function syncToolbar() {
   const outOn = showSaved;
   $('btnFav').setAttribute('aria-pressed', String(favOn));
   $('btnOutfit').setAttribute('aria-pressed', String(outOn));
+  $('favCount').textContent = items.filter(it => it.fav).length;
+  $('outfitsCount').textContent = savedOutfits.length;
   $('viewTitle').hidden = !favOn;
   $('viewTitle').textContent = T('favorites');
 }
@@ -544,6 +551,7 @@ function syncToolbar() {
 function render() {
   syncToolbar();
   document.body.classList.toggle('saved-view', showSaved);
+  document.body.classList.toggle('fav-view', !showSaved && filters.fav);
   $('grid').hidden = showSaved;
   $('saved').hidden = !showSaved;
   if (showSaved) {
@@ -713,6 +721,7 @@ function renderSaved() {
       savedOutfits = savedOutfits.filter(x => x !== o);
       saveOutfits();
       renderSaved();
+      toast(T('outfitDeleted'), 'ok');
     };
     head.append(h, del);
     card.append(head);
@@ -738,6 +747,7 @@ function toggleOutfitItem(it) {
   const s = slotOf(it);
   if (outfit[s].includes(it.id)) {
     outfit[s] = outfit[s].filter(x => x !== it.id);
+    toast(T('removedFromOutfit'));
   } else {
     outfit[s] = [...outfit[s], it.id];
     toast(T('addedToOutfit'));
@@ -936,13 +946,119 @@ function buildDialogSeasons() {
   }
 }
 
+let formTags = [];
+let tagSuggestions = [];
+let tagSuggestIndex = -1;
+
+function isSeason(t) {
+  return SEASONS.some(s => s.id === t);
+}
+
+function normTag(raw) {
+  const t = String(raw).trim().replace(/^#+/, '').trim();
+  return t ? '#' + t : '';
+}
+
+function bareTag(t) {
+  return t.replace(/^#+/, '').toLowerCase();
+}
+
+function addFormTag(raw) {
+  const t = normTag(raw);
+  if (!t || formTags.some(x => bareTag(x) === bareTag(t))) return false;
+  formTags = [...formTags, t];
+  return true;
+}
+
+function renderTagBadges() {
+  const box = $('dTagList');
+  box.replaceChildren(...formTags.map(t => {
+    const badge = document.createElement('span');
+    badge.className = 'tag-badge';
+    const label = document.createElement('span');
+    label.textContent = t;
+    const x = document.createElement('button');
+    x.type = 'button';
+    x.className = 'tag-badge-x';
+    x.title = T('removeTag');
+    x.setAttribute('aria-label', `${T('removeTag')}: ${t}`);
+    x.textContent = '×';
+    x.onclick = () => {
+      formTags = formTags.filter(v => v !== t);
+      renderTagBadges();
+      $('dTags').focus();
+    };
+    badge.append(label, x);
+    return badge;
+  }));
+  box.hidden = !formTags.length;
+}
+
+function commitTagInput() {
+  const input = $('dTags');
+  const added = addFormTag(input.value);
+  input.value = '';
+  hideTagSuggestions();
+  if (added) renderTagBadges();
+}
+
+function hideTagSuggestions() {
+  const list = $('tagSuggest');
+  list.hidden = true;
+  list.replaceChildren();
+  tagSuggestions = [];
+  tagSuggestIndex = -1;
+  $('dTags').setAttribute('aria-expanded', 'false');
+  $('dTags').removeAttribute('aria-activedescendant');
+}
+
+function highlightTagSuggestion(index) {
+  tagSuggestIndex = index;
+  const opts = $('tagSuggest').children;
+  [...opts].forEach((li, i) => li.setAttribute('aria-selected', String(i === index)));
+  if (opts[index]) $('dTags').setAttribute('aria-activedescendant', opts[index].id);
+  else $('dTags').removeAttribute('aria-activedescendant');
+}
+
+function showTagSuggestions() {
+  const q = bareTag($('dTags').value.trim());
+  const have = new Set(formTags.map(bareTag));
+  const known = new Map();
+  for (const it of items) for (const t of it.tags) if (!isSeason(t)) known.set(bareTag(t), t);
+  tagSuggestions = [...known.entries()]
+    .filter(([key]) => !have.has(key) && (!q || key.includes(q)))
+    .map(([, tag]) => tag)
+    .slice(0, 6);
+  const list = $('tagSuggest');
+  list.replaceChildren(...tagSuggestions.map((t, i) => {
+    const li = document.createElement('li');
+    li.id = `tagOpt${i}`;
+    li.setAttribute('role', 'option');
+    li.textContent = t;
+    li.addEventListener('mousedown', e => {
+      e.preventDefault();
+      addFormTag(t);
+      $('dTags').value = '';
+      hideTagSuggestions();
+      renderTagBadges();
+    });
+    return li;
+  }));
+  list.hidden = !tagSuggestions.length;
+  $('dTags').setAttribute('aria-expanded', String(!list.hidden));
+  highlightTagSuggestion(-1);
+}
+
 function setForm(v) {
   $('fName').value = v.name || '';
   setCatValue(v.catId || '');
   setColor(v.color || '');
   const all = v.tags || [];
-  dlgSeasons = all.filter(t => SEASONS.some(s => s.id === t));
-  $('dTags').value = all.filter(t => !SEASONS.some(s => s.id === t)).join(', ');
+  dlgSeasons = all.filter(isSeason);
+  formTags = all.filter(t => !isSeason(t)).map(normTag);
+  $('dTags').value = '';
+  renderTagBadges();
+  hideTagSuggestions();
   buildDialogSeasons();
 }
 
@@ -1319,12 +1435,13 @@ $('form').onsubmit = async e => {
   const old = itemById(current.id);
   const blob = current.blob || old?.blob;
   if (!blob) return;
+  commitTagInput();
   const item = {
     id: current.id || (crypto.randomUUID?.() ?? String(Date.now())),
     name: $('fName').value.trim(),
     catId: $('fCat').value,
     color: $('fColor').value,
-    tags: [...dlgSeasons, ...$('dTags').value.split(',').map(t => t.trim()).filter(Boolean)],
+    tags: [...dlgSeasons, ...formTags],
     blob,
     createdAt: current.createdAt || Date.now(),
     fav: old ? !!old.fav : !!current.fav,
@@ -1384,6 +1501,37 @@ $('btnDrive').onclick = () => {
 $('welcomeIn').onclick = () => { $('welcomeDlg').close(); Drive.signIn(); };
 $('welcomeLater').onclick = () => $('welcomeDlg').close();
 
+$('dTags').addEventListener('input', showTagSuggestions);
+$('dTags').addEventListener('blur', () => { commitTagInput(); });
+$('dTags').addEventListener('keydown', e => {
+  const input = $('dTags');
+  const open = !$('tagSuggest').hidden;
+  if (e.key === 'Enter' || e.key === ',') {
+    e.preventDefault();
+    if (open && tagSuggestIndex >= 0) {
+      addFormTag(tagSuggestions[tagSuggestIndex]);
+      input.value = '';
+      hideTagSuggestions();
+      renderTagBadges();
+    } else {
+      commitTagInput();
+      renderTagBadges();
+    }
+  } else if (e.key === 'ArrowDown' && open) {
+    e.preventDefault();
+    highlightTagSuggestion((tagSuggestIndex + 1) % tagSuggestions.length);
+  } else if (e.key === 'ArrowUp' && open) {
+    e.preventDefault();
+    highlightTagSuggestion((tagSuggestIndex - 1 + tagSuggestions.length) % tagSuggestions.length);
+  } else if (e.key === 'Escape' && open) {
+    e.preventDefault();
+    hideTagSuggestions();
+  } else if (e.key === 'Backspace' && !input.value && formTags.length) {
+    formTags = formTags.slice(0, -1);
+    renderTagBadges();
+  }
+});
+
 applyTheme();
 applyStaticTexts();
 $('welcomeDlg').showModal();
@@ -1395,7 +1543,7 @@ renderOutfit();
 DB.all()
   .then(async all => {
     const LEGACY = { outer:'outer_other', shoes:'shoes_other', sleep:'sleep_other', swim:'swim_other' };
-    items = all.map(it => (LEGACY[it.catId] ? { ...it, catId: LEGACY[it.catId] } : it));
+    items = all.map(it => ({ ...it, catId: LEGACY[it.catId] || it.catId, tags: it.tags.map(t => (isSeason(t) ? t : normTag(t))) }));
     buildFilters();
     renderOutfit();
     render();

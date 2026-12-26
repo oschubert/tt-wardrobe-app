@@ -6,7 +6,7 @@
 <title>WardrobeApp</title>
 <script src="https://accounts.google.com/gsi/client" async></script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23111111' d='M8 3 L3 6 L5 10 L7 9 V20 H17 V9 L19 10 L21 6 L16 3 C15.5 4.5 14 5.5 12 5.5 C10 5.5 8.5 4.5 8 3 Z'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/styles.css?v=44">
+<link rel="stylesheet" href="css/styles.css?v=45">
 <meta name="theme-color" content="#0e0e0e">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="WardrobeApp">
@@ -46,10 +46,12 @@
     <button id="btnFav" type="button" aria-pressed="false">
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
       <span class="tb-txt" data-i18n="favorites">Избранное</span>
+      <span id="favCount" class="tb-count"></span>
     </button>
     <button id="btnOutfit" type="button" aria-pressed="false">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4H19V8H5zM7 8V20M17 8V20M9 20H15"/></svg>
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(0.5 6) scale(0.58)"><path d="M8 3 L3 6 L5 10 L7 9 V20 H17 V9 L19 10 L21 6 L16 3 C15.5 4.5 14 5.5 12 5.5 C10 5.5 8.5 4.5 8 3 Z"/></g><g transform="translate(12.5 6) scale(0.58)"><path d="M8 3 L3 6 L5 10 L7 9 V20 H17 V9 L19 10 L21 6 L16 3 C15.5 4.5 14 5.5 12 5.5 C10 5.5 8.5 4.5 8 3 Z"/></g></svg>
       <span class="tb-txt" data-i18n="outfit">Собрать образ</span>
+      <span id="outfitsCount" class="tb-count"></span>
     </button>
     <button id="btnAdd" class="primary" type="button" aria-label="Добавить вещь">
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -137,7 +139,11 @@
     <div class="field">
       <span class="flabel" data-i18n="seasonsTags">Сезон и теги</span>
       <div id="fSeasons" class="chips" role="group"></div>
-      <input id="dTags" data-i18n-ph="tagsPh" placeholder="свои теги: работа, офис" data-i18n-aria="tagsAria" aria-label="Теги">
+      <div class="tagfield combo">
+        <div id="dTagList" class="tagbadges" hidden></div>
+        <input id="dTags" type="text" role="combobox" autocomplete="off" aria-autocomplete="list" aria-expanded="false" aria-controls="tagSuggest" data-i18n-ph="tagsPh" placeholder="Тег и Enter, например работа" data-i18n-aria="tagsAria" aria-label="Теги">
+        <ul id="tagSuggest" class="cat-list" role="listbox" hidden></ul>
+      </div>
     </div>
     <div class="dlg-actions">
       <button id="btnDelete" class="danger" type="button" hidden><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg><span data-i18n="delete">Удалить</span></button>
@@ -177,6 +183,6 @@
     }
   }
   </script>
-  <script type="module" src="js/app.js?v=44"></script>
+  <script type="module" src="js/app.js?v=45"></script>
 </body>
 </html>
