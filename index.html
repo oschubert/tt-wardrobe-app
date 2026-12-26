@@ -6,7 +6,7 @@
 <title>WardrobeApp</title>
 <script src="https://accounts.google.com/gsi/client" async></script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23111111' d='M8 3 L3 6 L5 10 L7 9 V20 H17 V9 L19 10 L21 6 L16 3 C15.5 4.5 14 5.5 12 5.5 C10 5.5 8.5 4.5 8 3 Z'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/styles.css?v=49">
+<link rel="stylesheet" href="css/styles.css?v=50">
 <meta name="theme-color" content="#0e0e0e">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="WardrobeApp">
@@ -100,14 +100,14 @@
               <span data-i18n="addOutfit">Добавить образ</span>
             </button>
             <button id="btnSelectOutfits" class="icon-btn" type="button" aria-pressed="false" data-i18n-aria="selectOutfits" aria-label="Выбрать" data-i18n-title="selectOutfits" title="Выбрать">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="12" height="16" rx="2.5"/><path d="M8 12l2.5 2.5L16 9"/><path d="M18 6h2M18 10h2M18 14h2M18 18h2"/></svg>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M8 12.4l2.8 2.8L16.4 9"/></svg>
             </button>
           </div>
         </div>
         <div id="outfitSelBar" class="selbar" hidden>
-          <button id="btnSelAll" class="link" type="button" data-i18n="selectAll">Выбрать все</button>
+          <button id="btnSelAll" class="sel-all" type="button" aria-label="Выбрать все"></button>
           <span class="spacer"></span>
-          <button id="btnSelDelete" class="del-sel" type="button" disabled></button>
+          <button id="btnSelDelete" class="del-sel" type="button" disabled aria-label="Удалить"></button>
         </div>
         <div id="savedList" class="saved-list"></div>
       </div>
@@ -117,16 +117,11 @@
     <aside id="outfit" class="outfit" hidden aria-label="Образ">
       <button id="outfitClose" class="dlg-x mob-only" type="button" aria-label="Закрыть" title="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 <div class="outfit-head-wrap"><button id="outfitToggle" class="outfit-head" type="button" aria-expanded="false"><span id="outfitTitle">Образ</span> <span id="outfitCount" class="ocount"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
-      <p id="outfitHint" class="hint" data-i18n="outfitHint">Нажмите значок футболки на карточке, чтобы добавить вещь в образ</p>
       <div class="field outfit-name"><span class="flabel" data-i18n="outfitName">Название образа</span><input id="outfitName" type="text" aria-label="Название образа"></div>
       <div class="outfit-meta">
         <div class="ofield">
           <span class="flabel" data-i18n="seasons">Сезон</span>
           <div id="outfitSeasons" class="chips" role="group" data-i18n-aria="seasons" aria-label="Сезон"></div>
-        </div>
-        <div class="ofield">
-          <span class="flabel" data-i18n="wearLabel">Ношение</span>
-          <div id="outfitWorn" class="chips" role="group" data-i18n-aria="wearLabel" aria-label="Ношение"></div>
         </div>
       </div>
       <div id="slots" class="slots"></div>
@@ -230,6 +225,6 @@
     }
   }
   </script>
-  <script type="module" src="js/app.js?v=49"></script>
+  <script type="module" src="js/app.js?v=50"></script>
 </body>
 </html>

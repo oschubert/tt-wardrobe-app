@@ -414,3 +414,24 @@ aside#outfit.pop .outfit-actions{display:grid}
   .selbar .spacer{display:none}
   .selbar #btnSelDelete{flex:1;justify-content:center}
 }
+
+/* ---------- v50: compact selection bar, worn badge on outfit cards ---------- */
+
+.selbar{justify-content:space-between}
+.sel-all{font-size:13px;padding:7px 11px;gap:6px;background:var(--card);font-weight:400}
+.sel-all svg{width:16px;height:16px;flex:none}
+.sel-all:disabled{opacity:.5}
+.del-sel{font-size:13px;padding:7px 12px;gap:6px;flex:none}
+.del-sel svg{width:15px;height:15px;flex:none}
+.del-sel span{white-space:nowrap}
+
+.saved-worn{width:30px;height:30px;padding:0;justify-content:center;border-radius:50%;border-color:transparent;background:none;color:var(--muted);flex:none}
+.saved-worn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;display:block}
+.saved-worn[aria-pressed="true"]{color:#2fb36b}
+.saved-worn[aria-pressed="true"] svg{stroke-width:2.6}
+
+@media (max-width:760px){
+  .selbar{flex-wrap:nowrap;gap:10px}
+  .selbar #btnSelDelete{flex:0 0 auto;justify-content:center}
+  .sel-all{flex:0 1 auto}
+}
