@@ -1,4 +1,19 @@
+/* WardrobeApp styles
+   1. tokens and base elements
+   2. shell: header, toolbar, tabs, filters
+   3. item grid and cards
+   4. outfit panel (docked and modal)
+   5. item picker dialog
+   6. saved outfits
+   7. dialogs, toast, media queries
+   Everything is driven by the tokens below; the only hard-coded colours are the
+   semantic on/off states of the favourite / add-to-outfit / worn buttons. */
+
+/* ---------- fonts ---------- */
+
 @font-face{font-family:'Manrope';src:url('../fonts/Manrope-VariableFont_wght.ttf') format('truetype');font-weight:200 800;font-style:normal;font-display:swap}
+
+/* ---------- design tokens ---------- */
 
 :root{
   --bg:#f4f4f2;--card:#ffffff;--text:#111111;--muted:#6f6f6f;--line:#e3e3e0;
@@ -45,6 +60,8 @@ label input,label select{margin-top:4px}
 .muted{color:var(--muted)}
 .small{font-size:12px}
 
+/* ---------- app header ---------- */
+
 .top{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:12px max(20px,calc((100% - 1200px) / 2 + 20px));background:var(--card);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:10px}
 .brand .logo{width:28px;height:28px;flex:none;color:var(--text)}
@@ -60,6 +77,8 @@ label input,label select{margin-top:4px}
 .layout{display:grid;grid-template-columns:1fr;gap:20px}
 .layout.outfit-on{grid-template-columns:1fr 280px}
 
+/* ---------- toolbar ---------- */
+
 .toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .search{flex:1;min-width:180px}
 .search input{padding:9px 12px}
@@ -69,6 +88,8 @@ label input,label select{margin-top:4px}
 [data-theme="dark"] .toolbar button[aria-pressed="true"],[data-theme="dark"] .toolbar button[aria-expanded="true"]{background:#ececec;color:#111111;border-color:#ececec}
 .view-title{font-size:18px;font-weight:600;margin:14px 0 6px}
 
+/* ---------- category tabs ---------- */
+
 .tabs{display:flex;gap:22px;overflow-x:auto;border-bottom:1px solid var(--line);margin-top:16px;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tab{border:0;background:none;padding:10px 0;border-radius:0;font-size:15px;color:var(--muted);position:relative;white-space:nowrap}
@@ -77,6 +98,8 @@ label input,label select{margin-top:4px}
 .tab.active::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--text);border-radius:2px}
 .subtabs{display:flex;gap:8px;flex-wrap:wrap;padding:12px 0 0;font-size:13px}
 .subtabs[hidden]{display:none!important}
+
+/* ---------- filter bar ---------- */
 
 .fbar{margin-top:18px;padding:16px 0;border-bottom:1px solid var(--line);background:none;display:grid;gap:14px}
 .fbar .foot{display:flex;justify-content:flex-end}
@@ -101,7 +124,11 @@ label input,label select{margin-top:4px}
 
 .count{margin:14px 0 12px;font-size:13px;color:var(--muted)}
 
+/* ---------- item grid ---------- */
+
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:18px;align-content:start}
+/* ---------- item card ---------- */
+
 .card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;cursor:pointer;transition:border-color .15s}
 .card:hover{border-color:var(--text)}
 .card.in-outfit{outline:2px solid var(--accent);outline-offset:2px}
@@ -137,6 +164,8 @@ label input,label select{margin-top:4px}
 .card-actions svg{width:16px;height:16px}
 .empty{text-align:center;padding:60px 20px;color:var(--muted);grid-column:1/-1}
 
+/* ---------- outfit panel (docked) ---------- */
+
 .outfit{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;position:sticky;top:76px;align-self:start}
 .outfit h2{font-size:16px;margin:0 0 4px}
 .outfit .hint{font-size:12px;color:var(--muted);margin:0 0 10px}
@@ -146,11 +175,6 @@ label input,label select{margin-top:4px}
 .ocount{font-size:13px;color:var(--muted);font-weight:400}
 .chev{display:none;width:18px;height:18px;margin-left:auto;transition:transform .15s}
 .slots{display:grid;gap:8px}
-.slot{border:1px dashed var(--line);border-radius:12px;min-height:64px;display:flex;align-items:center;gap:10px;padding:6px 8px;background:transparent;color:var(--text);width:100%;text-align:left}
-.slot:hover{background:var(--hover)}
-.slot .lbl{font-size:12px;color:var(--muted);width:82px;flex:none}
-.slot .thumb{width:52px;height:52px;object-fit:contain;background:var(--thumb-bg);border-radius:8px;flex:none}
-.slot .name{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .board-row{display:grid;gap:6px;padding:10px 0}
 .board-row:first-child{border-top:0;padding-top:0}
 .board-row .lbl{font-size:12px;color:var(--muted)}
@@ -160,8 +184,6 @@ label input,label select{margin-top:4px}
 .thumb-pic img{width:64px;height:80px;object-fit:contain;display:block;border-radius:6px}
 .thumb-x{position:absolute;top:-6px;right:-6px;width:22px;height:22px;padding:0;justify-content:center;border-radius:50%;background:var(--card);border:1px solid var(--line);line-height:0}
 .thumb-x svg{width:12px;height:12px;display:block}
-.slot-empty{width:74px;height:90px;border:1px dashed var(--line);border-radius:8px;display:grid;place-items:center;font-size:12px;color:var(--muted)}
-.slot-empty.bar{width:100%;height:40px}
 .outfit .field.outfit-name{margin:22px 0 12px;position:relative;border:1px solid var(--line);border-radius:10px;padding:14px 12px 8px}
 .outfit .field.outfit-name:focus-within{border-color:var(--text)}
 .outfit .field.outfit-name > .flabel{position:absolute;top:-9px;left:10px;padding:0 5px;background:var(--card);font-size:12px;line-height:16px;letter-spacing:.02em;color:var(--muted)}
@@ -187,6 +209,8 @@ footer .inner{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10p
 footer nav{display:flex;gap:16px}
 footer a{color:var(--muted)}
 footer a:hover{color:var(--text)}
+
+/* ---------- dialogs ---------- */
 
 dialog{width:min(720px,94vw);border:0;border-radius:14px;padding:22px;color:var(--text);background:var(--card)}
 dialog::backdrop{background:rgba(0,0,0,.45)}
@@ -246,10 +270,14 @@ body:has(dialog[open]){overflow:hidden}
 .cat-list li.cat-none{color:var(--muted);cursor:default}
 .cat-list li.cat-none:hover{background:none}
 
+/* ---------- toast ---------- */
+
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111111;color:#ffffff;padding:10px 14px;border-radius:10px;font-size:14px;box-shadow:0 6px 18px rgba(0,0,0,.2);z-index:30}
 .toast.toast-error{background:#c62828}
 .toast.toast-ok{display:flex;align-items:center;gap:8px}
 .toast-ok svg{width:18px;height:18px;flex:none;color:#4caf50}
+
+/* ---------- pointer, motion, small screens ---------- */
 
 @media (hover:none){
   .toolbar button:hover:not(.primary):not([aria-pressed="true"]):not([aria-expanded="true"]){background:var(--card)}
@@ -306,8 +334,8 @@ body:has(dialog[open]){overflow:hidden}
   aside#outfit.open .chev{display:none}
   .chev{display:block}
   .outfit-head .ocount{font-size:14px}
-  .outfit #outfitHint,.outfit #slots,.outfit .outfit-name,.outfit .outfit-actions{display:none}
-  .outfit.open #outfitHint,.outfit.open #slots,.outfit.open .outfit-name{display:block}
+  .outfit #slots,.outfit .outfit-name,.outfit .outfit-actions{display:none}
+  .outfit.open #slots,.outfit.open .outfit-name{display:block}
   .outfit.open .outfit-actions{display:grid}
   aside#outfit .thumb-pic img{width:40px;height:50px}
   aside#outfit .thumb-x{width:20px;height:20px}
@@ -320,11 +348,18 @@ body:has(dialog[open]){overflow:hidden}
   html.pop-lock,html.pop-lock body{overflow:hidden}
 }
 
-/* ---------- v48: outfit editor, saved outfits, item picker ---------- */
+/* ==========================================================================
+   Outfit editor panel
+   ========================================================================== */
 
 .outfit-head-wrap{display:flex;align-items:center;gap:8px}
 .outfit-head-wrap .outfit-head{flex:1;min-width:0}
 
+.outfit .outfit-meta{display:grid;gap:10px;margin:0 0 14px}
+.outfit .outfit-meta .flabel{display:block;margin-bottom:6px}
+.outfit .outfit-meta .chips{gap:6px}
+
+/* add-item tiles inside a board row */
 .board-row .thumbs{align-items:center}
 .slot-add{width:100%;height:44px;justify-content:center;gap:6px;font-size:13px;color:var(--muted);border:1px dashed var(--line);background:transparent;border-radius:8px}
 .slot-add:hover{background:var(--hover);color:var(--text)}
@@ -333,14 +368,19 @@ body:has(dialog[open]){overflow:hidden}
 .thumb-add:hover{background:var(--hover);color:var(--text)}
 .thumb-add svg{width:18px;height:18px}
 
-.saved-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.saved-bar .view-title{margin:0}
-.saved-list{display:grid;gap:14px}
-.saved-list .empty{margin:0}
-.saved-actions{display:flex;gap:2px;flex:none}
-.saved-edit{padding:6px;border-color:transparent;background:none;flex:none;color:var(--muted)}
-.saved-edit:hover{color:var(--text)}
-.saved-edit svg{width:18px;height:18px;display:block}
+/* the same panel used as a modal over "My outfits" */
+html.pop-lock,html.pop-lock body{overflow:hidden}
+aside#outfit.pop{position:fixed;left:50%;right:auto;top:50%;bottom:auto;transform:translate(-50%,-50%);width:min(94vw,440px);height:auto;max-height:min(86vh,760px);overflow:auto;overscroll-behavior:contain;margin:0;padding:18px;z-index:60;border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:0 24px 60px rgba(0,0,0,.28)}
+aside#outfit.pop .outfit-head{padding-right:44px}
+aside#outfit.pop .chev{display:none}
+aside#outfit.pop #outfitClose{display:inline-flex!important;position:absolute;top:10px;right:10px}
+aside#outfit.pop .outfit-name{display:block}
+aside#outfit.pop #slots{display:grid}
+aside#outfit.pop .outfit-actions{display:grid}
+
+/* ==========================================================================
+   Item picker dialog
+   ========================================================================== */
 
 .scrim{position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.5)}
 
@@ -356,41 +396,36 @@ body:has(dialog[open]){overflow:hidden}
 .pick-check{position:absolute;top:4px;right:4px;width:20px;height:20px;border-radius:50%;background:var(--text);color:var(--bg);display:none;place-items:center}
 .pick-check svg{width:12px;height:12px;display:block}
 .pick-tile[aria-pressed="true"]{border-color:var(--text);box-shadow:inset 0 0 0 1px var(--text)}
-[data-theme="dark"] dialog .pick-tile[aria-pressed="true"]{border-color:#ffffff;box-shadow:inset 0 0 0 1px #ffffff}
 .pick-tile[aria-pressed="true"] .pick-check{display:grid}
 .pick-empty{text-align:center;color:var(--muted);padding:34px 10px;margin:0;font-size:14px}
+[data-theme="dark"] dialog .pick-tile[aria-pressed="true"]{border-color:#ffffff;box-shadow:inset 0 0 0 1px #ffffff}
 
-html.pop-lock,html.pop-lock body{overflow:hidden}
-aside#outfit.pop{position:fixed;left:50%;right:auto;top:50%;bottom:auto;transform:translate(-50%,-50%);width:min(94vw,440px);height:auto;max-height:min(86vh,760px);overflow:auto;overscroll-behavior:contain;margin:0;padding:18px;z-index:60;border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:0 24px 60px rgba(0,0,0,.28)}
-aside#outfit.pop .outfit-head{padding-right:44px}
-aside#outfit.pop .chev{display:none}
-aside#outfit.pop #outfitClose{display:inline-flex!important;position:absolute;top:10px;right:10px}
-aside#outfit.pop #outfitHint,aside#outfit.pop .outfit-name{display:block}
-aside#outfit.pop #slots{display:grid}
-aside#outfit.pop .outfit-actions{display:grid}
+/* ==========================================================================
+   Saved outfits: header, selection mode, cards
+   ========================================================================== */
 
-@media (max-width:760px){
-  aside#outfit .thumb-add{width:44px;height:54px}
-  aside#outfit .slot-add{height:36px}
-  .pick-grid{grid-template-columns:repeat(auto-fill,minmax(84px,1fr));max-height:44vh}
-  .saved-bar .view-title{font-size:17px}
-}
+.saved-bar{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+.saved-bar .view-title{margin:0}
+.saved-tools{display:flex;align-items:center;justify-content:flex-start;gap:8px;flex-wrap:wrap}
+.saved-tools > button{height:var(--tb-h);min-height:var(--tb-h);box-sizing:border-box}
+.saved-list{display:grid;gap:14px}
+.saved-list .empty{margin:0}
 
-/* ---------- v49: outfit selection, outfit-level seasons & worn, filter fix ---------- */
-
-.outfit .outfit-meta{display:grid;gap:10px;margin:0 0 14px}
-.outfit .outfit-meta .flabel{display:block;margin-bottom:6px}
-.outfit .outfit-meta .chips{gap:6px}
-
-.saved-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#btnSelectOutfits{width:var(--tb-h);padding:0;justify-content:center;flex:none}
+#btnSelectOutfits svg{width:20px;height:20px}
 #btnSelectOutfits[aria-pressed="true"]{background:var(--accent);color:var(--accent-text);border-color:var(--accent)}
 #btnSelectOutfits[aria-pressed="true"]:hover{background:var(--accent);opacity:.9}
 [data-theme="dark"] #btnSelectOutfits[aria-pressed="true"]{background:#ececec;color:#111111;border-color:#ececec}
-.selbar{display:flex;align-items:center;gap:10px}
-.selbar .link{padding:0}
-.del-sel{background:var(--danger);color:#ffffff;border-color:var(--danger)}
+
+.selbar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sel-all{font-size:13px;padding:7px 11px;gap:6px;background:var(--card);font-weight:400}
+.sel-all svg{width:16px;height:16px;flex:none}
+.sel-all:disabled{opacity:.5}
+.del-sel{font-size:13px;padding:7px 12px;gap:6px;flex:none;background:var(--danger);color:#ffffff;border-color:var(--danger)}
 .del-sel:hover{background:var(--danger);opacity:.9}
 .del-sel:disabled{opacity:.45;cursor:not-allowed}
+.del-sel svg{width:15px;height:15px;flex:none}
+.del-sel span{white-space:nowrap}
 [data-theme="dark"] .del-sel{color:#111111}
 
 .saved-head h3{flex:1}
@@ -400,102 +435,61 @@ aside#outfit.pop .outfit-actions{display:grid}
 .saved-card.selectable:hover{border-color:var(--muted)}
 .saved-card.selected{border-color:var(--text);box-shadow:inset 0 0 0 1px var(--text)}
 .saved-card.selected .sel-check{background:var(--text);border-color:var(--text);color:var(--bg)}
-.saved-meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px}
+
+.saved-meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:4px 0 10px}
 .saved-meta .tag{gap:3px}
 .saved-meta .tag svg{width:13px;height:13px;flex:none}
-.saved-meta .tag.worn-tag{color:var(--text);border-color:var(--line)}
 
-@media (max-width:760px){
-  .outfit .outfit-meta{display:none}
-  .outfit.open .outfit-meta{display:grid}
-  .saved-bar{gap:8px}
-  .saved-tools{gap:6px}
-  .selbar{gap:8px;flex-wrap:wrap}
-  .selbar .spacer{display:none}
-  .selbar #btnSelDelete{flex:1;justify-content:center}
-}
-
-/* ---------- v50: compact selection bar, worn badge on outfit cards ---------- */
-
-.selbar{justify-content:space-between}
-.sel-all{font-size:13px;padding:7px 11px;gap:6px;background:var(--card);font-weight:400}
-.sel-all svg{width:16px;height:16px;flex:none}
-.sel-all:disabled{opacity:.5}
-.del-sel{font-size:13px;padding:7px 12px;gap:6px;flex:none}
-.del-sel svg{width:15px;height:15px;flex:none}
-.del-sel span{white-space:nowrap}
-
-.saved-worn{width:30px;height:30px;padding:0;justify-content:center;border-radius:50%;border-color:transparent;background:none;color:var(--muted);flex:none}
-.saved-worn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;display:block}
-.saved-worn[aria-pressed="true"]{color:#2fb36b}
-.saved-worn[aria-pressed="true"] svg{stroke-width:2.6}
-
-@media (max-width:760px){
-  .selbar{flex-wrap:nowrap;gap:10px}
-  .selbar #btnSelDelete{flex:0 0 auto;justify-content:center}
-  .sel-all{flex:0 1 auto}
-}
-
-/* ---------- v51: round icon buttons, select button size, card spacing ---------- */
-
-.saved-tools > button{height:var(--tb-h);min-height:var(--tb-h);box-sizing:border-box}
-#btnSelectOutfits{width:var(--tb-h);padding:0;justify-content:center;flex:none}
-#btnSelectOutfits svg{width:20px;height:20px}
-
-.saved-meta{margin:4px 0 10px}
-
-.card-actions{gap:8px;padding:10px 10px 0}
-.card-actions .fav,.card-actions .look,.card-actions .worn{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--muted)}
-.card-actions .fav svg,.card-actions .look svg,.card-actions .worn svg{width:18px;height:18px}
-.card-actions .fav[aria-pressed="true"]{color:#e96a9a}
-.card-actions .look[aria-pressed="true"]{color:#3b7dd8}
-.card-actions .worn[aria-pressed="true"]{color:#2fb36b}
-
-.saved-actions{gap:6px}
+/* round icon buttons on an outfit card */
+.saved-actions{display:flex;gap:6px;flex:none}
 .saved-worn,.saved-edit,.saved-actions .del-btn{width:32px;height:32px;padding:0;justify-content:center;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--muted);flex:none}
 .saved-worn svg,.saved-edit svg,.saved-actions .del-btn svg{width:18px;height:18px}
+.saved-edit:hover{color:var(--text)}
 .saved-actions .del-btn{color:var(--danger)}
-.saved-worn[aria-pressed="true"]{color:#2fb36b}
+.saved-worn svg{fill:none;stroke:currentColor;stroke-width:2;display:block}
+.saved-worn[aria-pressed="true"]{color:#2fb36b;background:rgba(47,179,107,.14);border-color:rgba(47,179,107,.5)}
+.saved-worn[aria-pressed="true"]:hover{background:rgba(47,179,107,.22)}
 .saved-worn[aria-pressed="true"] svg{stroke-width:2.6}
+[data-theme="dark"] .saved-worn[aria-pressed="true"]{color:#57d595;background:rgba(87,213,149,.16);border-color:rgba(87,213,149,.5)}
 
-@media (max-width:760px){
-  .card-actions{padding:8px 8px 0;gap:6px}
-  .card-actions .fav,.card-actions .look,.card-actions .worn{width:34px;height:34px}
-  .saved-worn,.saved-edit,.saved-actions .del-btn{width:34px;height:34px}
-}
+/* ==========================================================================
+   Item card action buttons (favorite / add to outfit / worn)
+   ========================================================================== */
 
-/* ---------- v52: same on/off colours for fav / look / worn on cards and outfits ---------- */
-
+.card-actions{gap:8px;padding:10px}
+.card-actions .fav,.card-actions .look,.card-actions .worn{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--muted)}
+.card-actions .fav svg,.card-actions .look svg,.card-actions .worn svg{width:18px;height:18px}
 .card-actions .fav[aria-pressed="true"]{color:#e0416f;background:rgba(224,65,111,.12);border-color:rgba(224,65,111,.45)}
 .card-actions .look[aria-pressed="true"]{color:#3b7dd8;background:rgba(59,125,216,.12);border-color:rgba(59,125,216,.45)}
 .card-actions .worn[aria-pressed="true"]{color:#2fb36b;background:rgba(47,179,107,.14);border-color:rgba(47,179,107,.5)}
 .card-actions .fav[aria-pressed="true"]:hover{background:rgba(224,65,111,.2)}
 .card-actions .look[aria-pressed="true"]:hover{background:rgba(59,125,216,.2)}
 .card-actions .worn[aria-pressed="true"]:hover{background:rgba(47,179,107,.22)}
-
-.saved-worn[aria-pressed="true"]{color:#2fb36b;background:rgba(47,179,107,.14);border-color:rgba(47,179,107,.5)}
-.saved-worn[aria-pressed="true"]:hover{background:rgba(47,179,107,.22)}
-
 [data-theme="dark"] .card-actions .fav[aria-pressed="true"]{color:#ff7fa5;background:rgba(255,127,165,.16);border-color:rgba(255,127,165,.5)}
 [data-theme="dark"] .card-actions .look[aria-pressed="true"]{color:#7aaef0;background:rgba(122,174,240,.16);border-color:rgba(122,174,240,.5)}
 [data-theme="dark"] .card-actions .worn[aria-pressed="true"]{color:#57d595;background:rgba(87,213,149,.16);border-color:rgba(87,213,149,.5)}
-[data-theme="dark"] .saved-worn[aria-pressed="true"]{color:#57d595;background:rgba(87,213,149,.16);border-color:rgba(87,213,149,.5)}
 
-/* ---------- v53: breathing room between card action buttons and the photo ---------- */
-
-.card-actions{padding:10px 10px 10px}
-
-@media (max-width:760px){
-  .card-actions{padding:8px 8px 8px}
-}
-
-/* ---------- v54: saved view header stacks, touch hover keeps primary look ---------- */
-
-.saved-bar{flex-direction:column;align-items:stretch;gap:8px}
-.saved-bar .view-title{margin:0}
-.saved-tools{justify-content:flex-start}
+/* ==========================================================================
+   Small screens
+   ========================================================================== */
 
 @media (max-width:760px){
+  aside#outfit .thumb-add{width:44px;height:54px}
+  aside#outfit .slot-add{height:36px}
+  .outfit .outfit-meta{display:none}
+  .outfit.open .outfit-meta{display:grid}
+
+  .pick-grid{grid-template-columns:repeat(auto-fill,minmax(84px,1fr));max-height:44vh}
+
   .saved-bar{gap:6px}
-  .saved-tools{width:100%}
+  .saved-bar .view-title{font-size:17px}
+  .saved-tools{gap:6px;width:100%}
+  .selbar{flex-wrap:nowrap;gap:10px}
+  .selbar .spacer{display:none}
+  .selbar #btnSelDelete{flex:0 0 auto;justify-content:center}
+  .sel-all{flex:0 1 auto}
+  .saved-worn,.saved-edit,.saved-actions .del-btn{width:34px;height:34px}
+
+  .card-actions{padding:8px;gap:6px}
+  .card-actions .fav,.card-actions .look,.card-actions .worn{width:34px;height:34px}
 }

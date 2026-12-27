@@ -1,174 +1,23 @@
-const I18N = {
-  ru: {
-    removedFromOutfit:'Убрано из образа', outfitDeleted:'Образ удалён', removeTag:'Удалить тег', 
-    favAdded:'Добавлено в избранное', favRemoved:'Убрано из избранного', wornAdded:'Отмечено: надевала', wornRemoved:'Отметка «надевала» снята', 
-    appName:'WardrobeApp', addItem:'Добавить вещь', all:'Все', favorites:'Избранное',
-    colorFilter:'Цвет', seasonsTags:'Сезон и теги', clearFilters:'Сбросить фильтры', noColorsInCat:'В этой категории пока нет цветов',
-    searchPh:'Поиск: название, тег, категория', searchOutfitsPh:'Поиск по названию образа', noColorSel:'Цвет не выбран',
-    outfit:'Мои образы', outfitTitle:'Образ', clearOutfit:'Очистить образ', outfitName:'Название образа', saveOutfit:'Сохранить образ', savedEmpty:'Здесь появятся сохранённые образы.', noOutfitsFilter:'Нет образов с такими вещами', outfitSaved:'Образ сохранён в «Мои образы»', outfitDefault:n=>`Образ ${n}`, deleteOutfit:'Удалить', confirmDeleteOutfit:'Удалить образ?', yes:'Да', no:'Нет', addOutfit:'Добавить образ', newOutfit:'Новый образ', editOutfit:'Редактировать образ', editOutfitBtn:'Редактировать', saveChanges:'Сохранить изменения', outfitUpdated:'Образ обновлён', discardChanges:'Закрыть без сохранения?', addItemsShort:'добавить', pickTitle:'Добавить вещи', pickSearchPh:'Поиск по названию, категории, тегу', pickEmpty:'Ничего не найдено', pickNone:'В гардеробе пока нет вещей', pickDone:'Готово', inOutfitCount:n=>`В образе: ${n}`, pickScope:'Раздел образа', seasons:'Сезон', outfitWornMark:'Отметить: образ надет', outfitWornUnmark:'Снять отметку «надет»', outfitWornAdded:'Образ помечен как надетый', outfitWornRemoved:'Образ помечен как ненадетый', selectOutfits:'Выбрать образы', selectAll:'Выбрать все', deselectAll:'Снять выбор', deleteSelected:n=>n ? `Удалить (${n})` : 'Удалить', confirmDeleteOutfits:n=>`Удалить образов: ${n}?`, outfitsDeleted:n=>`Удалено образов: ${n}`, filters:'Фильтры', addToOutfitBtn:'Добавить в образ', clearAndSave:'Очистить и сохранить образ', wornMark:'Отметить: надевала', wornUnmark:'Снять отметку «надевала»', wearLabel:'Ношение', wornOnly:'Надевала', unwornOnly:'Не надевала', clearShort:'Очистить', slotShoesSocks:'Обувь и носки',
-    slotOuter:'Верхняя', slotTop:'Верх', slotBottom:'Низ', slotSocks:'Носки', slotShoes:'Обувь', slotAcc:'Аксессуары', slotEmpty:'пусто',
-    addedToOutfit:'Добавлено в образ', fav:'В избранное', unfav:'Убрать из избранного', removeFromOutfit:'Убрать из образа',
-    shown:(n,t)=>`Показано: ${n} из ${t}`,
-    empty:'Пока пусто. Нажмите «Добавить вещь».', noFav:'В избранном пока ничего нет.', noMatch:'Ничего не найдено. Сбросьте фильтры.',
-    editTitle:'Редактирование', newTitle:'Новая вещь', name:'Название', category:'Категория',
-    catNone:'Ничего не найдено', catOpen:'Открыть список', catSearchPh:'Начните писать, например «блуз»', chooseCat:'— выберите —', colorLabel:'Цвет', noColor:'— не указан —', tags:'Теги', tagsPh:'Тег и Enter, например работа',
-    delete:'Удалить', cancel:'Отмена', save:'Сохранить', original:'Оригинал', cutout:'Без фона', replacePhoto:'Заменить фото', driveIn:'Войти в Google', driveOut:'Выйти из Google', driveSyncing:'Синхронизирую с Google Drive…', driveSynced:'Вещи синхронизированы с Google Drive', driveNoId:'Не задан ID клиента Google', driveNoLib:'Не загрузилась библиотека входа Google', driveNeedSignIn:'Войдите в Google заново', welcomeTitle:'Сохраните свои вещи', welcomeText:'Вещи пока хранятся только на этом телефоне. Войдите в Google, чтобы они сохранялись в вашем Диске и не пропали.', welcomeIn:'Войти в Google', welcomeLater:'Позже',
-    processing:'Подготовка фото…', suggested:(n,p)=>`Предложено: ${n} (${p}%). Можно поменять.`,
-    manual:'Категорию выберите вручную.', saved:'Сохранено', deleted:'Вещь удалена',
-    confirmDelete:'Удалить вещь?', dbError:'Не удалось открыть хранилище', openCard:n=>`Открыть: ${n}`,
-    untitled:'Без названия', themeDark:'Тёмная тема', themeLight:'Светлая тема',
-    privacy:'Datenschutz', imprint:'Impressum', driveInDone:'Вы вошли в Google', driveOutDone:'Вы вышли из Google', photoNone:'Фото не выбрано', photoGot:'Фото получено, обрабатываю', addError:'Ошибка при добавлении: ', searchAria:'Поиск', categories:'Категории', subcategories:'Подкатегории', close:'Закрыть', tagsAria:'Теги', langLabel:'Язык',
-  },
-  en: {
-    removedFromOutfit:'Removed from outfit', outfitDeleted:'Outfit deleted', removeTag:'Remove tag', 
-    favAdded:'Added to favorites', favRemoved:'Removed from favorites', wornAdded:'Marked as worn', wornRemoved:'Worn mark removed', 
-    appName:'WardrobeApp', addItem:'Add item', all:'All', favorites:'Favorites',
-    colorFilter:'Color', seasonsTags:'Season & tags', clearFilters:'Clear filters', noColorsInCat:'No colors in this category yet',
-    searchPh:'Search: name, tag, category', searchOutfitsPh:'Search by outfit name', noColorSel:'No color selected',
-    outfit:'My outfits', outfitTitle:'Outfit', clearOutfit:'Clear outfit', outfitName:'Outfit name', saveOutfit:'Save outfit', savedEmpty:'Saved outfits will appear here.', noOutfitsFilter:'No outfits with matching items', outfitSaved:'Outfit saved to My outfits', outfitDefault:n=>`Outfit ${n}`, deleteOutfit:'Delete', confirmDeleteOutfit:'Delete this outfit?', yes:'Yes', no:'No', addOutfit:'Add outfit', newOutfit:'New outfit', editOutfit:'Edit outfit', editOutfitBtn:'Edit', saveChanges:'Save changes', outfitUpdated:'Outfit updated', discardChanges:'Close without saving?', addItemsShort:'add', pickTitle:'Add items', pickSearchPh:'Search by name, category, tag', pickEmpty:'Nothing found', pickNone:'Add items to your wardrobe first', pickDone:'Done', inOutfitCount:n=>`In outfit: ${n}`, pickScope:'Outfit section', seasons:'Season', outfitWornMark:'Mark outfit as worn', outfitWornUnmark:'Unmark outfit as worn', outfitWornAdded:'Outfit marked as worn', outfitWornRemoved:'Outfit marked as not worn', selectOutfits:'Select outfits', selectAll:'Select all', deselectAll:'Deselect all', deleteSelected:n=>n ? `Delete (${n})` : 'Delete', confirmDeleteOutfits:n=>`Delete ${n} outfits?`, outfitsDeleted:n=>`Outfits deleted: ${n}`, filters:'Filters', addToOutfitBtn:'Add to outfit', clearAndSave:'Clear and save outfit', wornMark:'Mark as worn', wornUnmark:'Unmark as worn', wearLabel:'Worn', wornOnly:'Worn', unwornOnly:'Not worn', clearShort:'Clear', slotShoesSocks:'Shoes & socks',
-    slotOuter:'Outerwear', slotTop:'Top', slotBottom:'Bottom', slotSocks:'Socks', slotShoes:'Shoes', slotAcc:'Accessories', slotEmpty:'empty',
-    addedToOutfit:'Added to outfit', fav:'Add to favorites', unfav:'Remove from favorites', removeFromOutfit:'Remove from outfit',
-    shown:(n,t)=>`Showing: ${n} of ${t}`,
-    empty:'Nothing here yet. Tap “Add item”.', noFav:'No favorites yet.', noMatch:'Nothing found. Clear the filters.',
-    editTitle:'Edit item', newTitle:'New item', name:'Name', category:'Category',
-    catNone:'Nothing found', catOpen:'Open list', catSearchPh:'Start typing, e.g. "blouse"', chooseCat:'— choose —', colorLabel:'Color', noColor:'— not set —', tags:'Tags', tagsPh:'Type a tag and press Enter',
-    delete:'Delete', cancel:'Cancel', save:'Save', original:'Original', cutout:'Background removed', replacePhoto:'Replace photo', driveIn:'Sign in with Google', driveOut:'Sign out of Google', driveSyncing:'Syncing with Google Drive…', driveSynced:'Items synced with Google Drive', driveNoId:'Google client ID is missing', driveNoLib:'Google sign-in library did not load', driveNeedSignIn:'Please sign in to Google again', welcomeTitle:'Save your items', welcomeText:'Items are only stored on this phone for now. Sign in with Google so they are saved to your Drive and not lost.', welcomeIn:'Sign in with Google', welcomeLater:'Later',
-    processing:'Preparing photo…', suggested:(n,p)=>`Suggested: ${n} (${p}%). You can change it.`,
-    manual:'Please choose a category.', saved:'Saved', deleted:'Item deleted',
-    confirmDelete:'Delete this item?', dbError:'Could not open storage', openCard:n=>`Open: ${n}`,
-    untitled:'Untitled', themeDark:'Dark theme', themeLight:'Light theme',
-    privacy:'Privacy policy', imprint:'Legal notice', driveInDone:'You are signed in to Google', driveOutDone:'You signed out of Google', photoNone:'No photo selected', photoGot:'Photo received, processing', addError:'Error while adding: ', searchAria:'Search', categories:'Categories', subcategories:'Subcategories', close:'Close', tagsAria:'Tags', langLabel:'Language',
-  },
-  de: {
-    removedFromOutfit:'Aus dem Outfit entfernt', outfitDeleted:'Outfit gelöscht', removeTag:'Tag entfernen', 
-    favAdded:'Zu Favoriten hinzugefügt', favRemoved:'Aus Favoriten entfernt', wornAdded:'Als getragen markiert', wornRemoved:'Markierung „getragen“ entfernt', 
-    appName:'WardrobeApp', addItem:'Artikel hinzufügen', all:'Alle', favorites:'Favoriten',
-    colorFilter:'Farbe', seasonsTags:'Saison & Tags', clearFilters:'Filter zurücksetzen', noColorsInCat:'In dieser Kategorie gibt es noch keine Farben',
-    searchPh:'Suche: Name, Tag, Kategorie', searchOutfitsPh:'Suche nach Outfit-Namen', noColorSel:'Keine Farbe gewählt',
-    outfit:'Meine Outfits', outfitTitle:'Outfit', clearOutfit:'Outfit leeren', outfitName:'Name des Outfits', saveOutfit:'Outfit speichern', savedEmpty:'Gespeicherte Outfits erscheinen hier.', noOutfitsFilter:'Keine Outfits mit passenden Teilen', outfitSaved:'Outfit unter „Meine Outfits“ gespeichert', outfitDefault:n=>`Outfit ${n}`, deleteOutfit:'Löschen', confirmDeleteOutfit:'Dieses Outfit löschen?', yes:'Ja', no:'Nein', addOutfit:'Outfit hinzufügen', newOutfit:'Neues Outfit', editOutfit:'Outfit bearbeiten', editOutfitBtn:'Bearbeiten', saveChanges:'Änderungen speichern', outfitUpdated:'Outfit aktualisiert', discardChanges:'Ohne Speichern schließen?', addItemsShort:'hinzufügen', pickTitle:'Teile hinzufügen', pickSearchPh:'Suche nach Name, Kategorie, Tag', pickEmpty:'Nichts gefunden', pickNone:'Zuerst Teile zum Schrank hinzufügen', pickDone:'Fertig', inOutfitCount:n=>`Im Outfit: ${n}`, pickScope:'Outfit-Bereich', seasons:'Saison', outfitWornMark:'Outfit als getragen markieren', outfitWornUnmark:'Markierung „getragen“ entfernen', outfitWornAdded:'Outfit als getragen markiert', outfitWornRemoved:'Outfit als nicht getragen markiert', selectOutfits:'Outfits auswählen', selectAll:'Alle auswählen', deselectAll:'Auswahl aufheben', deleteSelected:n=>n ? `Löschen (${n})` : 'Löschen', confirmDeleteOutfits:n=>`${n} Outfits löschen?`, outfitsDeleted:n=>`Outfits gelöscht: ${n}`, filters:'Filter', addToOutfitBtn:'Zum Outfit hinzufügen', clearAndSave:'Leeren und Outfit speichern', wornMark:'Als getragen markieren', wornUnmark:'Markierung „getragen“ entfernen', wearLabel:'Getragen', wornOnly:'Getragen', unwornOnly:'Nicht getragen', clearShort:'Leeren', slotShoesSocks:'Schuhe & Socken',
-    slotOuter:'Oberbekleidung', slotTop:'Oberteil', slotBottom:'Unterteil', slotSocks:'Socken', slotShoes:'Schuhe', slotAcc:'Accessoires', slotEmpty:'leer',
-    addedToOutfit:'Dem Outfit hinzugefügt', fav:'Zu Favoriten', unfav:'Aus Favoriten entfernen', removeFromOutfit:'Aus dem Outfit entfernen',
-    shown:(n,t)=>`Angezeigt: ${n} von ${t}`,
-    empty:'Noch leer. Tippen Sie auf „Artikel hinzufügen“.', noFav:'Noch keine Favoriten.', noMatch:'Nichts gefunden. Setzen Sie die Filter zurück.',
-    editTitle:'Artikel bearbeiten', newTitle:'Neuer Artikel', name:'Name', category:'Kategorie',
-    catNone:'Nichts gefunden', catOpen:'Liste öffnen', catSearchPh:'Tippen Sie, z. B. „Bluse“', chooseCat:'— auswählen —', colorLabel:'Farbe', noColor:'— nicht angegeben —', tags:'Tags', tagsPh:'Tag eingeben und Enter drücken',
-    delete:'Löschen', cancel:'Abbrechen', save:'Speichern', original:'Original', cutout:'Ohne Hintergrund', replacePhoto:'Foto ersetzen', driveIn:'Mit Google anmelden', driveOut:'Von Google abmelden', driveSyncing:'Synchronisiere mit Google Drive…', driveSynced:'Artikel mit Google Drive synchronisiert', driveNoId:'Google-Client-ID fehlt', driveNoLib:'Google-Anmeldebibliothek wurde nicht geladen', driveNeedSignIn:'Bitte erneut bei Google anmelden', welcomeTitle:'Artikel sichern', welcomeText:'Artikel werden vorerst nur auf diesem Telefon gespeichert. Melden Sie sich mit Google an, damit sie in Ihrem Drive gesichert werden und nicht verloren gehen.', welcomeIn:'Mit Google anmelden', welcomeLater:'Später',
-    processing:'Foto wird vorbereitet…', suggested:(n,p)=>`Vorschlag: ${n} (${p}%). Sie können es ändern.`,
-    manual:'Bitte wählen Sie eine Kategorie.', saved:'Gespeichert', deleted:'Artikel gelöscht',
-    confirmDelete:'Diesen Artikel löschen?', dbError:'Speicher konnte nicht geöffnet werden', openCard:n=>`Öffnen: ${n}`,
-    untitled:'Ohne Titel', themeDark:'Dunkles Design', themeLight:'Helles Design',
-    privacy:'Datenschutz', imprint:'Impressum', driveInDone:'Sie sind bei Google angemeldet', driveOutDone:'Sie wurden von Google abgemeldet', photoNone:'Kein Foto ausgewählt', photoGot:'Foto erhalten, wird verarbeitet', addError:'Fehler beim Hinzufügen: ', searchAria:'Suche', categories:'Kategorien', subcategories:'Unterkategorien', close:'Schließen', tagsAria:'Schlagwörter', langLabel:'Sprache',
-  },
+// WardrobeApp - a local-first wardrobe and outfit planner.
+// Plain ES modules, no build step. Storage: IndexedDB, optional Google Drive sync.
+// Layout: inline icons -> local store -> filters -> cards -> outfit editor ->
+// item picker -> saved outfits -> item dialog -> Drive wiring -> handlers -> boot.
+
+import { T, getLang, setLang as setLangData, applyStaticTexts } from './i18n.js?v=55';
+import { CATEGORIES, COLORS, LEAVES, SEASONS, SEASON_SVG, SLOTS, groupOf, leafOf, slotOf } from './data.js?v=55';
+import { dominantColor, removeBg, suggestCategory } from './photo.js?v=55';
+import { createDrive } from './drive.js?v=55';
+
+const iconNode = svg => {
+  const t = document.createElement('template');
+  t.innerHTML = svg.trim();
+  return t.content.firstChild;
 };
 
-let lang = (() => { try { return localStorage.getItem('wardrobe-lang') || 'ru'; } catch { return 'ru'; } })();
-const T = k => I18N[lang][k] ?? I18N.ru[k] ?? k;
-
-const SEASONS = [
-  { id:'зима', name:{ru:'зима',en:'winter',de:'Winter'} },
-  { id:'весна', name:{ru:'весна',en:'spring',de:'Frühling'} },
-  { id:'лето', name:{ru:'лето',en:'summer',de:'Sommer'} },
-  { id:'осень', name:{ru:'осень',en:'autumn',de:'Herbst'} },
-];
-const seasonLabel = s => SEASONS.find(x => x.id === s)?.name[lang] ?? s;
-const SEASON_SVG = {
-  'зима': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10"/></svg>',
-  'весна': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-10"/><path d="M12 12c0-4 2.5-6.5 7-6.5 0 4.5-2.5 6.5-7 6.5z"/><path d="M12 15c0-3-2-5-5.5-5 0 3 2 5 5.5 5z"/></svg>',
-  'лето': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
-  'осень': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19C5 10 10 5 20 4c0 10-5 15-15 15z"/><path d="M5 19l8-8"/></svg>',
-};
-const iconNode = svg => { const t = document.createElement('template'); t.innerHTML = svg.trim(); return t.content.firstChild; };
-
-const CATEGORIES = [
-  { id:'casual', name:{ru:'Повседневная',en:'Casual',de:'Alltag'}, children:[
-    { id:'blazers', name:{ru:'Пиджаки',en:'Blazers',de:'Blazer'}, hint:'blazer, suit jacket' },
-    { id:'sweaters', name:{ru:'Свитера и кардиганы',en:'Sweaters & cardigans',de:'Pullover & Strickjacken'}, hint:'sweater, cardigan, knitwear' },
-    { id:'tshirts', name:{ru:'Футболки',en:'T-shirts',de:'T-Shirts'}, hint:'t-shirt' },
-    { id:'blouses', name:{ru:'Блузки',en:'Blouses',de:'Blusen'}, hint:'blouse' },
-    { id:'shirts', name:{ru:'Рубашки',en:'Shirts',de:'Hemden'}, hint:'button-up shirt' },
-    { id:'tops', name:{ru:'Топы и майки',en:'Tops & tanks',de:'Tops & Tanks'}, hint:'crop top, tank top' },
-    { id:'dresses', name:{ru:'Платья',en:'Dresses',de:'Kleider'}, hint:'dress' },
-    { id:'jumpsuits', name:{ru:'Комбинезоны',en:'Jumpsuits',de:'Overalls'}, hint:'jumpsuit' },
-    { id:'pants', name:{ru:'Брюки',en:'Trousers',de:'Hosen'}, hint:'trousers' },
-    { id:'skirts', name:{ru:'Юбки',en:'Skirts',de:'Röcke'}, hint:'skirt' },
-    { id:'jeans', name:{ru:'Джинсы',en:'Jeans',de:'Jeans'}, hint:'jeans' },
-    { id:'shorts', name:{ru:'Шорты',en:'Shorts',de:'Shorts'}, hint:'shorts' },
-    { id:'casual_other', name:{ru:'Другое',en:'Other',de:'Sonstiges'}, hint:'casual clothing' },
-  ]},
-  { id:'outer', name:{ru:'Верхняя',en:'Outerwear',de:'Oberbekleidung'}, children:[
-    { id:'jackets', name:{ru:'Куртки',en:'Jackets',de:'Jacken'}, hint:'jacket, bomber jacket' },
-    { id:'coats', name:{ru:'Пальто',en:'Coats',de:'Mäntel'}, hint:'coat, overcoat' },
-    { id:'trench', name:{ru:'Тренч',en:'Trench coat',de:'Trenchcoat'}, hint:'trench coat' },
-    { id:'furs', name:{ru:'Шубы',en:'Fur coats',de:'Pelzmäntel'}, hint:'fur coat' },
-    { id:'down', name:{ru:'Пуховики',en:'Down jackets',de:'Daunenjacken'}, hint:'down jacket, puffer jacket' },
-    { id:'windbreakers', name:{ru:'Ветровки',en:'Windbreakers',de:'Windjacken'}, hint:'windbreaker' },
-    { id:'raincoats', name:{ru:'Плащи',en:'Raincoats',de:'Regenmäntel'}, hint:'raincoat' },
-    { id:'vests', name:{ru:'Жилеты',en:'Vests',de:'Westen'}, hint:'vest, gilet' },
-    { id:'outer_other', name:{ru:'Другое',en:'Other',de:'Sonstiges'}, hint:'outerwear' },
-  ]},
-  { id:'shoes', name:{ru:'Обувь',en:'Shoes',de:'Schuhe'}, children:[
-    { id:'pumps', name:{ru:'Туфли',en:'Pumps',de:'Pumps'}, hint:'pumps, high heels' },
-    { id:'flats', name:{ru:'Балетки',en:'Ballet flats',de:'Ballerinas'}, hint:'ballet flats' },
-    { id:'loafers', name:{ru:'Лоферы',en:'Loafers',de:'Loafer'}, hint:'loafers' },
-    { id:'ankle_boots', name:{ru:'Ботинки',en:'Ankle boots',de:'Stiefeletten'}, hint:'ankle boots' },
-    { id:'half_boots', name:{ru:'Полусапоги',en:'Half boots',de:'Halbstiefel'}, hint:'half boots' },
-    { id:'boots', name:{ru:'Сапоги',en:'Boots',de:'Stiefel'}, hint:'knee-high boots' },
-    { id:'sneakers', name:{ru:'Кроссовки',en:'Sneakers',de:'Sneaker'}, hint:'sneakers' },
-    { id:'keds', name:{ru:'Кеды',en:'Canvas sneakers',de:'Canvas-Sneaker'}, hint:'canvas sneakers' },
-    { id:'sandals', name:{ru:'Сандалии',en:'Sandals',de:'Sandalen'}, hint:'sandals' },
-    { id:'slides', name:{ru:'Шлёпанцы и флип-флопы',en:'Flip-flops',de:'Flip-Flops'}, hint:'flip flops' },
-    { id:'mules', name:{ru:'Мюли',en:'Mules',de:'Mules'}, hint:'mules' },
-    { id:'espadrilles', name:{ru:'Эспадрильи',en:'Espadrilles',de:'Espadrilles'}, hint:'espadrilles' },
-    { id:'shoes_other', name:{ru:'Другое',en:'Other',de:'Sonstiges'}, hint:'shoes' },
-  ]},
-  { id:'sleep', name:{ru:'Сон',en:'Sleepwear',de:'Schlafkleidung'}, children:[
-    { id:'pajamas', name:{ru:'Пижамы',en:'Pajamas',de:'Schlafanzüge'}, hint:'pajamas' },
-    { id:'nightgowns', name:{ru:'Ночнушки',en:'Nightgowns',de:'Nachthemden'}, hint:'nightgown' },
-    { id:'robes', name:{ru:'Халаты',en:'Robes',de:'Bademäntel'}, hint:'bathrobe' },
-    { id:'loungewear', name:{ru:'Домашние костюмы',en:'Loungewear',de:'Loungewear'}, hint:'loungewear set' },
-    { id:'slippers', name:{ru:'Домашние тапочки',en:'Slippers',de:'Hausschuhe'}, hint:'slippers' },
-    { id:'sleep_other', name:{ru:'Другое',en:'Other',de:'Sonstiges'}, hint:'nightwear' },
-  ]},
-  { id:'sport', name:{ru:'Спорт',en:'Sport',de:'Sport'}, children:[
-    { id:'sport_top', name:{ru:'Верх',en:'Top',de:'Oberteil'}, hint:'sports top, athletic shirt, sports bra' },
-    { id:'sport_bottom', name:{ru:'Низ',en:'Bottom',de:'Unterteil'}, hint:'leggings, sport shorts, track pants' },
-    { id:'sport_shoes', name:{ru:'Обувь',en:'Shoes',de:'Schuhe'}, hint:'running shoes, sport sneakers' },
-    { id:'sport_gear', name:{ru:'Инвентарь',en:'Equipment',de:'Ausrüstung'}, hint:'yoga mat, water bottle, gym bag' },
-  ]},
-  { id:'underwear', name:{ru:'Нижнее бельё',en:'Underwear',de:'Unterwäsche'}, children:[
-    { id:'tights', name:{ru:'Колготки',en:'Tights',de:'Strumpfhosen'}, hint:'tights, pantyhose' },
-    { id:'stockings', name:{ru:'Чулки',en:'Stockings',de:'Strümpfe'}, hint:'stockings' },
-    { id:'socks', name:{ru:'Носки',en:'Socks',de:'Socken'}, hint:'socks' },
-    { id:'panties', name:{ru:'Трусы',en:'Panties',de:'Slips'}, hint:'underwear briefs' },
-    { id:'bras', name:{ru:'Лифчики',en:'Bras',de:'BHs'}, hint:'bra' },
-    { id:'sets', name:{ru:'Комплекты',en:'Sets',de:'Sets'}, hint:'lingerie set' },
-    { id:'bodysuits', name:{ru:'Боди',en:'Bodysuits',de:'Bodys'}, hint:'bodysuit' },
-    { id:'corsets', name:{ru:'Корсеты',en:'Corsets',de:'Korsetts'}, hint:'corset' },
-    { id:'underwear_other', name:{ru:'Другое',en:'Other',de:'Sonstiges'}, hint:'underwear' },
-  ]},
-  { id:'swim', name:{ru:'Купальник',en:'Swimwear',de:'Badebekleidung'}, children:[
-    { id:'swim_split', name:{ru:'Раздельный',en:'Bikini',de:'Bikini'}, hint:'bikini' },
-    { id:'swim_one', name:{ru:'Слитный',en:'One-piece',de:'Badeanzug'}, hint:'one-piece swimsuit' },
-    { id:'swim_cover', name:{ru:'Пляжная одежда',en:'Beachwear',de:'Strandmode'}, hint:'beach cover-up, sarong' },
-    { id:'swim_surf', name:{ru:'Костюм для серфинга',en:'Surf suit',de:'Surfanzug'}, hint:'wetsuit, surf suit' },
-    { id:'swim_other', name:{ru:'Другое',en:'Other',de:'Sonstiges'}, hint:'swimwear' },
-  ]},
-  { id:'accessories', name:{ru:'Аксессуары',en:'Accessories',de:'Accessoires'}, children:[
-    { id:'bags', name:{ru:'Сумки',en:'Bags',de:'Taschen'}, hint:'handbag' },
-    { id:'belts', name:{ru:'Пояса',en:'Belts',de:'Gürtel'}, hint:'belt' },
-    { id:'jewelry', name:{ru:'Украшения',en:'Jewelry',de:'Schmuck'}, hint:'necklace, earrings, ring' },
-    { id:'scarves', name:{ru:'Шарфы',en:'Scarves',de:'Schals'}, hint:'scarf' },
-    { id:'hats', name:{ru:'Головные уборы',en:'Hats',de:'Hüte'}, hint:'hat, beanie' },
-    { id:'gloves', name:{ru:'Перчатки',en:'Gloves',de:'Handschuhe'}, hint:'gloves' },
-    { id:'glasses', name:{ru:'Очки',en:'Sunglasses',de:'Brillen'}, hint:'sunglasses' },
-    { id:'watches', name:{ru:'Часы',en:'Watches',de:'Uhren'}, hint:'wristwatch' },
-    { id:'accessories_other', name:{ru:'Другое',en:'Other',de:'Sonstiges'}, hint:'accessory' },
-  ]},
-];
-const LEAVES = CATEGORIES.flatMap(t => t.children ? t.children : [t]);
-const cname = c => c.name[lang] ?? c.name.ru;
-const leafOf = id => LEAVES.find(l => l.id === id);
-const groupOf = id => CATEGORIES.find(t => t.id === id || t.children?.some(c => c.id === id));
+const cname = c => c.name[getLang()] ?? c.name.ru;
+const seasonLabel = id => SEASONS.find(s => s.id === id)?.name[getLang()] ?? id;
+const colorName = id => COLORS.find(c => c.id === id)?.name[getLang()] ?? '';
+const colorHex = id => COLORS.find(c => c.id === id)?.hex ?? 'transparent';
 const leafPath = id => {
   const top = groupOf(id);
   const leaf = leafOf(id);
@@ -176,37 +25,6 @@ const leafPath = id => {
   return top.id === id ? cname(top) : `${cname(top)} / ${cname(leaf)}`;
 };
 
-const COLORS = [
-  { id:'black', hex:'#141414', name:{ru:'черный',en:'black',de:'schwarz'} },
-  { id:'white', hex:'#f5f5f5', name:{ru:'белый',en:'white',de:'weiß'} },
-  { id:'gray', hex:'#808080', name:{ru:'серый',en:'grey',de:'grau'} },
-  { id:'beige', hex:'#d2bea0', name:{ru:'бежевый',en:'beige',de:'beige'} },
-  { id:'brown', hex:'#6e4628', name:{ru:'коричневый',en:'brown',de:'braun'} },
-  { id:'red', hex:'#c81e28', name:{ru:'красный',en:'red',de:'rot'} },
-  { id:'yellow', hex:'#f0d228', name:{ru:'желтый',en:'yellow',de:'gelb'} },
-  { id:'orange', hex:'#f08200', name:{ru:'оранжевый',en:'orange',de:'orange'} },
-  { id:'green', hex:'#288c46', name:{ru:'зеленый',en:'green',de:'grün'} },
-  { id:'blue', hex:'#1e3ca0', name:{ru:'синий',en:'blue',de:'blau'} },
-  { id:'pink', hex:'#f096b4', name:{ru:'розовый',en:'pink',de:'rosa'} },
-  { id:'multi', hex:'conic-gradient(#c81e28, #f0d228, #288c46, #1e3ca0, #783ca0, #c81e28)', name:{ru:'многоцветный',en:'multicolor',de:'mehrfarbig'} },
-];
-const colorName = id => COLORS.find(c => c.id === id)?.name[lang] ?? '';
-const colorHex = id => COLORS.find(c => c.id === id)?.hex ?? 'transparent';
-
-const SLOTS = ['outer', 'top', 'bottom', 'socks', 'shoes', 'acc'];
-const SLOT_BY_LEAF = {
-  blazers:'top', sweaters:'top', tshirts:'top', blouses:'top', shirts:'top', tops:'top', dresses:'top', jumpsuits:'top', sport_top:'top',
-  pants:'bottom', skirts:'bottom', jeans:'bottom', shorts:'bottom', sport_bottom:'bottom',
-  tights:'socks', stockings:'socks', socks:'socks',
-  sport_shoes:'shoes',
-};
-function slotOf(it) {
-  if (SLOT_BY_LEAF[it.catId]) return SLOT_BY_LEAF[it.catId];
-  const g = groupOf(it.catId)?.id;
-  if (g === 'outer') return 'outer';
-  if (g === 'shoes') return 'shoes';
-  return 'acc';
-}
 let outfit = { outer:[], top:[], bottom:[], socks:[], shoes:[], acc:[] };
 let outfitOn = true;
 let showSaved = false;
@@ -221,8 +39,10 @@ const OUTFIT_KEY = 'wardrobe-outfits';
 let savedOutfits = (() => { try { return JSON.parse(localStorage.getItem(OUTFIT_KEY)) || []; } catch { return []; } })();
 function saveOutfits() {
   try { localStorage.setItem(OUTFIT_KEY, JSON.stringify(savedOutfits)); } catch {}
-  Drive.pushOutfits(savedOutfits);
+  drive.pushOutfits(savedOutfits);
 }
+/* ---------- inline icons ---------- */
+
 const X_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 const inOutfit = id => SLOTS.some(s => outfit[s].includes(id));
 const PLUS_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5V19M5 12H19"/></svg>';
@@ -231,6 +51,8 @@ const CHECKBOX_ON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentCol
 const TRASH_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>';
 const WORN_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 const PENCIL_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>';
+
+/* ---------- local store (IndexedDB) ---------- */
 
 const DB = (() => {
   let p = null;
@@ -252,145 +74,18 @@ const DB = (() => {
   return {
     all: () => run('readonly', s => s.getAll()),
     putLocal: item => run('readwrite', s => s.put(item)),
-    put: async item => { await run('readwrite', s => s.put(item)); Drive.push(item); },
+    put: async item => { await run('readwrite', s => s.put(item)); pushToDrive(item); },
     delLocal: id => run('readwrite', s => s.delete(id)),
-    del: async id => { await run('readwrite', s => s.delete(id)); Drive.remove(id); },
+    del: async id => { await run('readwrite', s => s.delete(id)); drive.deleteItem(id); },
   };
 })();
 
-const BG_LIB = 'https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/dist/index.mjs';
-const TF_LIB = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.1.0';
-let bgFn = null, clf = null;
-
-const MAX_SIDE = 800;
-async function shrinkBlob(blob) {
-  try {
-    const bmp = await createImageBitmap(blob);
-    const k = Math.min(1, MAX_SIDE / Math.max(bmp.width, bmp.height));
-    const w = Math.max(1, Math.round(bmp.width * k));
-    const h = Math.max(1, Math.round(bmp.height * k));
-    const c = document.createElement('canvas');
-    c.width = w; c.height = h;
-    c.getContext('2d').drawImage(bmp, 0, 0, w, h);
-    bmp.close?.();
-    let out = await new Promise(r => c.toBlob(r, 'image/webp', 0.85));
-    if (!out || out.type !== 'image/webp') out = await new Promise(r => c.toBlob(r, 'image/png'));
-    return out || blob;
-  } catch (e) {
-    console.warn('Не удалось уменьшить фото, сохраняю как есть', e);
-    return blob;
-  }
-}
-
-async function trimBlob(blob) {
-  try {
-    const small = await shrinkBlob(blob);
-    const bmp = await createImageBitmap(small);
-    const W = bmp.width, H = bmp.height;
-    const src = document.createElement('canvas');
-    src.width = W; src.height = H;
-    const sctx = src.getContext('2d', { willReadFrequently: true });
-    sctx.drawImage(bmp, 0, 0);
-    bmp.close?.();
-    const d = sctx.getImageData(0, 0, W, H).data;
-    let minX = W, minY = H, maxX = -1, maxY = -1;
-    for (let y = 0; y < H; y++) {
-      for (let x = 0; x < W; x++) {
-        if (d[(y * W + x) * 4 + 3] > 10) {
-          if (x < minX) minX = x;
-          if (x > maxX) maxX = x;
-          if (y < minY) minY = y;
-          if (y > maxY) maxY = y;
-        }
-      }
-    }
-    if (maxX < 0) return small;
-    const pad = Math.round(Math.max(maxX - minX, maxY - minY) * 0.03);
-    const x0 = Math.max(0, minX - pad), y0 = Math.max(0, minY - pad);
-    const x1 = Math.min(W - 1, maxX + pad), y1 = Math.min(H - 1, maxY + pad);
-    const w = x1 - x0 + 1, h = y1 - y0 + 1;
-    if (w >= W * 0.98 && h >= H * 0.98) return small;
-    const c = document.createElement('canvas');
-    c.width = w; c.height = h;
-    c.getContext('2d').drawImage(src, x0, y0, w, h, 0, 0, w, h);
-    let out = await new Promise(r => c.toBlob(r, 'image/webp', 0.85));
-    if (!out || out.type !== 'image/webp') out = await new Promise(r => c.toBlob(r, 'image/png'));
-    return out || small;
-  } catch (e) {
-    console.warn('Не удалось обрезать фон, сохраняю как есть', e);
-    return shrinkBlob(blob);
-  }
-}
-
-async function removeBg(file) {
-  try {
-    bgFn ??= (await import(BG_LIB)).removeBackground;
-    return await trimBlob(await bgFn(file));
-  } catch (e) {
-    console.warn('Удаление фона недоступно, сохраняю фото как есть', e);
-    return shrinkBlob(file);
-  }
-}
-
-function loadImg(src) {
-  return new Promise((res, rej) => {
-    const img = new Image();
-    img.onload = () => res(img);
-    img.onerror = rej;
-    img.src = src;
-  });
-}
-
-async function dominantColor(blob) {
-  try {
-    const url = URL.createObjectURL(blob);
-    const img = await loadImg(url);
-    URL.revokeObjectURL(url);
-    const c = document.createElement('canvas');
-    c.width = c.height = 48;
-    const ctx = c.getContext('2d', { willReadFrequently: true });
-    ctx.drawImage(img, 0, 0, 48, 48);
-    const px = ctx.getImageData(0, 0, 48, 48).data;
-    let r = 0, g = 0, b = 0, n = 0;
-    for (let i = 0; i < px.length; i += 4) {
-      if (px[i + 3] > 200) { r += px[i]; g += px[i + 1]; b += px[i + 2]; n++; }
-    }
-    if (!n) return '';
-    const rgb = [r / n, g / n, b / n];
-    let best = '', bestD = Infinity;
-    for (const col of COLORS.filter(c => c.id !== 'multi')) {
-      const v = [1, 3, 5].map(i => parseInt(col.hex.slice(i, i + 2), 16));
-      const d = (rgb[0] - v[0]) ** 2 + (rgb[1] - v[1]) ** 2 + (rgb[2] - v[2]) ** 2;
-      if (d < bestD) { bestD = d; best = col.id; }
-    }
-    return best;
-  } catch { return ''; }
-}
-
-async function suggestCategory(blob) {
-  try {
-    clf ??= (async () => {
-      const { pipeline, env } = await import(TF_LIB);
-      env.allowLocalModels = false;
-      return pipeline('zero-shot-image-classification', 'Xenova/clip-vit-base-patch32');
-    })();
-    const model = await clf;
-    const url = URL.createObjectURL(blob);
-    try {
-      const labels = LEAVES.map(l => `a photo of ${l.hint}`);
-      const out = await model(url, labels);
-      const best = [...out].sort((a, b) => b.score - a.score)[0];
-      const leaf = LEAVES.find(l => `a photo of ${l.hint}` === best.label);
-      return { id: leaf?.id, score: best.score };
-    } finally { URL.revokeObjectURL(url); }
-  } catch { return null; }
-}
+/* ---------- shortcuts, state helpers, toast ---------- */
 
 const $ = id => document.getElementById(id);
 const filters = { q: '', cat: null, subs: [], colors: [], tags: [], fav: false, worn: 'all' };
 let items = [];
 let current = null;
-let titleKey = 'newTitle';
 const urls = new Map();
 
 const urlFor = it => {
@@ -414,32 +109,29 @@ function toast(msg, type = 'ok') {
   setTimeout(() => el.remove(), 2600);
 }
 
-function applyStaticTexts() {
-  document.documentElement.lang = lang;
-  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = T(el.dataset.i18n); });
-  document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = T(el.dataset.i18nPh); });
-  document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
-  $('dlgTitle').textContent = T(titleKey);
+function applyLangChrome() {
   document.title = T('appName');
-  $('btnCancel').setAttribute('aria-label', T('cancel'));
-  document.querySelectorAll('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', T(el.dataset.i18nAria)));
-  document.querySelectorAll('[data-i18n-title]').forEach(el => { el.title = T(el.dataset.i18nTitle); });
+  document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === getLang())));
 }
 
-function setLang(l) {
-  lang = l;
-  try { localStorage.setItem('wardrobe-lang', l); } catch {}
+function setLang(next) {
+  setLangData(next);
   applyStaticTexts();
-  fillSelects();
+  applyLangChrome();
+  buildCategoryIndex();
   buildFilters();
   renderOutfit();
   render();
 }
 
+/* ---------- language and theme ---------- */
+
 let dark = true;
 try { const saved = localStorage.getItem('wardrobe-theme'); if (saved) dark = saved === 'dark'; } catch {}
 function applyTheme() {
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.content = dark ? '#0e0e0e' : '#f4f4f2';
   $('iconMoon').hidden = dark;
   $('iconSun').hidden = !dark;
   const label = T(dark ? 'themeLight' : 'themeDark');
@@ -456,6 +148,8 @@ function tab(label, active, onClick, cls = 'tab') {
   b.onclick = onClick;
   return b;
 }
+
+/* ---------- filters and tabs ---------- */
 
 function buildTabs() {
   const tabs = $('tabs');
@@ -493,8 +187,8 @@ function buildFilterBar() {
     b.type = 'button';
     b.className = 'swatch';
     b.style.background = c.hex;
-    b.title = c.name[lang];
-    b.setAttribute('aria-label', c.name[lang]);
+    b.title = c.name[getLang()];
+    b.setAttribute('aria-label', c.name[getLang()]);
     b.setAttribute('aria-pressed', String(filters.colors.includes(c.id)));
     b.onclick = () => setFilter({ colors: filters.colors.includes(c.id) ? filters.colors.filter(x => x !== c.id) : [...filters.colors, c.id] });
     colorsBox.append(b);
@@ -547,6 +241,8 @@ function buildFilters() {
   buildFilterBar();
 }
 
+/* ---------- filter predicates ---------- */
+
 function passes(it, { cat = true, fav = true } = {}) {
   const q = filters.q.trim().toLowerCase();
   return (!cat || matchCat(it, filters.cat))
@@ -556,10 +252,6 @@ function passes(it, { cat = true, fav = true } = {}) {
     && (!fav || !filters.fav || it.fav)
     && (filters.worn === 'all' || (filters.worn === 'worn') === !!it.worn)
     && (!q || [it.name, leafPath(it.catId), colorName(it.color), ...it.tags].join(' ').toLowerCase().includes(q));
-}
-
-function isFiltered() {
-  return !!filters.q.trim() || filters.colors.length > 0 || filters.tags.length > 0 || filters.worn !== 'all';
 }
 
 function outfitMatches(o) {
@@ -588,6 +280,8 @@ async function toggleFav(it) {
   render();
   toast(T(it.fav ? 'favAdded' : 'favRemoved'));
 }
+
+/* ---------- rendering: toolbar, grid, cards ---------- */
 
 function syncToolbar() {
   const favOn = !showSaved && !!filters.fav;
@@ -751,6 +445,8 @@ function toggleOutfitWorn(o) {
   toast(T(o.worn ? 'outfitWornAdded' : 'outfitWornRemoved'), 'ok');
 }
 
+/* ---------- saved outfits: selection and cards ---------- */
+
 function toggleSelOutfit(id) {
   if (selOutfits.has(id)) selOutfits.delete(id); else selOutfits.add(id);
   renderSaved();
@@ -898,6 +594,8 @@ function toggleOutfitItem(it, quiet) {
   render();
 }
 
+/* ---------- outfit editor: board ---------- */
+
 const BOARD_GROUPS = [
   { id: 'top', label: 'slotTop', slots: ['top'] },
   { id: 'bottom', label: 'slotBottom', slots: ['bottom'] },
@@ -978,6 +676,7 @@ function renderOutfit() {
 }
 
 /* ---------- item picker ---------- */
+
 function pickMatches(it) {
   if (pickGroup !== 'all') {
     const g = BOARD_GROUPS.find(x => x.id === pickGroup);
@@ -1053,6 +752,8 @@ function openPicker(groupId) {
 }
 
 /* ---------- outfit editor: new + existing ---------- */
+/* ---------- outfit editor: state ---------- */
+
 function syncEditorChrome() {
   const o = editingId ? savedOutfits.find(x => x.id === editingId) : null;
   $('outfitTitle').textContent = o ? T('editOutfit') : (editorPop ? T('newOutfit') : T('outfitTitle'));
@@ -1130,20 +831,7 @@ function saveEditor() {
   render();
 }
 
-function fillSelects() {
-  const sel = $('fCat');
-  const keep = sel.value;
-  sel.innerHTML = `<option value="">${T('chooseCat')}</option>`;
-  for (const top of CATEGORIES) {
-    if (top.children) {
-      const g = document.createElement('optgroup');
-      g.label = cname(top);
-      for (const c of top.children) g.append(new Option(cname(c), c.id));
-      sel.append(g);
-    } else sel.append(new Option(cname(top), top.id));
-  }
-  sel.value = keep;
-
+function buildCategoryIndex() {
   CAT_LIST.length = 0;
   CAT_LABEL.clear();
   const shortCount = new Map();
@@ -1158,10 +846,11 @@ function fillSelects() {
     if (top.children) for (const c of top.children) add(c, top);
     else add(top, null);
   }
-  setCatValue(sel.value);
-
+  setCatValue($('fCat').value);
   buildDialogColors();
 }
+
+/* ---------- category combo ---------- */
 
 const CAT_LABEL = new Map();
 const CAT_LIST = [];
@@ -1216,15 +905,17 @@ function pickCat(id) {
 }
 
 function moveCat(step) {
-  const items = [...catUl().querySelectorAll('li[data-id]')];
-  if (!items.length) return;
-  catActive = (catActive + step + items.length) % items.length;
-  items.forEach((li, i) => li.setAttribute('aria-selected', String(i === catActive)));
-  catInput().setAttribute('aria-activedescendant', items[catActive].id);
-  items[catActive].scrollIntoView({ block: 'nearest' });
+  const rows = [...catUl().querySelectorAll('li[data-id]')];
+  if (!rows.length) return;
+  catActive = (catActive + step + rows.length) % rows.length;
+  rows.forEach((li, i) => li.setAttribute('aria-selected', String(i === catActive)));
+  catInput().setAttribute('aria-activedescendant', rows[catActive].id);
+  rows[catActive].scrollIntoView({ block: 'nearest' });
 }
 
 let dlgSeasons = [];
+/* ---------- item dialog: colour and seasons ---------- */
+
 function buildDialogColors() {
   const box = $('fColorPick');
   box.innerHTML = '';
@@ -1234,8 +925,8 @@ function buildDialogColors() {
     b.className = 'swatch';
     b.dataset.id = c.id;
     b.style.background = c.hex;
-    b.title = c.name[lang];
-    b.setAttribute('aria-label', c.name[lang]);
+    b.title = c.name[getLang()];
+    b.setAttribute('aria-label', c.name[getLang()]);
     b.onclick = () => setColor($('fColor').value === c.id ? '' : c.id);
     box.append(b);
   }
@@ -1361,6 +1052,8 @@ function showTagSuggestions() {
   highlightTagSuggestion(-1);
 }
 
+/* ---------- item dialog: form and tags ---------- */
+
 function setForm(v) {
   $('fName').value = v.name || '';
   setCatValue(v.catId || '');
@@ -1388,10 +1081,12 @@ function setBusy(busy, msg = '') {
   $('form').querySelectorAll('input, select').forEach(el => el.disabled = busy);
 }
 
+/* ---------- item dialog: open and photos ---------- */
+
 function openEditor(it) {
   current = { ...it };
-  titleKey = 'editTitle';
-  $('dlgTitle').textContent = T(titleKey);
+  $('dlgTitle').dataset.i18n = 'editTitle';
+  $('dlgTitle').textContent = T('editTitle');
   $('pvCut').src = urlFor(it);
   $('fHint').textContent = '';
   $('btnDelete').hidden = false;
@@ -1403,8 +1098,8 @@ function openEditor(it) {
 async function startNew(file) {
   const draft = { id: null, name: '', catId: '', color: '', tags: [], fav: false };
   current = draft;
-  titleKey = 'newTitle';
-  $('dlgTitle').textContent = T(titleKey);
+  $('dlgTitle').dataset.i18n = 'newTitle';
+  $('dlgTitle').textContent = T('newTitle');
   $('pvCut').removeAttribute('src');
   $('fHint').textContent = '';
   $('btnDelete').hidden = true;
@@ -1420,7 +1115,7 @@ async function startNew(file) {
   $('pvCut').src = URL.createObjectURL(blob);
 
   draft.color = await dominantColor(blob);
-  const s = await suggestCategory(blob);
+  const s = await suggestCategory(blob, LEAVES);
   if (current !== draft) return;
   if (s?.id) {
     draft.catId = s.id;
@@ -1443,7 +1138,6 @@ async function replacePhoto(f, target) {
   toast(T('photoGot'));
   showPhotoBusy(true);
   setBusy(true);
-  showPhotoBusy(true);
   try {
     const blob = await removeBg(f);
     if (current !== target) return;
@@ -1458,216 +1152,63 @@ async function replacePhoto(f, target) {
   }
 }
 
-const GDRIVE = {
-  clientId: '625194071268-jjriu70c3ojaogm22a9r7tt62mc4bv3m.apps.googleusercontent.com',
-  folder: 'WardrobeApp',
-  scope: 'https://www.googleapis.com/auth/drive.file',
-};
+/* ---------- drive wiring ---------- */
 
-const Drive = (() => {
-  const API = 'https://www.googleapis.com/drive/v3/files';
-  const UPLOAD = 'https://www.googleapis.com/upload/drive/v3/files';
-  let token = null;
-  let tokenClient = null;
-  let folderId = null;
+const WELCOME_KEY = 'wardrobe-welcome-done';
 
-  const configured = () => !!GDRIVE.clientId && !GDRIVE.clientId.startsWith('PASTE_');
-  const signedIn = () => !!token;
+function syncDriveButton() {
+  const button = $('btnDrive');
+  const label = button.querySelector('span');
+  button.classList.toggle('is-on', drive.signedIn());
+  label.dataset.i18n = drive.signedIn() ? 'driveOut' : 'driveIn';
+  label.textContent = T(label.dataset.i18n);
+}
 
-  function setButton() {
-    const b = $('btnDrive');
-    if (!b) return;
-    b.classList.toggle('is-on', signedIn());
-    const sp = b.querySelector('span');
-    sp.dataset.i18n = signedIn() ? 'driveOut' : 'driveIn';
-    sp.textContent = T(sp.dataset.i18n);
-  }
+async function pushToDrive(item) {
+  const imgName = await drive.pushItem(item);
+  if (!imgName || imgName === item.imgName) return;
+  item.imgName = imgName;
+  const i = items.findIndex(x => x.id === item.id);
+  if (i >= 0) items[i] = { ...items[i], imgName };
+}
 
-  function ensureClient() {
-    if (tokenClient) return true;
-    if (!configured()) { toast(T('driveNoId'), 'error'); return false; }
-    if (!window.google?.accounts?.oauth2) { toast(T('driveNoLib'), 'error'); return false; }
-    tokenClient = google.accounts.oauth2.initTokenClient({
-      client_id: GDRIVE.clientId,
-      scope: GDRIVE.scope,
-      callback: async resp => {
-        if (resp.error) { toast('Google: ' + resp.error, 'error'); return; }
-        token = resp.access_token;
-        setButton();
-        toast(T('driveInDone'), 'ok');
-        try { await syncFromDrive(); }
-        catch (e) { toast('Drive: ' + e.message, 'error'); }
-      },
-    });
-    return true;
-  }
+async function syncFromDrive() {
+  await drive.pull();
+  items = await DB.all();
+  const remote = (await drive.readOutfits()) || [];
+  const ids = new Set(remote.map(o => o.id));
+  savedOutfits = [...remote, ...savedOutfits.filter(o => !ids.has(o.id))];
+  saveOutfits();
+  buildFilters();
+  renderOutfit();
+  render();
+}
 
-  function signIn() { if (ensureClient()) tokenClient.requestAccessToken(); }
+const drive = createDrive({
+  t: T,
+  toast,
+  db: DB,
+  onChange: syncDriveButton,
+  onSignedIn: async () => {
+    toast(T('driveInDone'), 'ok');
+    await syncFromDrive();
+  },
+  dropUrl,
+});
 
-  function signOut() {
-    token = null;
-    folderId = null;
-    setButton();
-  }
+function dismissWelcome() {
+  try { localStorage.setItem(WELCOME_KEY, '1'); } catch {}
+  $('welcomeDlg').close();
+}
 
-  async function req(url, opts = {}) {
-    if (!token) throw new Error(T('driveNeedSignIn'));
-    const res = await fetch(url, { ...opts, headers: { Authorization: 'Bearer ' + token, ...(opts.headers || {}) } });
-    if (res.status === 401) { signOut(); throw new Error(T('driveNeedSignIn')); }
-    if (!res.ok) throw new Error('Drive ' + res.status + ': ' + (await res.text()).slice(0, 200));
-    return res;
-  }
+// The sign-in hint is shown once and only while the user is signed out.
+function maybeShowWelcome() {
+  if (drive.signedIn()) return;
+  try { if (localStorage.getItem(WELCOME_KEY)) return; } catch { return; }
+  $('welcomeDlg').showModal();
+}
 
-  async function list(query) {
-    let out = [], pt = '';
-    do {
-      const url = `${API}?q=${encodeURIComponent(query)}&fields=${encodeURIComponent('nextPageToken,files(id,name)')}&pageSize=1000`
-        + (pt ? `&pageToken=${encodeURIComponent(pt)}` : '');
-      const r = await (await req(url)).json();
-      out = out.concat(r.files || []);
-      pt = r.nextPageToken || '';
-    } while (pt);
-    return out;
-  }
-
-  async function folder() {
-    if (folderId) return folderId;
-    const found = await list(`name='${GDRIVE.folder}' and mimeType='application/vnd.google-apps.folder' and trashed=false`);
-    if (found.length) return (folderId = found[0].id);
-    const r = await req(`${API}?fields=id`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name: GDRIVE.folder, mimeType: 'application/vnd.google-apps.folder' }),
-    });
-    return (folderId = (await r.json()).id);
-  }
-
-  async function findByName(name) {
-    const fid = await folder();
-    const r = await list(`name='${name}' and '${fid}' in parents and trashed=false`);
-    return r[0];
-  }
-
-  async function createFile(name, mime, body) {
-    const fid = await folder();
-    const boundary = 'wd' + Date.now().toString(36) + Math.random().toString(36).slice(2);
-    const payload = new Blob([
-      `--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n`,
-      JSON.stringify({ name, parents: [fid] }),
-      `\r\n--${boundary}\r\nContent-Type: ${mime}\r\n\r\n`,
-      body,
-      `\r\n--${boundary}--`,
-    ]);
-    const r = await req(`${UPLOAD}?uploadType=multipart&fields=id`, {
-      method: 'POST',
-      headers: { 'Content-Type': `multipart/related; boundary=${boundary}` },
-      body: payload,
-    });
-    return (await r.json()).id;
-  }
-
-  async function updateFile(fileId, mime, body) {
-    await req(`${UPLOAD}/${fileId}?uploadType=media`, { method: 'PATCH', headers: { 'Content-Type': mime }, body });
-  }
-
-  async function readOutfits() {
-    const f = await findByName('outfits.json');
-    if (!f) return null;
-    return await (await req(`${API}/${f.id}?alt=media`)).json();
-  }
-
-  async function writeOutfits(list) {
-    const body = JSON.stringify(list);
-    const existing = await findByName('outfits.json');
-    if (existing) await updateFile(existing.id, 'application/json', body);
-    else await createFile('outfits.json', 'application/json', body);
-  }
-
-  let outfitChain = Promise.resolve();
-  function pushOutfits(list) {
-    if (!signedIn()) return Promise.resolve();
-    outfitChain = outfitChain
-      .then(() => writeOutfits(list))
-      .catch(e => toast('Drive: ' + e.message, 'error'));
-    return outfitChain;
-  }
-
-  async function push(item) {
-    if (!signedIn()) return;
-    try {
-      const fid = await folder();
-      let imgName = item.imgName;
-      if (!imgName) {
-        imgName = `img-${item.id}-${Date.now()}`;
-        const old = await list(`name contains 'img-${item.id}-' and '${fid}' in parents and trashed=false`);
-        await createFile(imgName, item.blob.type || 'image/jpeg', item.blob);
-        for (const f of old) await req(`${API}/${f.id}`, { method: 'DELETE' });
-      }
-      const meta = { ...item, imgName };
-      delete meta.blob;
-      const body = JSON.stringify(meta);
-      const existing = await findByName(`${item.id}.json`);
-      if (existing) await updateFile(existing.id, 'application/json', body);
-      else await createFile(`${item.id}.json`, 'application/json', body);
-      if (imgName !== item.imgName) {
-        await DB.putLocal({ ...item, imgName });
-        const i = items.findIndex(x => x.id === item.id);
-        if (i >= 0) items[i] = { ...items[i], imgName };
-      }
-    } catch (e) { toast('Drive: ' + e.message, 'error'); }
-  }
-
-  async function remove(id) {
-    if (!signedIn()) return;
-    try {
-      const fid = await folder();
-      const files = await list(`(name='${id}.json' or name contains 'img-${id}-') and '${fid}' in parents and trashed=false`);
-      for (const f of files) await req(`${API}/${f.id}`, { method: 'DELETE' });
-    } catch (e) { toast('Drive: ' + e.message, 'error'); }
-  }
-
-  async function pull() {
-    const fid = await folder();
-    const files = await list(`'${fid}' in parents and trashed=false`);
-    const remote = [];
-    for (const m of files.filter(f => f.name.endsWith('.json') && f.name !== 'outfits.json')) {
-      const data = await (await req(`${API}/${m.id}?alt=media`)).json();
-      const imgFile = files.find(f => f.name === data.imgName);
-      if (imgFile) remote.push({ data, imgFile });
-    }
-    const ids = new Set(remote.map(r => r.data.id));
-    const locals = await DB.all();
-    for (const it of locals) {
-      if (!ids.has(it.id)) await push({ ...it });
-    }
-    for (const { data, imgFile } of remote) {
-      const local = locals.find(x => x.id === data.id);
-      if (local && local.imgName === data.imgName) {
-        await DB.putLocal({ ...local, ...data, blob: local.blob });
-      } else {
-        const blob = await (await req(`${API}/${imgFile.id}?alt=media`)).blob();
-        await DB.putLocal({ ...data, blob });
-        dropUrl(data.id);
-      }
-    }
-  }
-
-  async function syncFromDrive() {
-    await pull();
-    items = await DB.all();
-    const remote = (await readOutfits()) || [];
-    const ids = new Set(remote.map(o => o.id));
-    savedOutfits = [...remote, ...savedOutfits.filter(o => !ids.has(o.id))];
-    saveOutfits();
-    buildFilters();
-    renderOutfit();
-    render();
-    if (showSaved) renderSaved();
-  }
-
-  setButton();
-  return { signIn, signOut, signedIn, push, remove, pushOutfits, pullOutfits: readOutfits };
-})();
+/* ---------- DOM handlers ---------- */
 
 document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => setLang(b.dataset.lang));
 $('btnTheme').onclick = () => {
@@ -1827,12 +1368,12 @@ $('fileInput').onchange = e => {
 };
 $('search').oninput = e => setFilter({ q: e.target.value });
 $('btnDrive').onclick = () => {
-  if (!Drive.signedIn()) return Drive.signIn();
-  Drive.signOut();
+  if (!drive.signedIn()) return drive.signIn();
+  drive.signOut();
   toast(T('driveOutDone'), 'ok');
 };
-$('welcomeIn').onclick = () => { $('welcomeDlg').close(); Drive.signIn(); };
-$('welcomeLater').onclick = () => $('welcomeDlg').close();
+$('welcomeIn').onclick = () => { dismissWelcome(); drive.signIn(); };
+$('welcomeLater').onclick = dismissWelcome;
 
 $('dTags').addEventListener('input', showTagSuggestions);
 $('dTags').addEventListener('blur', () => { commitTagInput(); });
@@ -1865,14 +1406,18 @@ $('dTags').addEventListener('keydown', e => {
   }
 });
 
+/* ---------- boot ---------- */
+
 applyTheme();
 applyStaticTexts();
-$('welcomeDlg').showModal();
-fillSelects();
+applyLangChrome();
+syncDriveButton();
+buildCategoryIndex();
 syncOutfitPanel();
 buildFilters();
 render();
 renderOutfit();
+maybeShowWelcome();
 DB.all()
   .then(async all => {
     const LEGACY = { outer:'outer_other', shoes:'shoes_other', sleep:'sleep_other', swim:'swim_other' };
