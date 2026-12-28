@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Creative Universe · apps</title>
+<meta name="description" content="Every app of my creative universe in one place: wardrobe, recipes, cycle, self-care, planner, plants, songs and books.">
+<meta name="theme-color" content="#141320">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Creative">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="/shared/brand.css">
+<link rel="stylesheet" href="launcher.css">
+</head>
+<body>
+
+<a class="skip" href="#grid">Skip to apps</a>
+
+<header class="top">
+  <div class="wrap bar">
+    <div class="titles">
+      <span class="kicker" data-i18n="kicker">My personal</span>
+      <h1>Creative Universe</h1>
+    </div>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="de" aria-pressed="false">DE</button>
+      <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <p class="lede" data-i18n="lede">Small apps for everyday life. Pick one — nothing to install, your data stays in your own Google Drive.</p>
+
+    <ul class="apps" id="grid" aria-label="Apps"></ul>
+    <p class="empty" id="empty" hidden data-i18n="empty">Could not load the app list.</p>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap site-foot-in">
+    <div>© <span id="year"></span> Olga Schubert · oschubertt</div>
+    <nav aria-label="Legal" data-i18n-attr="aria-label:footer_legal">
+      <a href="/impressum.html" data-i18n="nav_impressum">Impressum</a>
+      <a href="/datenschutz.html" data-i18n="nav_datenschutz">Datenschutz</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="launcher.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+html{scrollbar-gutter:stable}
+
+/* Editorial palette for the portal pages: landing, project pages, legal pages, launcher.
+ * Apps load this file only for .site-foot and the shared page chrome; their own
+ * visual language still comes from theme.css and --p-* tokens.
+ * Values match css/styles.css of the landing; change them here first, then there. */
+
+:root{
+  --brand-cream:#faf8f3;
+  --brand-dark:#2c2b35;
+  --brand-dark-2:#3a3945;
+  --brand-pink:#f4c6d6;
+  --brand-coral:#f7879b;
+  --brand-yellow:#f2d46b;
+  --brand-ink:#2b2a33;
+  --brand-muted:#6e6b78;
+  --brand-line:rgba(43,42,51,.12);
+  --brand-max:1120px;
+  --brand-font:'Manrope',system-ui,sans-serif;
+}
+
+.brand-wrap{max-width:var(--brand-max);margin:0 auto;padding:0 clamp(1.25rem,4vw,2.5rem)}
+.brand-kicker{font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--brand-muted)}
+.brand-btn{
+  display:inline-flex;align-items:center;gap:.5rem;
+  font:600 .92rem/1 var(--brand-font);
+  padding:.95rem 1.4rem;border-radius:999px;
+  background:var(--brand-coral);color:var(--brand-dark);
+  border:0;cursor:pointer;transition:transform .2s,filter .2s;
+}
+.brand-btn:hover{transform:translateY(-1px);filter:brightness(1.03)}
+.brand-btn--dark{background:var(--brand-dark);color:var(--brand-cream)}
+.brand-btn--ghost{background:transparent;border:1.5px solid var(--brand-line);color:var(--brand-ink)}
+
+/* ---------- page bar: project pages and legal pages ---------- */
+/* Overrides the landing's `header{...}` rule when used on <header class="brand-bar">. */
+
+.brand-bar{
+  position:sticky;top:0;z-index:20;
+  display:block;justify-content:flex-start;text-align:left;
+  padding:0;pointer-events:auto;
+  background:color-mix(in srgb, var(--brand-cream) 88%, transparent);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--brand-line);
+}
+.brand-bar-in{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:60px}
+.brand-back{font-size:.9rem;font-weight:600;color:var(--brand-muted);transition:color .2s}
+.brand-back:hover{color:var(--brand-ink)}
+.brand-lang{display:flex;gap:2px;margin:0;padding:3px;border:1px solid var(--brand-line);border-radius:999px}
+.brand-lang button{
+  font:inherit;font-size:.72rem;font-weight:700;letter-spacing:.05em;
+  padding:5px 10px;border:0;border-radius:999px;background:transparent;
+  color:var(--brand-muted);cursor:pointer;
+}
+.brand-lang button[aria-pressed="true"]{background:var(--brand-dark);color:var(--brand-cream)}
+.brand-lang button:focus-visible{outline:2px solid var(--brand-coral);outline-offset:2px}
+
+/* ---------- footer: one for the whole portal ---------- */
+/* Markup is identical on every page: copyright left, Impressum + Datenschutz right.
+   Pages only point --sf-* at their own palette; geometry lives here once. */
+
+.site-foot{
+  margin-top:auto;
+  border-top:1px solid var(--sf-line, var(--brand-line));
+  padding:2.2rem 0;
+  font-size:.875rem;
+  color:var(--sf-muted, var(--brand-muted));
+}
+/* The footer inner reuses the page's own container class (.wrap / .brand-wrap),
+   so it can never drift from the text column: same rule, same element. */
+.site-foot-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 1.5rem}
+.site-foot nav{display:flex;flex-wrap:wrap;align-items:center;gap:1.4rem}
+.site-foot a{color:inherit;text-decoration:none}
+.site-foot a:hover{color:var(--sf-ink, var(--brand-ink))}
+.site-foot a:focus-visible{outline:2px solid var(--sf-focus, var(--brand-coral));outline-offset:3px;border-radius:4px}
+
+@media (max-width:640px){
+  .site-foot{padding:1.75rem 0}
+  .site-foot-in{gap:.6rem 1.2rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .site-foot a{transition:none}
+}

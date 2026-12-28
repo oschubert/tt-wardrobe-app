@@ -1,0 +1,251 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-28",
+  "apps": [
+    {
+      "id": "wardrobe-app",
+      "path": "/wardrobe-app/app/",
+      "status": "live",
+      "icon": "hanger",
+      "accent": "#111111",
+      "kind": {
+        "en": "App",
+        "de": "App",
+        "ru": "Приложение"
+      },
+      "title": {
+        "en": "Wardrobe",
+        "de": "Kleiderschrank",
+        "ru": "Гардероб"
+      },
+      "desc": {
+        "en": "Outfits, categories and your own photos",
+        "de": "Outfits, Kategorien und eigene Fotos",
+        "ru": "Образы, категории и твои фото"
+      },
+      "cta": {
+        "en": "Open",
+        "de": "Öffnen",
+        "ru": "Открыть"
+      },
+      "project": "/wardrobe-app/"
+    },
+    {
+      "id": "recipes-app",
+      "path": "/recipes-app/",
+      "status": "soon",
+      "icon": "pot",
+      "accent": "#c8622d",
+      "kind": {
+        "en": "App",
+        "de": "App",
+        "ru": "Приложение"
+      },
+      "title": {
+        "en": "Recipes",
+        "de": "Rezepte",
+        "ru": "Рецепты"
+      },
+      "desc": {
+        "en": "Tested in my own kitchen",
+        "de": "In meiner eigenen Küche getestet",
+        "ru": "Проверено на моей кухне"
+      },
+      "cta": {
+        "en": "Cook",
+        "de": "Kochen",
+        "ru": "Готовить"
+      }
+    },
+    {
+      "id": "cycle-app",
+      "path": "/cycle-app/",
+      "status": "soon",
+      "icon": "moon",
+      "accent": "#b0396b",
+      "kind": {
+        "en": "App",
+        "de": "App",
+        "ru": "Приложение"
+      },
+      "title": {
+        "en": "Cycle",
+        "de": "Zyklus",
+        "ru": "Цикл"
+      },
+      "desc": {
+        "en": "Calendar, phases and notes",
+        "de": "Kalender, Phasen und Notizen",
+        "ru": "Календарь, фазы и заметки"
+      },
+      "cta": {
+        "en": "Open",
+        "de": "Öffnen",
+        "ru": "Открыть"
+      }
+    },
+    {
+      "id": "selfcare-app",
+      "path": "/selfcare-app/",
+      "status": "soon",
+      "icon": "leaf",
+      "accent": "#7d8f6a",
+      "kind": {
+        "en": "App",
+        "de": "App",
+        "ru": "Приложение"
+      },
+      "title": {
+        "en": "Self-care",
+        "de": "Selbstfürsorge",
+        "ru": "Уход за собой"
+      },
+      "desc": {
+        "en": "Routines and small habits",
+        "de": "Routinen und kleine Gewohnheiten",
+        "ru": "Ритуалы и маленькие привычки"
+      },
+      "cta": {
+        "en": "Open",
+        "de": "Öffnen",
+        "ru": "Открыть"
+      }
+    },
+    {
+      "id": "planner-app",
+      "path": "/planner-app/",
+      "status": "soon",
+      "icon": "calendar",
+      "accent": "#4f6fd8",
+      "kind": {
+        "en": "App",
+        "de": "App",
+        "ru": "Приложение"
+      },
+      "title": {
+        "en": "Planner",
+        "de": "Planer",
+        "ru": "Планер"
+      },
+      "desc": {
+        "en": "Days, weeks, one calm list",
+        "de": "Tage, Wochen, eine ruhige Liste",
+        "ru": "Дни, недели, один спокойный список"
+      },
+      "cta": {
+        "en": "Open",
+        "de": "Öffnen",
+        "ru": "Открыть"
+      }
+    },
+    {
+      "id": "plants-app",
+      "path": "/plants-app/",
+      "status": "soon",
+      "icon": "flower",
+      "accent": "#4f9a6a",
+      "kind": {
+        "en": "App",
+        "de": "App",
+        "ru": "Приложение"
+      },
+      "title": {
+        "en": "Plants",
+        "de": "Pflanzen",
+        "ru": "Растения"
+      },
+      "desc": {
+        "en": "Watering, light and growth",
+        "de": "Gießen, Licht und Wachstum",
+        "ru": "Полив, свет и рост"
+      },
+      "cta": {
+        "en": "Open",
+        "de": "Öffnen",
+        "ru": "Открыть"
+      }
+    },
+    {
+      "id": "songs-app",
+      "path": "/songs-app/",
+      "status": "soon",
+      "icon": "note",
+      "accent": "#e0b23a",
+      "kind": {
+        "en": "Music",
+        "de": "Musik",
+        "ru": "Музыка"
+      },
+      "title": {
+        "en": "Songs",
+        "de": "Songs",
+        "ru": "Песни"
+      },
+      "desc": {
+        "en": "Demos and finished tracks",
+        "de": "Demos und fertige Tracks",
+        "ru": "Демо и готовые треки"
+      },
+      "cta": {
+        "en": "Listen",
+        "de": "Hören",
+        "ru": "Слушать"
+      }
+    },
+    {
+      "id": "books-app",
+      "path": "/books-app/",
+      "status": "soon",
+      "icon": "book",
+      "accent": "#c9a27e",
+      "kind": {
+        "en": "Writing",
+        "de": "Schreiben",
+        "ru": "Тексты"
+      },
+      "title": {
+        "en": "Books",
+        "de": "Bücher",
+        "ru": "Книги"
+      },
+      "desc": {
+        "en": "Stories I am writing",
+        "de": "Geschichten, die ich schreibe",
+        "ru": "Истории, которые я пишу"
+      },
+      "cta": {
+        "en": "Read",
+        "de": "Lesen",
+        "ru": "Читать"
+      }
+    },
+    {
+      "id": "youtube",
+      "path": "https://youtube.com/@yourchannel",
+      "external": true,
+      "status": "live",
+      "icon": "play",
+      "accent": "#e8674f",
+      "kind": {
+        "en": "Video",
+        "de": "Video",
+        "ru": "Видео"
+      },
+      "title": {
+        "en": "YouTube",
+        "de": "YouTube",
+        "ru": "YouTube"
+      },
+      "desc": {
+        "en": "Devlogs and behind the scenes",
+        "de": "Devlogs und Blick hinter die Kulissen",
+        "ru": "Девлоги и закулисье"
+      },
+      "cta": {
+        "en": "Watch",
+        "de": "Ansehen",
+        "ru": "Смотреть"
+      }
+    }
+  ]
+}

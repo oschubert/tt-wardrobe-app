@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/png" href="/icons/favicon-32.png">
+<title>Datenschutz · Olga Schubert</title>
+<meta name="description" content="Datenschutz for Olga Schubert's creative universe." />
+<link rel="stylesheet" href="/shared/brand.css">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="brand-bar">
+  <div class="brand-wrap brand-bar-in">
+    <a class="brand-back" href="index.html">← <span data-i18n="bar_home">Creative Universe</span></a>
+    <div class="brand-lang" role="group" data-i18n-attr="aria-label:lang_label">
+      <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+      <button type="button" data-set-lang="de" aria-pressed="false">DE</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="datenschutz" class="legal legal-page">
+    <div class="wrap">
+      <h2 data-i18n="ds_title">Privacy policy</h2>
+      <p data-i18n-html="ds_controller"><b>Controller:</b> Olga Schubert, address as in the Impressum.</p>
+      <p data-i18n="ds_scope">This policy applies to all apps published on oschubertt.com.</p>
+      <p data-i18n-html="ds_hosting"><b>Hosting:</b> [hosting provider and address].</p>
+      <p data-i18n-html="ds_font"><b>Font:</b> The Manrope typeface is loaded locally.</p>
+      <p data-i18n-html="ds_links"><b>External links:</b> The site links to YouTube and Patreon.</p>
+      <p data-i18n-html="ds_rights"><b>Your rights:</b> You have the right to access, correction, erasure and restriction of processing.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap site-foot-in">
+    <div>© <span id="year"></span> Olga Schubert · oschubertt</div>
+    <nav aria-label="Legal" data-i18n-attr="aria-label:footer_legal">
+      <a href="/impressum.html" data-i18n="nav_impressum">Impressum</a>
+      <a href="/datenschutz.html" data-i18n="nav_datenschutz">Datenschutz</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="js/i18n.js"></script>
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>

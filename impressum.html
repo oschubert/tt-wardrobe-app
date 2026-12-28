@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/png" href="/icons/favicon-32.png">
+<title>Impressum · Olga Schubert</title>
+<meta name="description" content="Impressum for Olga Schubert's creative universe." />
+<link rel="stylesheet" href="/shared/brand.css">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="brand-bar">
+  <div class="brand-wrap brand-bar-in">
+    <a class="brand-back" href="index.html">← <span data-i18n="bar_home">Creative Universe</span></a>
+    <div class="brand-lang" role="group" data-i18n-attr="aria-label:lang_label">
+      <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+      <button type="button" data-set-lang="de" aria-pressed="false">DE</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="impressum" class="legal legal-page">
+    <div class="wrap">
+      <h2 data-i18n="imp_title">Legal notice</h2>
+      <p data-i18n="imp_1">Information according to § 5 TMG (German Telemedia Act)</p>
+      <p data-i18n="imp_scope">This legal notice applies to all apps published on oschubertt.com.</p>
+      <p data-i18n-html="imp_address">Olga Schubert<br>[Street and number]<br>[Postcode and city]<br>Germany</p>
+      <p data-i18n="imp_contact">Contact: [email address]</p>
+      <p data-i18n="imp_resp">Responsible for content according to § 18 (2) MStV: Olga Schubert, address as above.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap site-foot-in">
+    <div>© <span id="year"></span> Olga Schubert · oschubertt</div>
+    <nav aria-label="Legal" data-i18n-attr="aria-label:footer_legal">
+      <a href="/impressum.html" data-i18n="nav_impressum">Impressum</a>
+      <a href="/datenschutz.html" data-i18n="nav_datenschutz">Datenschutz</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="js/i18n.js"></script>
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>

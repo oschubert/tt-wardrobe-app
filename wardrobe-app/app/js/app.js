@@ -3,10 +3,10 @@
 // Layout: inline icons -> local store -> filters -> cards -> outfit editor ->
 // item picker -> saved outfits -> item dialog -> Drive wiring -> handlers -> boot.
 
-import { T, getLang, setLang as setLangData, applyStaticTexts } from './i18n.js?v=55';
-import { CATEGORIES, COLORS, LEAVES, SEASONS, SEASON_SVG, SLOTS, groupOf, leafOf, slotOf } from './data.js?v=55';
-import { dominantColor, removeBg, suggestCategory } from './photo.js?v=55';
-import { createDrive } from './drive.js?v=55';
+import { T, getLang, setLang as setLangData, applyStaticTexts } from './i18n.js?v=56';
+import { CATEGORIES, COLORS, LEAVES, SEASONS, SEASON_SVG, SLOTS, groupOf, leafOf, slotOf } from './data.js?v=56';
+import { dominantColor, removeBg, suggestCategory } from './photo.js?v=56';
+import { createDrive } from './drive.js?v=56';
 
 const iconNode = svg => {
   const t = document.createElement('template');
@@ -1175,10 +1175,12 @@ async function pushToDrive(item) {
 async function syncFromDrive() {
   await drive.pull();
   items = await DB.all();
-  const remote = (await drive.readOutfits()) || [];
-  const ids = new Set(remote.map(o => o.id));
-  savedOutfits = [...remote, ...savedOutfits.filter(o => !ids.has(o.id))];
-  saveOutfits();
+  // the adapter already merged remote + local by version and dropped tombstones
+  const remote = await drive.readOutfits();
+  if (Array.isArray(remote)) {
+    savedOutfits = remote;
+    saveOutfits();
+  }
   buildFilters();
   renderOutfit();
   render();

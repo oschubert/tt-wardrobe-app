@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wardrobe · Creative Universe</title>
+<script src="https://accounts.google.com/gsi/client" async></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23111111' d='M8 3 L3 6 L5 10 L7 9 V20 H17 V9 L19 10 L21 6 L16 3 C15.5 4.5 14 5.5 12 5.5 C10 5.5 8.5 4.5 8 3 Z'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem('wardrobe-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="stylesheet" href="/shared/brand.css">
+<link rel="stylesheet" href="css/styles.css?v=57">
+<meta name="theme-color" content="#0e0e0e">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Wardrobe">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 24 24" aria-hidden="true">
+      <path class="mark" d="M8 3 L3 6 L5 10 L7 9 V20 H17 V9 L19 10 L21 6 L16 3 C15.5 4.5 14 5.5 12 5.5 C10 5.5 8.5 4.5 8 3 Z"/>
+    </svg>
+    <h1 data-i18n="appName">WardrobeApp</h1>
+  </div>
+  <div class="actions">
+    <input id="fileInput" type="file" accept="image/*" class="offscreen">
+    <button id="btnDrive" class="drive-btn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.35 11.1H12v2.98h5.35c-.23 1.4-1.6 4.1-5.35 4.1-3.22 0-5.85-2.67-5.85-5.95S8.78 6.28 12 6.28c1.83 0 3.06.78 3.76 1.45l2.56-2.47C16.7 3.73 14.6 2.8 12 2.8 6.92 2.8 2.8 6.92 2.8 12S6.92 21.2 12 21.2c5.27 0 8.77-3.7 8.77-8.92 0-.6-.07-1.06-.15-1.18z"/></svg><span data-i18n="driveIn">Войти в Google</span></button>
+    <div class="seg" role="group" data-i18n-aria="langLabel" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      <button type="button" data-lang="de" aria-pressed="false">DE</button>
+      <button type="button" data-lang="ru" aria-pressed="true">RU</button>
+    </div>
+    <button id="btnTheme" class="icon-btn" type="button" aria-label="Тёмная тема">
+      <svg id="iconMoon" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg id="iconSun" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="main">
+  <div class="stickybar">
+  <div class="toolbar">
+    <div class="search">
+      <input id="search" type="search" data-i18n-ph="searchPh" placeholder="Поиск: название, тег, категория" data-i18n-aria="searchAria" aria-label="Поиск">
+    </div>
+    <button id="btnFilters" class="mob-only icon-only" type="button" aria-expanded="false" data-i18n-aria="filters" aria-label="Фильтры" data-i18n-title="filters" title="Фильтры"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></button>
+    <button id="btnFav" type="button" aria-pressed="false">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      <span class="tb-txt" data-i18n="favorites">Избранное</span>
+      <span id="favCount" class="tb-count"></span>
+    </button>
+    <button id="btnOutfit" type="button" aria-pressed="false">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1.5"/><path d="M12 3V21"/><path d="M9 11.5V12.5M15 11.5V12.5"/></svg>
+      <span class="tb-txt" data-i18n="outfit">Собрать образ</span>
+      <span id="outfitsCount" class="tb-count"></span>
+    </button>
+    <button id="btnAdd" class="primary" type="button" data-i18n-aria="addItem" aria-label="Добавить вещь">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M8 3 L3 6 L5 10 L7 9 V20 H17 V9 L19 10 L21 6 L16 3 C15.5 4.5 14 5.5 12 5.5 C10 5.5 8.5 4.5 8 3 Z"/>
+      </svg>
+      <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+        <path d="M12 5 V19 M5 12 H19"/>
+      </svg>
+      <span class="tb-txt" data-i18n="addItem">Добавить вещь</span>
+    </button>
+  </div>
+
+  <nav id="tabs" class="tabs" data-i18n-aria="categories" aria-label="Категории"></nav>
+  </div>
+  <div id="subtabs" class="subtabs" role="group" data-i18n-aria="subcategories" aria-label="Подкатегории" hidden></div>
+
+  <section id="fbar" class="fbar" data-i18n-aria="filters" aria-label="Фильтры">
+    <div class="frow">
+      <span class="flabel" data-i18n="colorFilter">Цвет</span>
+      <div id="fColors" class="fcolors"></div>
+    </div>
+    <div class="frow">
+      <span class="flabel" data-i18n="seasonsTags">Сезон и теги</span>
+      <div id="fTags" class="chips" role="group"></div>
+    </div>
+    <div class="frow">
+      <span class="flabel" data-i18n="wearLabel">Ношение</span>
+      <div id="fWorn" class="seg" role="group" data-i18n-aria="wearLabel" aria-label="Ношение"></div>
+    </div>
+    <div class="foot">
+      <button id="btnClearFilters" class="link" type="button" data-i18n="clearFilters">Сбросить фильтры</button>
+    </div>
+  </section>
+
+  <h2 id="viewTitle" class="view-title" hidden></h2>
+  <p id="count" class="count"></p>
+
+  <div id="layout" class="layout">
+    <div>
+      <div id="saved" class="saved" hidden>
+        <div class="saved-bar">
+          <h2 class="view-title" data-i18n="outfit">Мои образы</h2>
+          <div class="saved-tools">
+            <button id="btnNewOutfit" class="primary" type="button">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5V19M5 12H19"/></svg>
+              <span data-i18n="addOutfit">Добавить образ</span>
+            </button>
+            <button id="btnSelectOutfits" class="icon-btn" type="button" aria-pressed="false" data-i18n-aria="selectOutfits" aria-label="Выбрать" data-i18n-title="selectOutfits" title="Выбрать">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M8 12.4l2.8 2.8L16.4 9"/></svg>
+            </button>
+          </div>
+        </div>
+        <div id="outfitSelBar" class="selbar" hidden>
+          <button id="btnSelAll" class="sel-all" type="button" aria-label="Выбрать все"></button>
+          <span class="spacer"></span>
+          <button id="btnSelDelete" class="del-sel" type="button" disabled aria-label="Удалить"></button>
+        </div>
+        <div id="savedList" class="saved-list"></div>
+      </div>
+      <div id="grid" class="grid"></div>
+      <div id="empty" class="empty" hidden><p data-i18n="empty">Пока пусто. Нажмите «Добавить вещь».</p></div>
+    </div>
+    <aside id="outfit" class="outfit" hidden data-i18n-aria="outfitTitle" aria-label="Образ">
+      <button id="outfitClose" class="dlg-x mob-only" type="button" data-i18n-aria="close" aria-label="Закрыть" data-i18n-title="close" title="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<div class="outfit-head-wrap"><button id="outfitToggle" class="outfit-head" type="button" aria-expanded="false"><span id="outfitTitle">Образ</span> <span id="outfitCount" class="ocount"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
+      <div class="field outfit-name"><span class="flabel" data-i18n="outfitName">Название образа</span><input id="outfitName" type="text" data-i18n-aria="outfitName" aria-label="Название образа"></div>
+      <div class="outfit-meta">
+        <div class="ofield">
+          <span class="flabel" data-i18n="seasons">Сезон</span>
+          <div id="outfitSeasons" class="chips" role="group" data-i18n-aria="seasons" aria-label="Сезон"></div>
+        </div>
+      </div>
+      <div id="slots" class="slots"></div>
+      <div class="outfit-actions">
+        <button id="btnClearOutfit" class="danger" type="button"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span data-i18n="clearShort">Очистить</span></button>
+        <button id="btnSaveOutfit" class="primary" type="button" data-i18n="saveOutfit">Сохранить образ</button>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="site-foot-in">
+    <div>© <span id="year"></span> Olga Schubert · oschubertt</div>
+    <nav aria-label="Legal" data-i18n-attr="aria-label:footer_legal">
+      <a href="/impressum.html" data-i18n="nav_impressum">Impressum</a>
+      <a href="/datenschutz.html" data-i18n="nav_datenschutz">Datenschutz</a>
+    </nav>
+  </div>
+</footer>
+
+<div id="scrim" class="scrim" hidden></div>
+
+<dialog id="dlg">
+  <form id="form">
+    <button id="btnCancel" class="dlg-x" type="button" data-i18n-aria="close" aria-label="Закрыть" data-i18n-title="close" title="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <h2 id="dlgTitle" data-i18n="newTitle">Новая вещь</h2>
+    <div class="preview">
+      <figure class="pv-wrap"><img id="pvCut" alt=""><div id="pvBusy" class="pv-busy" role="status" hidden><span class="spin" aria-hidden="true"></span><span id="pvBusyText"></span></div><button id="btnReplace" class="pv-edit" type="button" data-i18n-title="replacePhoto" title="Заменить фото" data-i18n-aria="replacePhoto" aria-label="Заменить фото"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button></figure>
+    </div>
+    <p id="fStatus" class="status" hidden></p>
+    <label><span data-i18n="name">Название</span> <input id="fName" required></label>
+    <label><span data-i18n="category">Категория</span> <span class="combo"><input id="fCatSearch" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="catList" required autocomplete="off" data-i18n-ph="catSearchPh" placeholder="Начните писать, например «блуз»"><button id="catClear" class="combo-btn" type="button" hidden data-i18n-aria="clearShort" aria-label="Очистить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button id="catToggle" class="combo-btn" type="button" data-i18n-aria="catOpen" aria-label="Открыть список"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><ul id="catList" class="cat-list" role="listbox" hidden></ul></span></label>
+    <input type="hidden" id="fCat">
+    <p id="fHint" class="small muted"></p>
+    <div class="field">
+      <span class="flabel" data-i18n="colorLabel">Цвет</span>
+      <div id="fColorPick" class="fcolors" role="group"></div>
+      <input type="hidden" id="fColor">
+    </div>
+    <div class="field">
+      <span class="flabel" data-i18n="seasonsTags">Сезон и теги</span>
+      <div id="fSeasons" class="chips" role="group"></div>
+      <div class="tagfield combo">
+        <div id="dTagList" class="tagbadges" hidden></div>
+        <input id="dTags" type="text" role="combobox" autocomplete="off" aria-autocomplete="list" aria-expanded="false" aria-controls="tagSuggest" data-i18n-ph="tagsPh" placeholder="Тег и Enter, например работа" data-i18n-aria="tagsAria" aria-label="Теги">
+        <ul id="tagSuggest" class="cat-list" role="listbox" hidden></ul>
+      </div>
+    </div>
+    <div class="dlg-actions">
+      <button id="btnDelete" class="danger" type="button" hidden><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg><span data-i18n="delete">Удалить</span></button>
+      <span class="spacer"></span>
+      <button id="btnSave" class="primary" type="submit" data-i18n="save">Сохранить</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="pickDlg" class="pick">
+  <button id="pickCloseX" class="dlg-x" type="button" data-i18n-aria="close" aria-label="Закрыть" data-i18n-title="close" title="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <h2 id="pickTitle" data-i18n="pickTitle">Добавить вещи</h2>
+  <div class="pick-tools">
+    <div class="search"><input id="pickSearch" type="search" data-i18n-ph="pickSearchPh" placeholder="Поиск по названию, категории, тегу" data-i18n-aria="searchAria" aria-label="Поиск"></div>
+    <div id="pickGroups" class="chips" role="group" data-i18n-aria="pickScope" aria-label="Раздел образа"></div>
+  </div>
+  <div id="pickGrid" class="pick-grid"></div>
+  <p id="pickEmpty" class="pick-empty" hidden></p>
+  <div class="dlg-actions">
+    <span id="pickCount" class="small muted"></span>
+    <span class="spacer"></span>
+    <button id="pickDone" class="primary" type="button" data-i18n="pickDone">Готово</button>
+  </div>
+</dialog>
+
+<dialog id="confirmDlg" class="confirm">
+  <p id="confirmText" class="confirm-text"></p>
+  <div class="dlg-actions">
+    <span class="spacer"></span>
+    <button id="btnConfirmNo" type="button" data-i18n="no">Нет</button>
+    <button id="btnConfirmYes" class="primary" type="button" data-i18n="yes">Да</button>
+  </div>
+</dialog>
+
+<dialog id="welcomeDlg" class="confirm">
+  <h2 data-i18n="welcomeTitle">Сохраните свои вещи</h2>
+  <p class="confirm-text" data-i18n="welcomeText">Вещи пока хранятся только на этом телефоне. Войдите в Google, чтобы они сохранялись в вашем Диске и не пропали.</p>
+  <div class="dlg-actions">
+    <button id="welcomeLater" type="button" data-i18n="welcomeLater">Позже</button>
+    <span class="spacer"></span>
+    <button id="welcomeIn" class="primary" type="button" autofocus><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.35 11.1H12v2.98h5.35c-.23 1.4-1.6 4.1-5.35 4.1-3.22 0-5.85-2.67-5.85-5.95S8.78 6.28 12 6.28c1.83 0 3.06.78 3.76 1.45l2.56-2.47C16.7 3.73 14.6 2.8 12 2.8 6.92 2.8 2.8 6.92 2.8 12S6.92 21.2 12 21.2c5.27 0 8.77-3.7 8.77-8.92 0-.6-.07-1.06-.15-1.18z"/></svg><span data-i18n="welcomeIn">Войти в Google</span></button>
+  </div>
+</dialog>
+
+<script>var y=document.getElementById("year");if(y)y.textContent=new Date().getFullYear();</script>
+<script type="module" src="js/app.js?v=57"></script>
+</body>
+</html>
